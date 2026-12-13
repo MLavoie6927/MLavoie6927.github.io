@@ -89,8 +89,13 @@ def validate_html(errors: list[str]) -> None:
 def validate_home(errors: list[str]) -> None:
     text = (ROOT / "index.html").read_text(encoding="utf-8")
     nav = re.search(r'<ul class="nav-links" id="primary-menu">(.*?)</ul>', text, re.S)
-    if not nav or nav.group(1).count("<li>") != 14:
-        errors.append("index.html: primary navigation must contain exactly fourteen choices")
+    if not nav or nav.group(1).count("<li>") != 15:
+        errors.append("index.html: primary navigation must contain exactly fifteen choices")
+    if not nav or nav.group(1).count('<li><a href="sysadmin/">SysAdmin</a></li>') != 1:
+        errors.append("index.html: expected one SysAdmin academy navigation link")
+    for path in ("index.html", "manifest.json", "src/app.js", "styles/main.css", "data/command-glossary.js"):
+        if not (ROOT / "sysadmin" / path).is_file():
+            errors.append(f"SysAdmin academy: missing runtime file {path}")
     for marker in (
         'id="featured-projects"',
         'id="project-library"',

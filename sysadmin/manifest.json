@@ -23,7 +23,7 @@
   "shiftProfiles": 4,
   "examTracks": 6,
   "browserQualification": "ERR_BLOCKED_BY_ADMINISTRATOR on local HTTP navigation; DOM adapter routes tested, real-browser visual qualification pending",
-  "githubDeployment": "not performed; prior write attempt returned HTTP 403",
+  "githubDeployment": "Committed to MLavoie6927/MLavoie6927.github.io main; GitHub Pages publication and browser qualification are separate checks.",
   "dependencies": [],
   "nodeTestsPassed": 262,
   "nodeTestsFailed": 0,
