@@ -1,13 +1,13 @@
 {
   "name": "ATLAS Enterprise System Administration Academy",
-  "version": "123.0.0-rc.1",
+  "version": "124.0.0-rc.1",
   "entry": "index.html",
   "host": "Cyber Portfolio",
   "milestoneRange": [
     1,
-    123
+    124
   ],
-  "qualification": "Cloud-focused release candidate; curated references and synthetic labs, no independent provider execution or browser qualification",
+  "qualification": "Content-integrity release candidate; generated routes and links validated in DOM adapter; manual browser and vendor validation pending",
   "lessons": 325,
   "knowledgeChecks": 325,
   "sections": 90,
@@ -27,7 +27,7 @@
   "dependencies": [],
   "nodeTestsPassed": 262,
   "nodeTestsFailed": 0,
-  "renderRoutes": 9163,
+  "renderRoutes": 9165,
   "legacyCommandReferences": 256,
   "glossaryEntries": 8721,
   "glossaryKinds": {
@@ -111,5 +111,9 @@
     "gcp": 4
   },
   "legacyPreserved": 7691,
-  "cloudDecisionLabsTotal": 8
+  "cloudDecisionLabsTotal": 8,
+  "internalLinksAudited": 68134,
+  "actionButtonsAudited": 18283,
+  "terminalLabLinksExercised": 104,
+  "cloudDecisionWorkflowsExercised": 8
 }
