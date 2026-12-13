@@ -1,0 +1,684 @@
+# Provider | domain | modules | official reference path | resource noun | explicit operations
+@Azure CLI|Governance|42,45,70,87|account|subscription context
+az account set|Select the active subscription for subsequent Azure CLI operations.
+az account tenant list|List tenants visible to the authenticated account.
+az account management-group list|List accessible management groups.
+az account management-group show|Inspect a management group and optionally its descendants.
+az account get-access-token --help|Inspect token acquisition syntax without requesting or exposing a token.
+az cloud list|List registered Azure cloud environments.
+az cloud show|Inspect an Azure cloud endpoint configuration.
+az group exists|Check whether a named resource group exists.
+az group create|Create a resource group in the chosen region and subscription.
+az group update|Update resource group properties such as tags.
+az resource show|Read a resource by resource ID or name and type.
+az resource tag|Apply tags to a resource; review replacement semantics before use.
+az provider show|Inspect a resource provider's registration status and resource types.
+az provider register|Register a provider namespace in the subscription.
+az feature list|List provider feature registration states.
+az lock list|List management locks at the selected scope.
+az lock show|Inspect a management lock and its level.
+az lock create|Apply a management lock to a resource scope; does not prevent every data-plane operation.
+az policy definition list|List available Azure Policy definitions.
+az policy definition show|Inspect a policy rule and its parameters.
+az policy set-definition list|List policy initiative definitions.
+az policy assignment show|Inspect a policy assignment, parameters and scope.
+az policy assignment create|Assign a policy or initiative to an authorized scope.
+az policy state list|List policy compliance records.
+az policy state trigger-scan|Request a fresh policy compliance evaluation; results are asynchronous.
+az policy exemption list|List policy exemptions at a scope.
+az policy remediation list|List remediation tasks for applicable policy assignments.
+az policy remediation show|Inspect a policy remediation task and deployment status.
+az deployment sub list|List subscription-scope deployment history.
+az deployment sub validate|Validate a subscription-scope template deployment request.
+az deployment group validate|Validate a resource-group template deployment request.
+az deployment group what-if|Preview proposed resource changes; inspect changes before approving deployment.
+az deployment group create|Submit an approved ARM or Bicep resource-group deployment.
+az bicep version|Show the installed Bicep compiler version.
+az bicep build|Compile a Bicep file into ARM template JSON.
+az bicep lint|Run Bicep lint diagnostics against a template.
+az extension list|List installed Azure CLI extensions and versions.
+az extension list-available|List extensions available from the extension index.
+@Azure CLI|Compute|42,45,88|vm|virtual machines
+az vm create|Provision a virtual machine and associated resources using approved settings.
+az vm start|Start a stopped or deallocated VM.
+az vm restart|Restart a VM; consider application availability first.
+az vm stop|Stop a VM without necessarily releasing allocated compute resources.
+az vm deallocate|Release compute allocation for a VM while preserving its disks; temporary storage can be lost.
+az vm resize|Change VM size, subject to availability and possible downtime.
+az vm list-vm-resize-options|Discover available resize options for a specific VM.
+az vm list-skus|Inspect available compute SKUs and restrictions.
+az vm image list-publishers|List VM image publishers for a region.
+az vm image list-offers|List offers for an image publisher.
+az vm image list-skus|List image SKUs for a publisher and offer.
+az vm image show|Inspect a specific image version's properties.
+az vm availability-set list|List availability sets and fault/update-domain settings.
+az vm availability-set show|Inspect availability set configuration.
+az vm boot-diagnostics get-boot-log|Read guest serial boot diagnostics when enabled; output may be sensitive.
+az vm boot-diagnostics enable|Enable VM boot diagnostics for future troubleshooting.
+az vm extension show|Inspect a guest extension's configuration and status.
+az vm identity show|Inspect a VM's managed identity configuration.
+az vm identity assign|Attach an approved managed identity to a VM.
+az vmss show|Inspect a scale set's model and configuration.
+az vmss get-instance-view|Inspect runtime status for a scale set or instance.
+az vmss scale|Change desired scale set instance count; consider quotas and cost.
+az vmss list-instance-connection-info|Inspect connection information for scale set instances.
+az disk show|Inspect a managed disk, including size, SKU and attachment state.
+az disk update|Modify supported disk properties; expansion can require guest filesystem work.
+az snapshot show|Inspect a managed disk snapshot and source metadata.
+az snapshot create|Create a managed disk snapshot; application consistency requires separate coordination.
+az image list|List managed VM images.
+az sig list|List Azure Compute Galleries.
+az sig image-definition list|List image definitions within a gallery.
+az sig image-version list|List gallery image versions and replication information.
+@Azure CLI|Networking|26,27,28,29,30,42,45|network|network configuration
+az network vnet show|Inspect a VNet's address spaces, DNS settings and subnet references.
+az network vnet create|Create a VNet with an approved address plan.
+az network vnet subnet show|Inspect a subnet's prefix, delegation and security associations.
+az network vnet subnet create|Create a subnet with a non-overlapping address range.
+az network vnet peering list|List VNet peerings and connection states.
+az network vnet peering show|Inspect one peering's settings and synchronization state.
+az network vnet peering create|Create a peering relationship; the reciprocal direction is separately configured.
+az network nic show|Inspect a NIC's IP configurations and security associations.
+az network nic ip-config list|List IP configurations on a NIC.
+az network nsg show|Inspect an NSG and associated rule sets.
+az network nsg rule show|Inspect one NSG rule and its priority.
+az network nsg rule create|Add an approved NSG rule; lower priority numbers are evaluated first.
+az network route-table show|Inspect a user-defined route table and subnet associations.
+az network route-table route list|List routes configured on a route table.
+az network route-table route show|Inspect a route prefix and next-hop type.
+az network public-ip show|Inspect public IP allocation and SKU.
+az network lb show|Inspect load balancer frontends, backends and rules.
+az network lb probe list|List configured load balancer health probes.
+az network lb rule list|List load-balancing rules and protocol/port mappings.
+az network lb address-pool list|List load balancer backend address pools.
+az network application-gateway show|Inspect gateway configuration and provisioning state.
+az network application-gateway http-listener list|List HTTP listeners and frontend associations.
+az network application-gateway probe list|Inspect health probe settings for Application Gateway.
+az network application-gateway rule list|List request routing rules.
+az network private-endpoint list|List private endpoints and connection approval state.
+az network private-endpoint show|Inspect a private endpoint and its NIC information.
+az network private-endpoint dns-zone-group list|List private DNS zone groups linked to an endpoint.
+az network private-link-service list|List Private Link services.
+az network private-dns link vnet list|List VNet links to a private DNS zone.
+az network private-dns record-set list|List record sets within a private DNS zone.
+az network dns record-set list|List record sets in a public DNS zone.
+az network vnet-gateway list|List virtual network gateways.
+az network vpn-connection list|List VPN connections and connection state.
+az network vpn-connection show|Inspect one VPN connection's status and tunnel configuration.
+az network express-route list|List ExpressRoute circuits.
+az network express-route peering list|List routing peerings configured on an ExpressRoute circuit.
+az network nat gateway list|List NAT gateways and public IP associations.
+az network watcher list|List Network Watcher resources.
+az network watcher test-ip-flow|Evaluate whether a modeled five-tuple is permitted by effective NSG rules on a VM.
+az network watcher show-next-hop|Determine the next hop Azure selects for a VM's destination address.
+az network watcher test-connectivity|Perform an authorized connectivity diagnostic between supported resources or destinations.
+az network firewall list|List Azure Firewall resources; extension availability may vary.
+az network firewall policy list|List Azure Firewall policies.
+az network bastion list|List Bastion hosts and configuration metadata.
+@Azure CLI|Storage and recovery|31,33,34,42,81,82,84|storage|storage and recovery
+az storage account list-skus|List supported storage account SKUs.
+az storage account network-rule list|Inspect IP and virtual network restrictions on a storage account.
+az storage account blob-service-properties show|Read blob service settings such as retention and versioning.
+az storage account file-service-properties show|Inspect file service properties and retention settings.
+az storage container list --auth-mode login|List containers using Entra authorization rather than account keys; supply the account name.
+az storage container show --auth-mode login|Inspect a container's metadata using Entra authorization; supply account and container.
+az storage blob list --auth-mode login|List blob metadata in an authorized container; supply account and container.
+az storage blob show --auth-mode login|Inspect blob properties without downloading blob contents.
+az storage blob service-properties show|Inspect blob service configuration using the selected authentication mode.
+az storage share-rm list|List Azure Files shares through the management plane.
+az storage share-rm show|Inspect Azure Files share capacity and configuration.
+az storage queue list --auth-mode login|List queues using authorized data-plane access.
+az backup vault list|List Recovery Services vaults.
+az backup vault show|Inspect a Recovery Services vault.
+az backup policy list|List backup policies in a Recovery Services vault.
+az backup item list|List protected backup items in the selected vault.
+az backup job list|List recent backup and restore jobs in the vault.
+az backup job show|Inspect one backup or restore job.
+az backup recoverypoint list|List available recovery points for a protected item.
+az dataprotection backup-vault list|List Azure Backup vault resources for supported newer workloads; extension may be required.
+@Azure CLI|Identity and security|20,42,66,67,68,69,70|ad|identity
+az ad user list|List directory users visible to the signed-in identity.
+az ad user show|Read a specific directory user's properties.
+az ad group list|List accessible Entra groups.
+az ad group show|Inspect a group by identifier.
+az ad group member list|List direct members of an Entra group.
+az ad group member check|Check whether a specified object is a member of a group.
+az ad app list|List visible application registrations.
+az ad app show|Inspect application registration properties.
+az ad app permission list|Inspect configured API permissions on an application registration; consent is a separate concern.
+az ad sp list|List visible service principal objects.
+az ad sp show|Inspect service principal properties by identifier.
+az ad signed-in-user show|Inspect the current signed-in user when using delegated user authentication.
+az identity list|List user-assigned managed identities.
+az identity show|Inspect a user-assigned managed identity and principal ID.
+az identity federated-credential list|List federated identity credentials attached to a user-assigned managed identity.
+az role assignment list --all|List role assignments across the accessible subscription scope; inherited scope depends on options.
+az role definition list --custom-role-only true|Inspect custom Azure RBAC role definitions.
+az role assignment create|Grant an approved role at the narrowest required scope; verify the principal object ID.
+az keyvault show|Inspect vault network configuration and authorization model.
+az keyvault key list|List key identifiers and metadata without obtaining private key material.
+az keyvault key show|Inspect an authorized key's metadata and public attributes.
+az keyvault secret list|List secret names and metadata without returning secret values.
+az keyvault certificate list|List certificates in an authorized Key Vault.
+az keyvault certificate show|Inspect certificate metadata and public certificate information.
+az security assessment list|List Defender for Cloud security assessments; verify provider/extension availability.
+az security alert list|List Defender for Cloud security alerts at authorized scope.
+az security pricing list|Inspect Defender plan configuration and pricing tiers.
+az security secure-score-controls list|Inspect secure score controls when supported by the installed CLI.
+@Azure CLI|Containers and application services|42,46,47,48,50,51,55|aks|container and application workloads
+az aks get-upgrades|Inspect available Kubernetes version upgrades for an AKS cluster.
+az aks get-versions|List supported Kubernetes versions for a region.
+az aks nodepool show|Inspect a named AKS node pool and its scaling configuration.
+az aks nodepool scale|Change the desired count of a manually scaled node pool.
+az aks upgrade|Initiate an approved cluster upgrade after checking compatibility and disruption.
+az aks nodepool upgrade|Upgrade an approved node pool subject to cluster version constraints.
+az aks get-credentials|Merge authorized cluster credentials into local kubeconfig; not a browser action.
+az acr show|Inspect container registry configuration and networking.
+az acr repository list|List repositories in an authorized registry.
+az acr repository show-tags|List image tags in a repository; tags are mutable references.
+az acr task list|List registry build tasks.
+az acr task show|Inspect a specific registry build task.
+az container list|List Azure Container Instances groups.
+az container show|Inspect container group runtime and provisioning information.
+az container logs|Read container logs; avoid exposing secrets in output.
+az containerapp list|List Container Apps; CLI extension may be required.
+az containerapp show|Inspect app revision and ingress configuration.
+az containerapp revision list|List Container Apps revisions and traffic state.
+az containerapp env list|List managed Container Apps environments.
+az webapp show|Inspect App Service application metadata and state.
+az webapp config show|Inspect App Service configuration; handle potentially sensitive settings carefully.
+az webapp deployment slot list|List deployment slots for an application.
+az webapp restart|Restart an approved application; expect service interruption depending on architecture.
+az appservice plan list|List App Service plans and scaling tiers.
+az appservice plan show|Inspect a plan's SKU and capacity.
+az functionapp show|Inspect Function App metadata and state.
+az functionapp function list|List deployed function definitions; output may include sensitive configuration.
+az apim list|List API Management instances.
+az apim api list|List APIs hosted by an API Management instance.
+az servicebus namespace list|List Service Bus namespaces.
+az servicebus queue list|List queues under a Service Bus namespace.
+az servicebus topic list|List topics in a Service Bus namespace.
+az eventhubs namespace list|List Event Hubs namespaces.
+az eventhubs eventhub list|List event hubs under a namespace.
+@Azure CLI|Data and observability|42,56,57,59,60,71,73,74,75|monitor|data and telemetry
+az sql server show|Inspect logical SQL server properties.
+az sql db show|Inspect database tier, status and configuration.
+az sql db list-editions|List supported database service editions for a region.
+az sql server firewall-rule list|Inspect logical server firewall rules.
+az postgres flexible-server show|Inspect PostgreSQL flexible server settings and state.
+az postgres flexible-server parameter list|List PostgreSQL configuration parameters and values.
+az postgres flexible-server firewall-rule list|Inspect flexible server firewall allow rules.
+az mysql flexible-server show|Inspect MySQL flexible server settings and state.
+az mysql flexible-server parameter list|List MySQL configuration parameters.
+az cosmosdb list|List Cosmos DB accounts.
+az cosmosdb show|Inspect Cosmos DB account configuration and replication locations.
+az cosmosdb sql database list|List SQL API databases in an account.
+az cosmosdb sql container list|List SQL API containers within a database.
+az redis list|List Azure Cache for Redis resources; check retirement and migration guidance.
+az monitor metrics list|Query metric time series for a resource; specify names, interval and time window.
+az monitor diagnostic-settings categories list|Discover supported diagnostic log and metric categories for a resource.
+az monitor diagnostic-settings show|Inspect one diagnostic export setting.
+az monitor action-group show|Inspect notification and automation receivers.
+az monitor metrics alert show|Inspect threshold, dimensions and action group settings on a metric alert.
+az monitor log-analytics workspace list|List Log Analytics workspaces.
+az monitor log-analytics workspace show|Inspect workspace properties and retention.
+az monitor log-analytics workspace table list|List workspace tables and their configuration.
+az monitor log-analytics query|Execute a KQL query over an authorized workspace; bound time ranges and output.
+az monitor app-insights component show|Inspect Application Insights resource configuration; extension may be required.
+az graph query|Query Azure Resource Graph across authorized resources; extension may be required.
+az consumption usage list|List available consumption usage records; support depends on billing agreement.
+@Google Cloud CLI|Organization and IAM|20,43,45,70,87|iam|organization and access
+gcloud auth list|List locally known account identities and the active account.
+gcloud config configurations list|List named local CLI configurations.
+gcloud config configurations activate|Activate a local configuration for a particular workspace.
+gcloud config set project atlas-example|Set the active local project identifier; does not create a project.
+gcloud organizations list|List organizations visible to the current identity.
+gcloud organizations describe|Inspect an organization's metadata.
+gcloud organizations get-iam-policy|Read IAM policy bindings at the organization level.
+gcloud resource-manager folders list|List folders under the specified parent.
+gcloud resource-manager folders describe|Inspect folder hierarchy metadata.
+gcloud resource-manager folders get-iam-policy|Inspect IAM bindings directly attached to a folder.
+gcloud projects describe|Inspect project metadata, lifecycle state and parent.
+gcloud projects create|Create a project under an authorized parent; billing and APIs are configured separately.
+gcloud projects add-iam-policy-binding|Grant an approved role at project scope; review member, condition and least privilege.
+gcloud projects remove-iam-policy-binding|Remove a specified project role binding after evaluating access dependencies.
+gcloud iam service-accounts describe|Inspect service account metadata and disabled status.
+gcloud iam service-accounts create|Create a user-managed service account without generating a key.
+gcloud iam service-accounts get-iam-policy|Inspect principals granted access to the service account resource.
+gcloud iam service-accounts add-iam-policy-binding|Grant an approved role on a service account, not automatically on its project.
+gcloud iam service-accounts keys list|List key metadata; does not retrieve private keys.
+gcloud iam roles list|List predefined or custom roles at the selected scope.
+gcloud iam roles create|Create a custom role from approved permissions and lifecycle stage.
+gcloud iam roles update|Update a custom role; changes affect all principals using it.
+gcloud iam workload-identity-pools list|List workload identity pools for external workload federation.
+gcloud iam workload-identity-pools describe|Inspect workload identity pool configuration.
+gcloud iam workload-identity-pools providers list|List providers configured in a workload identity pool.
+gcloud iam workload-identity-pools providers describe|Inspect issuer and attribute mappings for a provider.
+gcloud org-policies list|List organization policies directly set at the specified scope.
+gcloud org-policies describe|Inspect an organization policy and optionally its effective value.
+gcloud org-policies list-constraints|List supported organization policy constraints.
+gcloud services list --available|List service APIs available for enablement.
+gcloud services enable|Enable approved APIs in a project; may create service identities and costs.
+gcloud billing accounts list|List accessible Cloud Billing accounts.
+gcloud billing projects describe|Inspect a project's billing association and enabled status.
+gcloud asset search-all-resources|Search Cloud Asset Inventory for resources at an authorized scope.
+gcloud asset search-all-iam-policies|Search IAM policies for matching principals, roles and resources.
+gcloud asset analyze-iam-policy|Analyze access relationships at an authorized scope using specified identity or resource selectors.
+@Google Cloud CLI|Compute and disks|43,45,88,31,34|compute|Compute Engine
+gcloud compute instances create|Create a VM with approved image, identity, network and disk settings.
+gcloud compute instances start|Start a stopped Compute Engine VM.
+gcloud compute instances stop|Stop a VM; evaluate local SSD data and application impact.
+gcloud compute instances reset|Reset a VM without graceful guest shutdown; use only with approval.
+gcloud compute instances set-machine-type|Change machine type of a stopped VM subject to resource constraints.
+gcloud compute instances add-labels|Add or update VM labels for ownership and cost allocation.
+gcloud compute instances get-serial-port-output|Inspect serial console output for authorized boot troubleshooting.
+gcloud compute instances get-iam-policy|Inspect IAM bindings on an individual VM.
+gcloud compute instances list --filter="status=RUNNING"|Filter VM inventory to running instances.
+gcloud compute instance-templates list|List available instance templates.
+gcloud compute instance-templates describe|Inspect a template's instance properties.
+gcloud compute instance-groups managed describe|Inspect a managed instance group's configuration and state.
+gcloud compute instance-groups managed list-instances|List instances, versions and current actions in a managed group.
+gcloud compute instance-groups managed resize|Change the target size of a managed instance group after checking autoscaling behavior.
+gcloud compute instance-groups managed rolling-action start-update|Roll out an approved template/version change to a managed instance group.
+gcloud compute instance-groups managed rolling-action stop-proactive-update|Stop proactive rolling updates; already running actions may continue.
+gcloud compute instance-groups managed set-autoscaling|Configure approved autoscaler limits and signals.
+gcloud compute instance-groups unmanaged list|List unmanaged instance groups.
+gcloud compute disks describe|Inspect disk type, size, zone or region and attachment metadata.
+gcloud compute disks create|Create a persistent disk with chosen size, type and encryption.
+gcloud compute disks resize|Increase disk capacity; guest filesystem growth is a separate operation.
+gcloud compute disks snapshot|Create a snapshot of an authorized disk with appropriate consistency planning.
+gcloud compute snapshots describe|Inspect snapshot source and creation metadata.
+gcloud compute snapshots create|Create a disk snapshot; coordinate application consistency first.
+gcloud compute images describe|Inspect image metadata and status.
+gcloud compute images describe-from-family|Resolve the current non-deprecated image for a family.
+gcloud compute images create|Create a custom image from an approved source disk, snapshot or image.
+gcloud compute machine-types describe|Inspect CPU, memory and machine-family details.
+gcloud compute disk-types list|List available disk types.
+gcloud compute operations list|List Compute Engine operations and their states.
+gcloud compute operations describe|Inspect a compute operation and any reported errors.
+gcloud compute regions describe|Inspect region status and quotas.
+gcloud compute zones describe|Inspect zone availability and metadata.
+@Google Cloud CLI|Networking|26,27,28,29,30,43,45|compute|VPC and network services
+gcloud compute networks describe|Inspect VPC routing mode, subnet mode and MTU.
+gcloud compute networks create|Create an authorized VPC with an explicit subnet mode.
+gcloud compute networks subnets describe|Inspect subnet ranges, Private Google Access and flow log settings.
+gcloud compute networks subnets create|Create a regional subnet using approved non-overlapping CIDR ranges.
+gcloud compute networks subnets expand-ip-range|Expand a subnet's primary IP range after overlap and capacity review.
+gcloud compute networks subnets update|Change supported subnet settings such as flow logging or Private Google Access.
+gcloud compute networks peerings list|List VPC peerings and their states.
+gcloud compute networks peerings create|Configure a peering direction; establish reciprocal peering and review route import/export.
+gcloud compute firewall-rules describe|Inspect a VPC firewall rule's direction, priority, action and targets.
+gcloud compute firewall-rules create|Create an approved VPC firewall rule with explicit source, destination, protocol and target scope.
+gcloud compute firewall-rules update|Update a VPC firewall rule after checking affected workloads.
+gcloud compute routes describe|Inspect a route destination range, next hop and priority.
+gcloud compute routes create|Create a static route using a validated next hop and destination.
+gcloud compute addresses describe|Inspect the status and consumers of a reserved address.
+gcloud compute addresses create|Reserve an IP address with an approved region and address type.
+gcloud compute forwarding-rules describe|Inspect forwarding rule target, IP, port and load balancing scheme.
+gcloud compute backend-services describe|Inspect backend protocol, health checks and balancing settings.
+gcloud compute backend-services get-health|Inspect reported backend health for a load balancer service.
+gcloud compute health-checks describe|Inspect health check interval, port and threshold configuration.
+gcloud compute url-maps list|List HTTP(S) load balancer URL maps.
+gcloud compute url-maps describe|Inspect host and path routing rules.
+gcloud compute target-https-proxies list|List target HTTPS proxies and certificate associations.
+gcloud compute ssl-certificates list|List Compute Engine SSL certificate resources.
+gcloud compute routers describe|Inspect Cloud Router BGP and NAT configuration.
+gcloud compute routers get-status|Inspect learned and advertised routes and BGP peer state.
+gcloud compute routers nats list|List NAT configurations on a Cloud Router.
+gcloud compute routers nats describe|Inspect NAT allocation and logging configuration.
+gcloud compute vpn-tunnels describe|Inspect tunnel status and associated peer/gateway metadata.
+gcloud compute vpn-gateways list|List HA VPN gateways.
+gcloud compute interconnects describe|Inspect Cloud Interconnect configuration and status.
+gcloud compute interconnects attachments list|List VLAN attachments for interconnect connectivity.
+gcloud compute networks vpc-access connectors list|List Serverless VPC Access connectors in a region.
+gcloud network-connectivity hubs list|List Network Connectivity Center hubs.
+gcloud network-connectivity spokes list|List Network Connectivity Center spokes.
+gcloud network-management connectivity-tests list|List Network Intelligence Center connectivity tests.
+gcloud network-management connectivity-tests describe|Inspect connectivity analysis result and trace for a test.
+gcloud network-management connectivity-tests rerun|Re-run a configured connectivity analysis after network changes.
+gcloud dns managed-zones describe|Inspect Cloud DNS zone settings and visibility.
+gcloud dns managed-zones create|Create a managed DNS zone using approved visibility and DNS name.
+gcloud dns record-sets describe|Inspect a DNS record set by name and type.
+gcloud dns record-sets transaction start|Initialize a local DNS change transaction.
+gcloud dns record-sets transaction add|Stage an addition to a DNS transaction; not yet applied remotely.
+gcloud dns record-sets transaction remove|Stage a removal from a DNS transaction using matching record data.
+gcloud dns record-sets transaction describe|Inspect staged DNS changes before committing them.
+gcloud dns record-sets transaction execute|Submit the reviewed DNS transaction; validate propagation afterward.
+gcloud dns record-sets transaction abort|Discard the locally staged transaction.
+@Google Cloud CLI|Storage and recovery|31,33,34,43,81,82,84|storage|object storage and backups
+gcloud storage ls|List authorized Cloud Storage URLs, buckets or object prefixes.
+gcloud storage ls -L|Display extended metadata for matching objects or buckets; review output sensitivity.
+gcloud storage cp|Copy data between approved local paths and Cloud Storage URLs.
+gcloud storage rsync --dry-run|Preview synchronization actions without transferring or deleting data.
+gcloud storage du|Calculate object size totals for an authorized prefix or bucket.
+gcloud storage buckets create|Create a bucket with approved location and storage class.
+gcloud storage buckets update|Update bucket settings; verify policy and retention implications.
+gcloud storage buckets get-iam-policy|Inspect IAM bindings attached to a bucket.
+gcloud storage buckets add-iam-policy-binding|Grant an approved role directly on a bucket.
+gcloud storage buckets notifications list|List Pub/Sub notification configurations for a bucket.
+gcloud storage objects describe|Inspect object metadata including generation and checksums.
+gcloud storage objects update|Update supported object metadata and storage attributes.
+gcloud storage objects list|List objects through the Cloud Storage CLI when supported; verify installed SDK command availability.
+gcloud filestore instances list|List Filestore instances.
+gcloud filestore instances describe|Inspect Filestore capacity and network settings.
+gcloud filestore backups list|List Filestore backup resources.
+gcloud filestore backups describe|Inspect backup source, capacity and location.
+gcloud filestore snapshots list|List snapshots for a specified Filestore instance where supported.
+gcloud backup-dr backup-vaults list|List Backup and DR backup vaults by location when supported.
+@Google Cloud CLI|GKE and workloads|43,46,47,48,50,55|container|Kubernetes and application workloads
+gcloud container clusters describe|Inspect GKE version, networking, node configuration and release channel.
+gcloud container clusters get-credentials|Update local kubeconfig for an authorized GKE cluster.
+gcloud container get-server-config|List supported GKE versions and release channel options for a location.
+gcloud container clusters create|Create an approved GKE Standard cluster; review network and workload identity design.
+gcloud container clusters create-auto|Create an Autopilot cluster with approved region and network settings.
+gcloud container clusters update|Update supported cluster settings under an approved change.
+gcloud container clusters upgrade|Upgrade a cluster control plane or node pool using supported versions.
+gcloud container clusters resize|Adjust a Standard cluster node pool size; check autoscaling and disruption.
+gcloud container node-pools describe|Inspect node pool configuration and autoscaling settings.
+gcloud container node-pools create|Create a node pool with approved machine, identity and scheduling settings.
+gcloud container node-pools update|Change supported node pool settings.
+gcloud artifacts repositories describe|Inspect repository format, location and settings.
+gcloud artifacts repositories create|Create an Artifact Registry repository of an approved format.
+gcloud artifacts docker images list|List container image versions and optional tags in an authorized repository.
+gcloud artifacts docker tags list|List tags associated with a Docker image repository or image.
+gcloud artifacts repositories get-iam-policy|Inspect repository IAM policy bindings.
+gcloud run services describe|Inspect Cloud Run service revision, ingress and runtime configuration.
+gcloud run services get-iam-policy|Inspect IAM bindings on a Cloud Run service.
+gcloud run services update|Change supported service configuration; may create a new revision.
+gcloud run services update-traffic|Shift traffic among Cloud Run revisions after health verification.
+gcloud run revisions list|List service revisions and readiness state.
+gcloud run revisions describe|Inspect a specific immutable revision's configuration.
+gcloud run jobs list|List Cloud Run jobs.
+gcloud run jobs describe|Inspect job task and execution settings.
+gcloud run jobs executions list|List executions of Cloud Run jobs.
+gcloud functions describe|Inspect deployed function configuration; generation-specific flags may be required.
+gcloud builds describe|Inspect a Cloud Build job's status, steps and results.
+gcloud builds triggers list|List build triggers at a specified location.
+gcloud builds triggers describe|Inspect trigger source and configuration.
+gcloud deploy delivery-pipelines list|List Cloud Deploy delivery pipelines.
+gcloud deploy targets list|List Cloud Deploy targets.
+gcloud deploy releases list|List releases in a delivery pipeline.
+gcloud deploy rollouts list|List rollouts associated with a release.
+@Google Cloud CLI|Data and messaging|43,55,57,58,59,60|sql|managed databases and messaging
+gcloud sql instances describe|Inspect Cloud SQL machine, connectivity and backup settings.
+gcloud sql instances patch|Modify supported Cloud SQL settings after impact and maintenance review.
+gcloud sql instances restart|Restart a Cloud SQL instance; evaluate outage impact.
+gcloud sql users list|List database users without exposing passwords.
+gcloud sql flags list|List database flags supported for a specified database version.
+gcloud sql operations list|List Cloud SQL operations and status.
+gcloud sql operations describe|Inspect a specific Cloud SQL operation and errors.
+gcloud sql backups describe|Inspect a backup's metadata and status.
+gcloud sql backups create|Create an on-demand backup for a supported Cloud SQL instance.
+gcloud spanner instances describe|Inspect Spanner instance capacity and configuration.
+gcloud spanner databases list|List databases within a Spanner instance.
+gcloud spanner databases describe|Inspect Spanner database state and configuration.
+gcloud spanner backups list|List backups within a Spanner instance.
+gcloud bigtable instances describe|Inspect Bigtable instance configuration.
+gcloud bigtable clusters list|List Bigtable clusters and locations.
+gcloud bigtable tables list|List tables in an authorized Bigtable instance.
+gcloud redis instances list|List Memorystore for Redis instances in a region.
+gcloud redis instances describe|Inspect Memorystore for Redis configuration and state.
+gcloud pubsub topics describe|Inspect topic configuration including message storage settings.
+gcloud pubsub topics get-iam-policy|Inspect a Pub/Sub topic's IAM bindings.
+gcloud pubsub subscriptions describe|Inspect delivery configuration, retry policy and dead-letter settings.
+gcloud pubsub subscriptions get-iam-policy|Inspect subscription IAM bindings.
+gcloud pubsub snapshots list|List Pub/Sub subscription snapshots.
+gcloud pubsub schemas list|List registered Pub/Sub message schemas.
+gcloud dataflow jobs list|List Dataflow jobs and states by region.
+gcloud dataflow jobs describe|Inspect a Dataflow job's configuration and status.
+gcloud dataproc clusters list|List Dataproc clusters in a region.
+gcloud dataproc clusters describe|Inspect a Dataproc cluster configuration and state.
+gcloud dataproc jobs list|List Dataproc jobs and their states.
+gcloud composer environments list|List Cloud Composer environments by location.
+gcloud composer environments describe|Inspect Composer environment configuration and health metadata.
+@Google Cloud CLI|Security and operations|43,66,67,68,69,70,71,73,74,75|logging|security and telemetry
+gcloud logging sinks describe|Inspect a log sink destination, filter and writer identity.
+gcloud logging sinks create|Create an approved export sink and grant destination access to its writer identity as needed.
+gcloud logging sinks update|Modify sink filter or destination after reviewing downstream retention and access.
+gcloud logging buckets list|List log storage buckets in a specified location.
+gcloud logging buckets describe|Inspect retention, analytics and lifecycle settings for a log bucket.
+gcloud logging views list|List log views in a log bucket.
+gcloud logging metrics list|List logs-based metric definitions.
+gcloud logging metrics describe|Inspect a logs-based metric filter and labels.
+gcloud logging metrics create|Create an approved logs-based metric from a filter.
+gcloud logging read 'protoPayload.serviceName="iam.googleapis.com"' --freshness=24h --limit=100|Retrieve a bounded sample of recent IAM audit entries where available.
+gcloud logging read 'resource.type="gce_instance" AND severity>=ERROR' --freshness=1h --limit=50|Read recent high-severity VM-associated log entries; coverage depends on collection.
+gcloud monitoring dashboards list|List Cloud Monitoring dashboards.
+gcloud monitoring dashboards describe|Inspect a dashboard definition.
+gcloud monitoring dashboards create|Create a dashboard from an approved configuration file.
+gcloud monitoring uptime list-configs|List uptime-check configurations where supported by the installed SDK.
+gcloud monitoring policies list|List alerting policies; release track may vary, check installed CLI help.
+gcloud monitoring policies describe|Inspect an alert policy condition and notification configuration; release track may vary.
+gcloud kms keyrings list|List Cloud KMS key rings for a location.
+gcloud kms keys list|List crypto keys in a key ring.
+gcloud kms keys describe|Inspect crypto key purpose, rotation and primary version.
+gcloud kms keys versions list|List key versions and lifecycle states.
+gcloud kms keys versions describe|Inspect key version metadata and protection level.
+gcloud kms keys get-iam-policy|Inspect IAM bindings directly attached to a crypto key.
+gcloud secrets list|List Secret Manager secret metadata without reading values.
+gcloud secrets describe|Inspect secret replication and configuration metadata.
+gcloud secrets versions list|List secret version metadata and enabled/disabled states.
+gcloud secrets get-iam-policy|Inspect access policy on a secret resource.
+gcloud scc findings list|List Security Command Center findings at an authorized scope and location where applicable.
+gcloud scc sources list|List SCC finding sources for an organization; API version and tier affect availability.
+gcloud scc assets list|List SCC asset records where supported; use Cloud Asset Inventory for current asset inventory.
+gcloud compute os-config os-policy-assignments list|List VM Manager OS policy assignments in a location.
+gcloud compute os-config patch-jobs list|List VM Manager patch jobs.
+gcloud compute os-config patch-jobs describe|Inspect patch job progress and configuration.
+gcloud compute os-config patch-jobs list-instance-details|Inspect instance-level patch outcomes.
+gcloud compute os-config patch-deployments list|List recurring patch deployments.
+gcloud compute os-config inventories describe|Inspect VM Manager software inventory for an authorized VM.
+@Azure PowerShell|Az Accounts and Resources|42,45,76,87|Az.Accounts|administration
+Connect-AzAccount|Authenticate Azure PowerShell interactively or using a separately configured workload identity.
+Get-AzContext|Inspect active subscription, tenant and account context.
+Get-AzContext -ListAvailable|List locally available Azure PowerShell contexts.
+Set-AzContext -Subscription SUBSCRIPTION_ID|Select an authorized subscription for subsequent Az cmdlets.
+Get-AzSubscription|List accessible Azure subscriptions.
+Get-AzTenant|List tenants visible to the current account.
+Get-AzLocation|List supported Azure locations and provider information.
+Get-AzResourceGroup|List resource groups in the current context.
+Get-AzResourceGroup -Name atlas-rg|Inspect the named resource group.
+Get-AzResource -ResourceGroupName atlas-rg|List Azure resources in the example resource group.
+Get-AzResourceProvider -ProviderNamespace Microsoft.Compute|Inspect Compute provider registration and resource types.
+Get-AzResourceLock|List management locks at the current subscription scope.
+Get-AzManagementGroup|List visible management groups.
+Get-AzPolicyDefinition|List policy definitions.
+Get-AzPolicyAssignment|List policy assignments at the applicable scope.
+Get-AzPolicyState|Retrieve available Azure Policy compliance state records.
+Get-AzPolicyExemption|List applicable policy exemptions.
+Get-AzResourceGroupDeployment -ResourceGroupName atlas-rg|List resource group deployment history.
+Get-AzResourceGroupDeploymentOperation -ResourceGroupName atlas-rg -DeploymentName atlas-deploy|Inspect deployment operation outcomes.
+Test-AzResourceGroupDeployment -ResourceGroupName atlas-rg -TemplateFile main.json|Validate an ARM template against the example group; provide required template parameters.
+New-AzResourceGroupDeployment -ResourceGroupName atlas-rg -TemplateFile main.json -WhatIf|Preview deployment changes without provisioning resources; provide required parameters.
+@Azure PowerShell|Az Compute|42,45,76,88|Az.Compute|compute
+Get-AzVM|List VM configuration objects in the active subscription.
+Get-AzVM -ResourceGroupName atlas-rg -Name vm-lab -Status|Inspect runtime instance status for the named VM.
+Get-AzVMSize -Location eastus|List available VM sizes in the example region.
+Get-AzComputeResourceSku|List available compute SKUs and restrictions in the subscription.
+Get-AzVMImagePublisher -Location eastus|List image publishers for the selected region.
+Get-AzVMImageOffer -Location eastus -PublisherName Canonical|List image offers from the specified publisher.
+Get-AzVMExtension -ResourceGroupName atlas-rg -VMName vm-lab|Inspect installed VM extensions.
+Get-AzVMSize -ResourceGroupName atlas-rg -VMName vm-lab|List VM resize options for the named instance.
+Get-AzVMBootDiagnosticsData|Retrieve configured VM boot diagnostic data; use authorized VM scope and protect output.
+Get-AzAvailabilitySet|List availability sets.
+Get-AzVmss|List virtual machine scale sets.
+Get-AzVmssVM -ResourceGroupName atlas-rg -VMScaleSetName vmss-lab|Inspect scale set VM instances.
+Get-AzDisk|List managed disks.
+Get-AzSnapshot|List managed disk snapshots.
+Get-AzGallery|List Azure Compute Galleries.
+Get-AzGalleryImageDefinition -ResourceGroupName atlas-rg -GalleryName gallerylab|List image definitions in the specified gallery.
+Start-AzVM -ResourceGroupName atlas-rg -Name vm-lab|Start the approved virtual machine.
+Stop-AzVM -ResourceGroupName atlas-rg -Name vm-lab|Stop and normally deallocate the VM; confirm workload outage first.
+Restart-AzVM -ResourceGroupName atlas-rg -Name vm-lab|Restart the named VM under an approved change.
+@Azure PowerShell|Az Network|26,27,29,30,42,76|Az.Network|network
+Get-AzVirtualNetwork|List virtual networks.
+Get-AzVirtualNetworkSubnetConfig|Inspect subnet configuration from a supplied VNet object.
+Get-AzVirtualNetworkPeering|Inspect peering configuration for a supplied VNet and resource group.
+Get-AzNetworkInterface|List network interface resources.
+Get-AzEffectiveRouteTable -ResourceGroupName atlas-rg -NetworkInterfaceName nic-lab|Retrieve effective routes for an eligible NIC.
+Get-AzEffectiveNetworkSecurityGroup -ResourceGroupName atlas-rg -NetworkInterfaceName nic-lab|Retrieve effective network security rules associated with the NIC.
+Get-AzNetworkSecurityGroup|List NSGs and configuration.
+Get-AzNetworkSecurityRuleConfig|Inspect rule configuration from a supplied NSG object.
+Get-AzRouteTable|List user-defined route tables.
+Get-AzPublicIpAddress|List public IP configuration.
+Get-AzLoadBalancer|List load balancers and their configurations.
+Get-AzApplicationGateway|List Application Gateways.
+Get-AzApplicationGatewayBackendHealth|Query the backend health of an authorized gateway.
+Get-AzPrivateEndpoint|List private endpoint resources.
+Get-AzPrivateLinkService|List Private Link service resources.
+Get-AzVirtualNetworkGateway|List virtual network gateway configuration.
+Get-AzVirtualNetworkGatewayConnection|List VPN gateway connections and metadata.
+Get-AzExpressRouteCircuit|List ExpressRoute circuits.
+Get-AzNetworkWatcher|List Network Watcher instances.
+Test-AzNetworkWatcherIPFlow|Evaluate an approved test flow against effective NSG rules.
+Get-AzNetworkWatcherNextHop|Inspect next-hop selection for a supplied VM and destination.
+Get-AzFirewall|List Azure Firewall resources.
+Get-AzNatGateway|List NAT gateway resources.
+Get-AzBastion|List Azure Bastion hosts.
+@Azure PowerShell|Az Storage and Backup|33,42,76,81,82,84|Az.Storage|storage
+Get-AzStorageAccount|List storage account management-plane metadata without retrieving keys.
+Get-AzStorageAccountNetworkRuleSet -ResourceGroupName atlas-rg -Name stlabexample|Inspect network restrictions for the selected storage account.
+Get-AzStorageBlobServiceProperty -ResourceGroupName atlas-rg -StorageAccountName stlabexample|Inspect blob service versioning and retention properties.
+Get-AzStorageFileServiceProperty -ResourceGroupName atlas-rg -StorageAccountName stlabexample|Inspect file service settings.
+Get-AzStorageContainer|List containers using an explicitly configured authorized storage context.
+Get-AzStorageBlob|List blob metadata using an authorized context and container.
+Get-AzRmStorageShare|List management-plane Azure Files shares for the supplied account.
+Get-AzRecoveryServicesVault|List Recovery Services vaults.
+Get-AzRecoveryServicesBackupProtectionPolicy|List backup policies in the supplied authorized vault context.
+Get-AzRecoveryServicesBackupItem|Inspect protected backup items for supplied workload/container scope.
+Get-AzRecoveryServicesBackupJob|List backup and restore jobs at the selected vault scope.
+Get-AzRecoveryServicesBackupRecoveryPoint|List recovery points for an explicitly supplied backup item.
+@Azure PowerShell|Az Security and Identity|20,42,66,68,69,70,76|Az.Resources|security
+Get-AzRoleAssignment|Inspect role assignments visible in the selected Azure scope.
+Get-AzRoleDefinition|List Azure RBAC role definitions.
+Get-AzRoleDefinition -Name Reader|Inspect the built-in Reader role permissions.
+Get-AzADUser|List directory user objects visible through authorized Graph access.
+Get-AzADGroup|List Entra groups.
+Get-AzADGroupMember|Inspect direct membership of a specified Entra group.
+Get-AzADApplication|List app registrations.
+Get-AzADServicePrincipal|List enterprise service principal objects.
+Get-AzUserAssignedIdentity|List user-assigned managed identities.
+Get-AzKeyVault|List vault metadata and configuration.
+Get-AzKeyVaultKey -VaultName kv-lab|List key metadata; do not request key material.
+Get-AzKeyVaultSecret -VaultName kv-lab|List secret metadata; avoid specifying a secret name when inventorying only.
+Get-AzKeyVaultCertificate -VaultName kv-lab|List certificate metadata.
+Get-AzSecurityAssessment|List available Defender for Cloud assessments.
+Get-AzSecurityAlert|Inspect Defender for Cloud alerts.
+Get-AzSecurityPricing|Inspect Defender for Cloud pricing tier configuration.
+@Azure PowerShell|Az Observability and Workloads|42,47,51,56,57,71,73,74,76|Az.Monitor|observability and workloads
+Get-AzActivityLog -StartTime (Get-Date).AddHours(-1)|Retrieve recent Azure management-plane activity events.
+Get-AzMetricDefinition|Discover metric names and supported aggregations for a supplied resource ID.
+Get-AzMetric|Read metric time series for a supplied resource ID and selected metrics.
+Get-AzDiagnosticSetting|Inspect diagnostic export settings for a specified resource.
+Get-AzDiagnosticSettingCategory|Discover diagnostic categories supported by the resource.
+Get-AzActionGroup|List Azure Monitor action groups.
+Get-AzMetricAlertRuleV2|Inspect metric alert definitions.
+Get-AzOperationalInsightsWorkspace|List Log Analytics workspaces.
+Invoke-AzOperationalInsightsQuery|Run a KQL query on an explicitly authorized workspace with a bounded time range.
+Search-AzGraph|Query Azure Resource Graph using an explicit resource query and scope.
+Get-AzAksCluster|List AKS managed clusters.
+Get-AzAksNodePool|Inspect pools for the specified AKS cluster.
+Get-AzContainerRegistry|List container registries.
+Get-AzWebApp|List App Service web applications.
+Get-AzAppServicePlan|List App Service plans.
+Get-AzFunctionApp|List Function Apps.
+Get-AzSqlServer|List logical Azure SQL servers.
+Get-AzSqlDatabase|Inspect databases for the specified logical server.
+Get-AzCosmosDBAccount|List Cosmos DB accounts.
+@Microsoft Graph PowerShell|Entra identity and governance|20,61,64,66,69,70,76|graph|identity
+Get-MgContext|Inspect current Graph authentication context and granted scopes.
+Get-MgUser -Top 20 -Property Id,DisplayName,UserPrincipalName,AccountEnabled|Retrieve a bounded set of directory user metadata with explicit properties.
+Get-MgGroup -Top 20|Retrieve a bounded sample of accessible groups.
+Get-MgGroupMember -GroupId GROUP_ID -All|Enumerate direct group members; results may be paginated.
+Get-MgGroupTransitiveMember -GroupId GROUP_ID -All|Enumerate direct and nested members where supported.
+Get-MgUserMemberOf -UserId USER_ID -All|Inspect direct memberships of the specified user.
+Get-MgUserTransitiveMemberOf -UserId USER_ID -All|Inspect transitive membership relationships for a user.
+Get-MgApplication -Top 20|Retrieve a bounded set of application registrations.
+Get-MgServicePrincipal -Top 20|Retrieve a bounded set of service principal objects.
+Get-MgServicePrincipalAppRoleAssignment -ServicePrincipalId OBJECT_ID -All|Inspect app role assignments granted to the named service principal.
+Get-MgOauth2PermissionGrant -All|Inspect delegated OAuth permission grants subject to authorized Graph permissions.
+Get-MgIdentityConditionalAccessPolicy -All|List Conditional Access policy settings.
+Get-MgIdentityConditionalAccessNamedLocation -All|List configured Conditional Access named locations.
+Get-MgAuditLogSignIn -Top 50|Retrieve a bounded set of sign-in records; licensing and permissions apply.
+Get-MgAuditLogDirectoryAudit -Top 50|Retrieve recent directory audit records.
+Get-MgRoleManagementDirectoryRoleDefinition -All|List Entra directory role definitions.
+Get-MgRoleManagementDirectoryRoleAssignment -All|List directory role assignments visible to the authorized identity.
+Get-MgRoleManagementDirectoryRoleEligibilityScheduleInstance -All|Inspect eligible directory role schedule instances; PIM permissions apply.
+Get-MgRoleManagementDirectoryRoleAssignmentScheduleInstance -All|Inspect active directory role schedule instances.
+Get-MgDevice -Top 50|Retrieve directory-registered device metadata.
+Get-MgDeviceManagementManagedDevice -Top 50|Retrieve a bounded set of Intune-managed device records; Intune permissions apply.
+Get-MgSubscribedSku -All|List subscribed licensing SKUs and capacity metadata.
+Get-MgSecurityAlertV2 -Top 50|Retrieve a bounded set of Microsoft Graph security alerts from supported providers.
+Get-MgSecurityIncident -Top 50|Retrieve a bounded set of security incidents from the supported Graph security API.
+@Google Cloud BigQuery|Data warehouse administration|43,57,59,60,73|bq|warehouse
+bq version|Show the installed BigQuery command-line tool version.
+bq ls --project_id=atlas-example|List datasets accessible in the named project.
+bq ls atlas-example:lab|List tables in the named dataset.
+bq show --format=prettyjson atlas-example:lab|Inspect dataset configuration and access metadata.
+bq show --schema --format=prettyjson atlas-example:lab.events|Print table schema metadata without retrieving rows.
+bq show --format=prettyjson atlas-example:lab.events|Inspect table metadata including partitioning where configured.
+bq ls -j -a --max_results=20|List a bounded sample of visible project jobs; additional job visibility permissions may be required.
+bq show -j JOB_ID|Inspect job status, statistics and error metadata for a job in the appropriate location.
+bq query --use_legacy_sql=false --dry_run 'SELECT COUNT(*) FROM `atlas-example.lab.events`'|Estimate bytes processed and validate a query without executing it.
+bq query --use_legacy_sql=false --maximum_bytes_billed=100000000 'SELECT COUNT(*) FROM `atlas-example.lab.events`'|Execute a bounded-cost count query if the selected table exists and access permits.
+bq mk --dataset atlas-example:lab|Create the example dataset with separately approved location and access settings.
+bq update --description='Approved training dataset' atlas-example:lab|Update dataset description without replacing table data.
+bq head -n 10 atlas-example:lab.events|Read up to ten rows from the named table; requires data access and may expose sensitive records.
+@Google Cloud Security Operations|UDM searches|43,69,73,75|udm|security analytics
+metadata.event_type = "USER_LOGIN"|Find normalized user login events in Google SecOps within the selected search time window.
+metadata.event_type = "NETWORK_DNS"|Find normalized DNS network events when supported by ingested parsers.
+metadata.event_type = "PROCESS_LAUNCH"|Find process launch telemetry in normalized UDM events.
+metadata.event_type = "NETWORK_CONNECTION"|Find normalized network connection events.
+metadata.event_type = "FILE_CREATION"|Find normalized file creation events.
+metadata.event_type = "USER_CREATION"|Find normalized user creation events.
+metadata.event_type = "USER_LOGIN" AND security_result.action = "BLOCK"|Find login-related events with a normalized block action; confirm source semantics.
+principal.hostname = "WS01"|Find events whose normalized principal hostname is WS01.
+principal.ip = "192.0.2.10"|Find events containing the documentation-range principal IP address.
+target.ip = "198.51.100.10"|Find events containing the documentation-range target IP address.
+target.hostname = "WEB01"|Find normalized events targeting the example hostname.
+target.user.userid = "alice"|Find events whose target user ID matches the example identity.
+principal.user.userid = "alice"|Find events whose principal user ID matches the example identity.
+network.dns.questions.name = "example.com"|Find DNS questions for the illustrative domain when normalized by the parser.
+security_result.action = "BLOCK"|Find events whose normalized security result action is BLOCK; absence of a result is not an allow decision.
+@Azure Sentinel KQL|Security analytics|42,69,73,75|kql|security telemetry
+SecurityIncident | where TimeGenerated > ago(7d) | summarize arg_max(TimeGenerated, *) by IncidentNumber | summarize count() by Severity, Status|Count the most recent incident record per incident number by severity and status.
+SecurityAlert | where TimeGenerated > ago(24h) | summarize Alerts=count() by AlertSeverity, ProductName|Summarize recent alerts by severity and source product.
+SigninLogs | where TimeGenerated > ago(24h) | where ResultType != "0" | summarize Failures=count() by UserPrincipalName | top 20 by Failures|Rank identities by failed sign-in records; result codes require context.
+SigninLogs | where TimeGenerated > ago(7d) | summarize Countries=dcount(Location), Events=count() by UserPrincipalName|Estimate unique reported sign-in locations per identity; location is not definitive proof of travel.
+SigninLogs | where TimeGenerated > ago(24h) | summarize count() by ConditionalAccessStatus|Summarize recorded Conditional Access evaluation status for recent sign-ins.
+AuditLogs | where TimeGenerated > ago(24h) | summarize Changes=count() by OperationName, Result|Summarize directory audit operations and results.
+AzureActivity | where TimeGenerated > ago(24h) | summarize count() by OperationNameValue, ActivityStatusValue|Summarize Azure control-plane operations by name and recorded status.
+AzureActivity | where TimeGenerated > ago(7d) | where OperationNameValue =~ "MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE" | project TimeGenerated, Caller, ResourceId, ActivityStatusValue|Review recent role assignment write operations and their result status.
+Heartbeat | summarize LastSeen=max(TimeGenerated) by Computer | where LastSeen < ago(15m)|Identify previously observed computers without a heartbeat in the past 15 minutes; account for ingestion delay and decommissioning.
+Syslog | where TimeGenerated > ago(1h) | summarize Events=count() by Computer, SeverityLevel|Count recent Linux syslog events by host and severity.
+SecurityEvent | where TimeGenerated > ago(24h) | where EventID == 4625 | summarize Failures=count() by Computer, Account|Group Windows failed logon events by computer and account.
+SecurityEvent | where TimeGenerated > ago(24h) | where EventID in (4720,4722,4725,4726) | summarize count() by EventID, Computer|Summarize Windows account creation, enablement, disablement and deletion audit events.
+SecurityEvent | where TimeGenerated > ago(24h) | where EventID in (4728,4732,4756) | project TimeGenerated, Computer, EventID, Account|Review group member-addition events for global, local and universal security groups.
+DeviceProcessEvents | where Timestamp > ago(24h) | summarize Events=count() by FileName | top 20 by Events|Summarize process telemetry by executable name in Defender XDR hunting or connected tables.
+DeviceNetworkEvents | where Timestamp > ago(24h) | summarize Connections=count() by RemoteIP | top 20 by Connections|Rank remote IP addresses by observed endpoint network events.
+DeviceLogonEvents | where Timestamp > ago(24h) | summarize count() by ActionType, LogonType|Summarize endpoint logon telemetry by action and logon type.
+DeviceFileEvents | where Timestamp > ago(24h) | summarize Events=count() by ActionType|Count endpoint file event types for recent telemetry baseline analysis.
+DeviceInfo | summarize arg_max(Timestamp, *) by DeviceId | summarize Devices=count() by OSPlatform|Summarize latest known device records by operating-system platform.
+CommonSecurityLog | where TimeGenerated > ago(1h) | summarize count() by DeviceVendor, DeviceProduct, Activity|Summarize CEF-derived records by vendor, product and activity.
+Usage | where TimeGenerated > ago(7d) | where IsBillable == true | summarize Quantity=sum(Quantity) by DataType, QuantityUnit|Summarize reported billable ingestion quantity by table and unit; not a complete billing calculation.
+@Google Cloud Logging|Log Explorer filters|43,69,73,75|logging|logging filters
+severity >= ERROR|Filter log entries to error severity or higher according to Cloud Logging ordering.
+resource.type="gce_instance" AND severity>=WARNING|Filter VM-associated log entries to warning or higher.
+resource.type="k8s_container" AND severity>=ERROR|Filter high-severity GKE container log entries.
+resource.type="cloud_run_revision" AND severity>=ERROR|Find high-severity Cloud Run revision entries.
+resource.type="cloudsql_database" AND severity>=ERROR|Find high-severity Cloud SQL database entries when logs are available.
+log_id("cloudaudit.googleapis.com/activity")|Select Cloud Audit Logs Admin Activity entries from the current log scope.
+log_id("cloudaudit.googleapis.com/data_access")|Select Data Access audit entries where enabled and visible.
+log_id("cloudaudit.googleapis.com/policy")|Select Policy Denied audit entries.
+log_id("cloudaudit.googleapis.com/system_event")|Select System Event audit entries.
+protoPayload.methodName:"SetIamPolicy"|Find audit method names containing SetIamPolicy across services.
+protoPayload.authenticationInfo.principalEmail="alice@example.com"|Find matching authenticated principal email in audit entries; identity may be redacted.
+protoPayload.status.code=7|Find audit records reporting canonical permission-denied status code 7.
+protoPayload.serviceName="compute.googleapis.com"|Filter audit entries associated with Compute Engine service methods.
+protoPayload.serviceName="iam.googleapis.com"|Filter audit entries associated with IAM service methods.
+protoPayload.serviceName="storage.googleapis.com"|Filter audit entries associated with Cloud Storage methods.
+protoPayload.serviceName="container.googleapis.com"|Filter audit entries associated with GKE control-plane API methods.
+resource.type="gce_subnetwork" AND log_id("compute.googleapis.com/vpc_flows")|Select available sampled VPC Flow Log entries for subnet monitored resources.
+log_id("compute.googleapis.com/firewall")|Select available VPC firewall rule logging entries.
+httpRequest.status>=500|Find log entries with structured HTTP server error status codes.
+jsonPayload.message:"timeout"|Find entries whose structured message field contains timeout; field availability varies.

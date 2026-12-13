@@ -1,0 +1,26 @@
+// Partitioned SDK-derived data; entry order preserved.
+import {entries as p0} from './aws-models-part-00.js';
+import {entries as p1} from './aws-models-part-01.js';
+import {entries as p2} from './aws-models-part-02.js';
+import {entries as p3} from './aws-models-part-03.js';
+import {entries as p4} from './aws-models-part-04.js';
+import {entries as p5} from './aws-models-part-05.js';
+import {entries as p6} from './aws-models-part-06.js';
+import {entries as p7} from './aws-models-part-07.js';
+import {entries as p8} from './aws-models-part-08.js';
+import {entries as p9} from './aws-models-part-09.js';
+import {entries as p10} from './aws-models-part-10.js';
+import {entries as p11} from './aws-models-part-11.js';
+import {entries as p12} from './aws-models-part-12.js';
+import {entries as p13} from './aws-models-part-13.js';
+import {entries as p14} from './aws-models-part-14.js';
+import {entries as p15} from './aws-models-part-15.js';
+import {entries as p16} from './aws-models-part-16.js';
+import {entries as p17} from './aws-models-part-17.js';
+import {entries as p18} from './aws-models-part-18.js';
+import {entries as p19} from './aws-models-part-19.js';
+import {entries as p20} from './aws-models-part-20.js';
+import {entries as p21} from './aws-models-part-21.js';
+import {entries as p22} from './aws-models-part-22.js';
+import {entries as p23} from './aws-models-part-23.js';
+export const awsTemplates=[...p0,...p1,...p2,...p3,...p4,...p5,...p6,...p7,...p8,...p9,...p10,...p11,...p12,...p13,...p14,...p15,...p16,...p17,...p18,...p19,...p20,...p21,...p22,...p23];

@@ -1,0 +1,469 @@
+{
+  "entries": 553,
+  "oldReferences": 256,
+  "additionalEntries": 297,
+  "kinds": {
+    "expression": 28,
+    "reference only": 268,
+    "simulator-only": 187,
+    "real + simulated": 70
+  },
+  "simulatorCoverage": 257,
+  "sectionsCovered": 90,
+  "lessons": 288,
+  "labs": 104,
+  "minimumPerSection": 3,
+  "renderRoutes": 953,
+  "coverage": [
+    {
+      "module": "m6",
+      "title": "CPU architecture",
+      "entries": 7
+    },
+    {
+      "module": "m7",
+      "title": "Memory engineering",
+      "entries": 7
+    },
+    {
+      "module": "m8",
+      "title": "Server hardware",
+      "entries": 10
+    },
+    {
+      "module": "m9",
+      "title": "Firmware & boot",
+      "entries": 6
+    },
+    {
+      "module": "m10",
+      "title": "Operating system internals",
+      "entries": 5
+    },
+    {
+      "module": "m11",
+      "title": "Windows desktop",
+      "entries": 9
+    },
+    {
+      "module": "m12",
+      "title": "Windows Server",
+      "entries": 7
+    },
+    {
+      "module": "m13",
+      "title": "Windows administration",
+      "entries": 17
+    },
+    {
+      "module": "m14",
+      "title": "Performance & diagnostics",
+      "entries": 4
+    },
+    {
+      "module": "m15",
+      "title": "PowerShell & recovery",
+      "entries": 11
+    },
+    {
+      "module": "m16",
+      "title": "AD architecture",
+      "entries": 8
+    },
+    {
+      "module": "m17",
+      "title": "Identity provisioning",
+      "entries": 7
+    },
+    {
+      "module": "m18",
+      "title": "Group Policy",
+      "entries": 5
+    },
+    {
+      "module": "m19",
+      "title": "Directory protocols & recovery",
+      "entries": 16
+    },
+    {
+      "module": "m20",
+      "title": "Entra & hybrid identity",
+      "entries": 8
+    },
+    {
+      "module": "m21",
+      "title": "Linux distributions",
+      "entries": 10
+    },
+    {
+      "module": "m22",
+      "title": "Linux files and access",
+      "entries": 10
+    },
+    {
+      "module": "m23",
+      "title": "Linux services and resources",
+      "entries": 10
+    },
+    {
+      "module": "m24",
+      "title": "Linux security and recovery",
+      "entries": 8
+    },
+    {
+      "module": "m25",
+      "title": "UNIX and macOS",
+      "entries": 8
+    },
+    {
+      "module": "m26",
+      "title": "TCP/IP and subnetting",
+      "entries": 10
+    },
+    {
+      "module": "m27",
+      "title": "DNS DHCP IPAM and time",
+      "entries": 14
+    },
+    {
+      "module": "m28",
+      "title": "Switching and routing",
+      "entries": 8
+    },
+    {
+      "module": "m29",
+      "title": "Network access and security",
+      "entries": 6
+    },
+    {
+      "module": "m30",
+      "title": "Network operations and delivery",
+      "entries": 7
+    },
+    {
+      "module": "m31",
+      "title": "Partitions and filesystems",
+      "entries": 12
+    },
+    {
+      "module": "m32",
+      "title": "RAID and redundancy",
+      "entries": 3
+    },
+    {
+      "module": "m33",
+      "title": "Enterprise storage fabrics",
+      "entries": 3
+    },
+    {
+      "module": "m34",
+      "title": "Volume and object management",
+      "entries": 6
+    },
+    {
+      "module": "m35",
+      "title": "Storage diagnostics",
+      "entries": 10
+    },
+    {
+      "module": "m36",
+      "title": "VMware administration",
+      "entries": 4
+    },
+    {
+      "module": "m37",
+      "title": "Hyper-V administration",
+      "entries": 4
+    },
+    {
+      "module": "m38",
+      "title": "KVM Proxmox and QEMU",
+      "entries": 7
+    },
+    {
+      "module": "m39",
+      "title": "VM lifecycle and clusters",
+      "entries": 6
+    },
+    {
+      "module": "m40",
+      "title": "Virtual infrastructure operations",
+      "entries": 3
+    },
+    {
+      "module": "m41",
+      "title": "AWS infrastructure",
+      "entries": 10
+    },
+    {
+      "module": "m42",
+      "title": "Microsoft Azure administration",
+      "entries": 8
+    },
+    {
+      "module": "m43",
+      "title": "Google Cloud administration",
+      "entries": 8
+    },
+    {
+      "module": "m44",
+      "title": "Hybrid and multicloud infrastructure",
+      "entries": 6
+    },
+    {
+      "module": "m45",
+      "title": "Cloud operations and FinOps",
+      "entries": 5
+    },
+    {
+      "module": "m46",
+      "title": "Docker and Podman",
+      "entries": 8
+    },
+    {
+      "module": "m47",
+      "title": "Kubernetes architecture",
+      "entries": 7
+    },
+    {
+      "module": "m48",
+      "title": "Kubernetes workloads and services",
+      "entries": 11
+    },
+    {
+      "module": "m49",
+      "title": "GitOps and cluster lifecycle",
+      "entries": 7
+    },
+    {
+      "module": "m50",
+      "title": "Kubernetes operations studio",
+      "entries": 13
+    },
+    {
+      "module": "m51",
+      "title": "IIS administration",
+      "entries": 8
+    },
+    {
+      "module": "m52",
+      "title": "Apache and NGINX",
+      "entries": 6
+    },
+    {
+      "module": "m53",
+      "title": "Load balancing and application delivery",
+      "entries": 5
+    },
+    {
+      "module": "m54",
+      "title": "Application runtimes and middleware",
+      "entries": 7
+    },
+    {
+      "module": "m55",
+      "title": "Messaging and API operations",
+      "entries": 4
+    },
+    {
+      "module": "m56",
+      "title": "Microsoft SQL Server administration",
+      "entries": 5
+    },
+    {
+      "module": "m57",
+      "title": "PostgreSQL MySQL and MariaDB",
+      "entries": 7
+    },
+    {
+      "module": "m58",
+      "title": "Oracle MongoDB and Redis",
+      "entries": 6
+    },
+    {
+      "module": "m59",
+      "title": "Database performance engineering",
+      "entries": 4
+    },
+    {
+      "module": "m60",
+      "title": "Database reliability and recovery",
+      "entries": 9
+    },
+    {
+      "module": "m61",
+      "title": "Microsoft 365 tenant administration",
+      "entries": 7
+    },
+    {
+      "module": "m62",
+      "title": "Exchange and mail flow",
+      "entries": 8
+    },
+    {
+      "module": "m63",
+      "title": "Collaboration and data governance",
+      "entries": 7
+    },
+    {
+      "module": "m64",
+      "title": "Endpoint enrollment and device compliance",
+      "entries": 6
+    },
+    {
+      "module": "m65",
+      "title": "Software deployment and patching",
+      "entries": 7
+    },
+    {
+      "module": "m66",
+      "title": "OS hardening and security baselines",
+      "entries": 14
+    },
+    {
+      "module": "m67",
+      "title": "Vulnerability and remediation management",
+      "entries": 4
+    },
+    {
+      "module": "m68",
+      "title": "Encryption PKI and secrets",
+      "entries": 8
+    },
+    {
+      "module": "m69",
+      "title": "Endpoint security and telemetry",
+      "entries": 10
+    },
+    {
+      "module": "m70",
+      "title": "Zero Trust and privileged operations",
+      "entries": 4
+    },
+    {
+      "module": "m71",
+      "title": "Infrastructure monitoring and alerting",
+      "entries": 8
+    },
+    {
+      "module": "m72",
+      "title": "Prometheus and Grafana",
+      "entries": 11
+    },
+    {
+      "module": "m73",
+      "title": "Centralized logging and retention",
+      "entries": 11
+    },
+    {
+      "module": "m74",
+      "title": "OpenTelemetry and reliability engineering",
+      "entries": 5
+    },
+    {
+      "module": "m75",
+      "title": "Network operations center workflows",
+      "entries": 4
+    },
+    {
+      "module": "m76",
+      "title": "PowerShell administration automation",
+      "entries": 21
+    },
+    {
+      "module": "m77",
+      "title": "Bash and Python administration",
+      "entries": 17
+    },
+    {
+      "module": "m78",
+      "title": "Ansible configuration engineering",
+      "entries": 10
+    },
+    {
+      "module": "m79",
+      "title": "Infrastructure as code and configuration drift",
+      "entries": 9
+    },
+    {
+      "module": "m80",
+      "title": "CI/CD and change-safe automation",
+      "entries": 10
+    },
+    {
+      "module": "m81",
+      "title": "Backup design and retention",
+      "entries": 4
+    },
+    {
+      "module": "m82",
+      "title": "Backup platforms and restoration",
+      "entries": 7
+    },
+    {
+      "module": "m83",
+      "title": "Clustering and high availability",
+      "entries": 5
+    },
+    {
+      "module": "m84",
+      "title": "Business continuity and recovery objectives",
+      "entries": 5
+    },
+    {
+      "module": "m85",
+      "title": "Disaster recovery and trusted reconstruction",
+      "entries": 10
+    },
+    {
+      "module": "m86",
+      "title": "IT service management and incident handling",
+      "entries": 4
+    },
+    {
+      "module": "m87",
+      "title": "Change control, CMDB and asset lifecycle",
+      "entries": 4
+    },
+    {
+      "module": "m88",
+      "title": "Physical data center operations",
+      "entries": 7
+    },
+    {
+      "module": "m89",
+      "title": "Specialized infrastructure and legacy systems",
+      "entries": 6
+    },
+    {
+      "module": "m90",
+      "title": "Migration, capacity and infrastructure retirement",
+      "entries": 6
+    },
+    {
+      "module": "m91",
+      "title": "Integrated enterprise dependency engineering",
+      "entries": 8
+    },
+    {
+      "module": "m92",
+      "title": "Advanced troubleshooting methodology",
+      "entries": 5
+    },
+    {
+      "module": "m93",
+      "title": "Practical labs and operational playbooks",
+      "entries": 6
+    },
+    {
+      "module": "m94",
+      "title": "Shift operations and incident prioritization",
+      "entries": 10
+    },
+    {
+      "module": "m95",
+      "title": "Professional architecture and certification practice",
+      "entries": 5
+    }
+  ]
+}

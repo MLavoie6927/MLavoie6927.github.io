@@ -1,0 +1,10 @@
+{
+  "name": "atlas-sysadmin",
+  "version": "123.0.0-rc.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "serve": "node serve.js"
+  }
+}

@@ -1,0 +1,3 @@
+// Pure engineering calculators; inputs are bounded and no host hardware is accessed.
+export function memoryPlan(ram,commit,page){for(const n of [ram,commit,page])if(!Number.isFinite(n)||n<0||n>1048576)throw Error('Enter finite values between 0 and 1,048,576 GiB.');if(ram<=0)throw Error('RAM must be positive.');const limit=ram+page;return {limit,headroom:limit-commit,percent:Math.round(commit/limit*1000)/10}}
+export function pcie(generation,lanes){const speeds={1:2.5,2:5,3:8,4:16,5:32};if(!Object.hasOwn(speeds,generation)||![1,2,4,8,16].includes(lanes))throw Error('Select a supported generation and lane width.');return Math.round(speeds[generation]*lanes*(generation<=2?0.8:128/130)/8*1000)/1000}

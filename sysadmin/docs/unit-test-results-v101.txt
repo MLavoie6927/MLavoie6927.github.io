@@ -1,0 +1,1430 @@
+
+> atlas-sysadmin@100.0.0-rc.1 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: cloud cost separates compute storage and transfer
+ok 1 - cloud cost separates compute storage and transfer
+  ---
+  duration_ms: 2.150019
+  type: 'test'
+  ...
+# Subtest: pod capacity is per node and preserves failure headroom
+ok 2 - pod capacity is per node and preserves failure headroom
+  ---
+  duration_ms: 0.275455
+  type: 'test'
+  ...
+# Subtest: restore estimate includes validation and log replay
+ok 3 - restore estimate includes validation and log replay
+  ---
+  duration_ms: 0.296907
+  type: 'test'
+  ...
+# Subtest: DNS outage propagates into cloud and edge service
+ok 4 - DNS outage propagates into cloud and edge service
+  ---
+  duration_ms: 3.099638
+  type: 'test'
+  ...
+# Subtest: storage fault propagates to container data and database
+ok 5 - storage fault propagates to container data and database
+  ---
+  duration_ms: 2.554298
+  type: 'test'
+  ...
+# Subtest: Kubernetes selector repair restores edge routing
+ok 6 - Kubernetes selector repair restores edge routing
+  ---
+  duration_ms: 1.006827
+  type: 'test'
+  ...
+# Subtest: approved node capacity cannot be exceeded
+ok 7 - approved node capacity cannot be exceeded
+  ---
+  duration_ms: 0.684571
+  type: 'test'
+  ...
+# Subtest: PITR fails without continuous WAL or isolated target
+ok 8 - PITR fails without continuous WAL or isolated target
+  ---
+  duration_ms: 1.902856
+  type: 'test'
+  ...
+# Subtest: PITR validation cannot precede restore
+ok 9 - PITR validation cannot precede restore
+  ---
+  duration_ms: 1.073967
+  type: 'test'
+  ...
+# Subtest: GitOps and FinOps approval gates reject mutations
+ok 10 - GitOps and FinOps approval gates reject mutations
+  ---
+  duration_ms: 1.62644
+  type: 'test'
+  ...
+# Subtest: runtime repair rejects unverified artifacts
+ok 11 - runtime repair rejects unverified artifacts
+  ---
+  duration_ms: 0.689128
+  type: 'test'
+  ...
+# Subtest: Redis cache cleanup rejects non-cache data
+ok 12 - Redis cache cleanup rejects non-cache data
+  ---
+  duration_ms: 0.634806
+  type: 'test'
+  ...
+# Subtest: legacy state migrates without losing existing data
+ok 13 - legacy state migrates without losing existing data
+  ---
+  duration_ms: 1.282221
+  type: 'test'
+  ...
+# Subtest: all 20 new lab IDs are distinct and sequential workflow required
+ok 14 - all 20 new lab IDs are distinct and sequential workflow required
+  ---
+  duration_ms: 26.944395
+  type: 'test'
+  ...
+# Subtest: scenario cpu: complete workflow
+ok 15 - scenario cpu: complete workflow
+  ---
+  duration_ms: 5.378691
+  type: 'test'
+  ...
+# Subtest: scenario memory: complete workflow
+ok 16 - scenario memory: complete workflow
+  ---
+  duration_ms: 1.450896
+  type: 'test'
+  ...
+# Subtest: scenario ecc: complete workflow
+ok 17 - scenario ecc: complete workflow
+  ---
+  duration_ms: 2.277771
+  type: 'test'
+  ...
+# Subtest: scenario thermal: complete workflow
+ok 18 - scenario thermal: complete workflow
+  ---
+  duration_ms: 1.099586
+  type: 'test'
+  ...
+# Subtest: scenario boot: complete workflow
+ok 19 - scenario boot: complete workflow
+  ---
+  duration_ms: 1.426178
+  type: 'test'
+  ...
+# Subtest: scenario secure: complete workflow
+ok 20 - scenario secure: complete workflow
+  ---
+  duration_ms: 1.425326
+  type: 'test'
+  ...
+# Subtest: scenario driver: complete workflow
+ok 21 - scenario driver: complete workflow
+  ---
+  duration_ms: 1.967053
+  type: 'test'
+  ...
+# Subtest: scenario disk: complete workflow
+ok 22 - scenario disk: complete workflow
+  ---
+  duration_ms: 2.661078
+  type: 'test'
+  ...
+# Subtest: scenario dns: complete workflow
+ok 23 - scenario dns: complete workflow
+  ---
+  duration_ms: 1.981124
+  type: 'test'
+  ...
+# Subtest: scenario print: complete workflow
+ok 24 - scenario print: complete workflow
+  ---
+  duration_ms: 1.780041
+  type: 'test'
+  ...
+# Subtest: scenario role: complete workflow
+ok 25 - scenario role: complete workflow
+  ---
+  duration_ms: 1.145856
+  type: 'test'
+  ...
+# Subtest: scenario registry: complete workflow
+ok 26 - scenario registry: complete workflow
+  ---
+  duration_ms: 1.031083
+  type: 'test'
+  ...
+# Subtest: scenario task: complete workflow
+ok 27 - scenario task: complete workflow
+  ---
+  duration_ms: 1.004653
+  type: 'test'
+  ...
+# Subtest: scenario user: complete workflow
+ok 28 - scenario user: complete workflow
+  ---
+  duration_ms: 1.048549
+  type: 'test'
+  ...
+# Subtest: scenario group: complete workflow
+ok 29 - scenario group: complete workflow
+  ---
+  duration_ms: 1.393109
+  type: 'test'
+  ...
+# Subtest: scenario ou: complete workflow
+ok 30 - scenario ou: complete workflow
+  ---
+  duration_ms: 0.626023
+  type: 'test'
+  ...
+# Subtest: scenario gpo: complete workflow
+ok 31 - scenario gpo: complete workflow
+  ---
+  duration_ms: 0.850031
+  type: 'test'
+  ...
+# Subtest: scenario repl: complete workflow
+ok 32 - scenario repl: complete workflow
+  ---
+  duration_ms: 0.653665
+  type: 'test'
+  ...
+# Subtest: scenario time: complete workflow
+ok 33 - scenario time: complete workflow
+  ---
+  duration_ms: 0.812334
+  type: 'test'
+  ...
+# Subtest: scenario cert: complete workflow
+ok 34 - scenario cert: complete workflow
+  ---
+  duration_ms: 0.652593
+  type: 'test'
+  ...
+# Subtest: scenario sync: complete workflow
+ok 35 - scenario sync: complete workflow
+  ---
+  duration_ms: 0.643309
+  type: 'test'
+  ...
+# Subtest: scenario mfa: complete workflow
+ok 36 - scenario mfa: complete workflow
+  ---
+  duration_ms: 1.033286
+  type: 'test'
+  ...
+# Subtest: scenario ca: complete workflow
+ok 37 - scenario ca: complete workflow
+  ---
+  duration_ms: 0.97616
+  type: 'test'
+  ...
+# Subtest: scenario pim: complete workflow
+ok 38 - scenario pim: complete workflow
+  ---
+  duration_ms: 0.928789
+  type: 'test'
+  ...
+# Subtest: scenario linuxpkg: complete workflow
+ok 39 - scenario linuxpkg: complete workflow
+  ---
+  duration_ms: 4.816435
+  type: 'test'
+  ...
+# Subtest: scenario linuxacl: complete workflow
+ok 40 - scenario linuxacl: complete workflow
+  ---
+  duration_ms: 0.935509
+  type: 'test'
+  ...
+# Subtest: scenario linuxsvc: complete workflow
+ok 41 - scenario linuxsvc: complete workflow
+  ---
+  duration_ms: 0.933896
+  type: 'test'
+  ...
+# Subtest: scenario linuxmac: complete workflow
+ok 42 - scenario linuxmac: complete workflow
+  ---
+  duration_ms: 0.957402
+  type: 'test'
+  ...
+# Subtest: scenario bsdsvc: complete workflow
+ok 43 - scenario bsdsvc: complete workflow
+  ---
+  duration_ms: 1.29446
+  type: 'test'
+  ...
+# Subtest: scenario route: complete workflow
+ok 44 - scenario route: complete workflow
+  ---
+  duration_ms: 0.921969
+  type: 'test'
+  ...
+# Subtest: scenario dhcp: complete workflow
+ok 45 - scenario dhcp: complete workflow
+  ---
+  duration_ms: 0.823711
+  type: 'test'
+  ...
+# Subtest: scenario vlan: complete workflow
+ok 46 - scenario vlan: complete workflow
+  ---
+  duration_ms: 0.900717
+  type: 'test'
+  ...
+# Subtest: scenario fw: complete workflow
+ok 47 - scenario fw: complete workflow
+  ---
+  duration_ms: 1.012866
+  type: 'test'
+  ...
+# Subtest: scenario lb: complete workflow
+ok 48 - scenario lb: complete workflow
+  ---
+  duration_ms: 0.845564
+  type: 'test'
+  ...
+# Subtest: scenario mount: complete workflow
+ok 49 - scenario mount: complete workflow
+  ---
+  duration_ms: 0.859445
+  type: 'test'
+  ...
+# Subtest: scenario raid: complete workflow
+ok 50 - scenario raid: complete workflow
+  ---
+  duration_ms: 0.892464
+  type: 'test'
+  ...
+# Subtest: scenario san: complete workflow
+ok 51 - scenario san: complete workflow
+  ---
+  duration_ms: 1.156261
+  type: 'test'
+  ...
+# Subtest: scenario thin: complete workflow
+ok 52 - scenario thin: complete workflow
+  ---
+  duration_ms: 0.866825
+  type: 'test'
+  ...
+# Subtest: scenario quota: complete workflow
+ok 53 - scenario quota: complete workflow
+  ---
+  duration_ms: 0.841638
+  type: 'test'
+  ...
+# Subtest: scenario vmware: complete workflow
+ok 54 - scenario vmware: complete workflow
+  ---
+  duration_ms: 0.874077
+  type: 'test'
+  ...
+# Subtest: scenario hyperv: complete workflow
+ok 55 - scenario hyperv: complete workflow
+  ---
+  duration_ms: 0.835909
+  type: 'test'
+  ...
+# Subtest: scenario kvm: complete workflow
+ok 56 - scenario kvm: complete workflow
+  ---
+  duration_ms: 0.860326
+  type: 'test'
+  ...
+# Subtest: scenario cluster: complete workflow
+ok 57 - scenario cluster: complete workflow
+  ---
+  duration_ms: 0.866325
+  type: 'test'
+  ...
+# Subtest: scenario vmops: complete workflow
+ok 58 - scenario vmops: complete workflow
+  ---
+  duration_ms: 1.204875
+  type: 'test'
+  ...
+# Subtest: scenario aws: complete workflow
+ok 59 - scenario aws: complete workflow
+  ---
+  duration_ms: 1.818149
+  type: 'test'
+  ...
+# Subtest: scenario azure: complete workflow
+ok 60 - scenario azure: complete workflow
+  ---
+  duration_ms: 0.712583
+  type: 'test'
+  ...
+# Subtest: scenario gcp: complete workflow
+ok 61 - scenario gcp: complete workflow
+  ---
+  duration_ms: 0.566504
+  type: 'test'
+  ...
+# Subtest: scenario hybrid: complete workflow
+ok 62 - scenario hybrid: complete workflow
+  ---
+  duration_ms: 0.950161
+  type: 'test'
+  ...
+# Subtest: scenario finops: complete workflow
+ok 63 - scenario finops: complete workflow
+  ---
+  duration_ms: 0.612653
+  type: 'test'
+  ...
+# Subtest: scenario docker: complete workflow
+ok 64 - scenario docker: complete workflow
+  ---
+  duration_ms: 1.303714
+  type: 'test'
+  ...
+# Subtest: scenario kubeapi: complete workflow
+ok 65 - scenario kubeapi: complete workflow
+  ---
+  duration_ms: 2.015956
+  type: 'test'
+  ...
+# Subtest: scenario kubesvc: complete workflow
+ok 66 - scenario kubesvc: complete workflow
+  ---
+  duration_ms: 4.219996
+  type: 'test'
+  ...
+# Subtest: scenario gitops: complete workflow
+ok 67 - scenario gitops: complete workflow
+  ---
+  duration_ms: 1.292837
+  type: 'test'
+  ...
+# Subtest: scenario kubeschedule: complete workflow
+ok 68 - scenario kubeschedule: complete workflow
+  ---
+  duration_ms: 0.602648
+  type: 'test'
+  ...
+# Subtest: scenario iis: complete workflow
+ok 69 - scenario iis: complete workflow
+  ---
+  duration_ms: 1.463395
+  type: 'test'
+  ...
+# Subtest: scenario nginxconf: complete workflow
+ok 70 - scenario nginxconf: complete workflow
+  ---
+  duration_ms: 0.870531
+  type: 'test'
+  ...
+# Subtest: scenario haproxy: complete workflow
+ok 71 - scenario haproxy: complete workflow
+  ---
+  duration_ms: 1.536815
+  type: 'test'
+  ...
+# Subtest: scenario runtime: complete workflow
+ok 72 - scenario runtime: complete workflow
+  ---
+  duration_ms: 0.953396
+  type: 'test'
+  ...
+# Subtest: scenario queue: complete workflow
+ok 73 - scenario queue: complete workflow
+  ---
+  duration_ms: 0.732053
+  type: 'test'
+  ...
+# Subtest: scenario sqlagent: complete workflow
+ok 74 - scenario sqlagent: complete workflow
+  ---
+  duration_ms: 5.209286
+  type: 'test'
+  ...
+# Subtest: scenario postgres: complete workflow
+ok 75 - scenario postgres: complete workflow
+  ---
+  duration_ms: 0.879785
+  type: 'test'
+  ...
+# Subtest: scenario redis: complete workflow
+ok 76 - scenario redis: complete workflow
+  ---
+  duration_ms: 0.941828
+  type: 'test'
+  ...
+# Subtest: scenario dbpool: complete workflow
+ok 77 - scenario dbpool: complete workflow
+  ---
+  duration_ms: 0.962089
+  type: 'test'
+  ...
+# Subtest: scenario pitr: complete workflow
+ok 78 - scenario pitr: complete workflow
+  ---
+  duration_ms: 0.906866
+  type: 'test'
+  ...
+# Subtest: scenario license: complete workflow
+ok 79 - scenario license: complete workflow
+  ---
+  duration_ms: 1.440389
+  type: 'test'
+  ...
+# Subtest: scenario mailflow: complete workflow
+ok 80 - scenario mailflow: complete workflow
+  ---
+  duration_ms: 0.939935
+  type: 'test'
+  ...
+# Subtest: scenario sharing: complete workflow
+ok 81 - scenario sharing: complete workflow
+  ---
+  duration_ms: 0.889159
+  type: 'test'
+  ...
+# Subtest: scenario compliance: complete workflow
+ok 82 - scenario compliance: complete workflow
+  ---
+  duration_ms: 1.223433
+  type: 'test'
+  ...
+# Subtest: scenario patchring: complete workflow
+ok 83 - scenario patchring: complete workflow
+  ---
+  duration_ms: 0.920106
+  type: 'test'
+  ...
+# Subtest: scenario baseline: complete workflow
+ok 84 - scenario baseline: complete workflow
+  ---
+  duration_ms: 0.987807
+  type: 'test'
+  ...
+# Subtest: scenario vuln: complete workflow
+ok 85 - scenario vuln: complete workflow
+  ---
+  duration_ms: 0.927057
+  type: 'test'
+  ...
+# Subtest: scenario vault: complete workflow
+ok 86 - scenario vault: complete workflow
+  ---
+  duration_ms: 0.922289
+  type: 'test'
+  ...
+# Subtest: scenario edr: complete workflow
+ok 87 - scenario edr: complete workflow
+  ---
+  duration_ms: 0.920176
+  type: 'test'
+  ...
+# Subtest: scenario privilege: complete workflow
+ok 88 - scenario privilege: complete workflow
+  ---
+  duration_ms: 0.935098
+  type: 'test'
+  ...
+# Subtest: scenario alerting: complete workflow
+ok 89 - scenario alerting: complete workflow
+  ---
+  duration_ms: 0.989951
+  type: 'test'
+  ...
+# Subtest: scenario scrape: complete workflow
+ok 90 - scenario scrape: complete workflow
+  ---
+  duration_ms: 3.59166
+  type: 'test'
+  ...
+# Subtest: scenario parser: complete workflow
+ok 91 - scenario parser: complete workflow
+  ---
+  duration_ms: 1.299467
+  type: 'test'
+  ...
+# Subtest: scenario tracing: complete workflow
+ok 92 - scenario tracing: complete workflow
+  ---
+  duration_ms: 0.96271
+  type: 'test'
+  ...
+# Subtest: scenario noc: complete workflow
+ok 93 - scenario noc: complete workflow
+  ---
+  duration_ms: 1.285687
+  type: 'test'
+  ...
+# Subtest: scenario psautomation: complete workflow
+ok 94 - scenario psautomation: complete workflow
+  ---
+  duration_ms: 0.831262
+  type: 'test'
+  ...
+# Subtest: scenario joblock: complete workflow
+ok 95 - scenario joblock: complete workflow
+  ---
+  duration_ms: 0.817251
+  type: 'test'
+  ...
+# Subtest: scenario ansible: complete workflow
+ok 96 - scenario ansible: complete workflow
+  ---
+  duration_ms: 0.795759
+  type: 'test'
+  ...
+# Subtest: scenario iac: complete workflow
+ok 97 - scenario iac: complete workflow
+  ---
+  duration_ms: 0.841607
+  type: 'test'
+  ...
+# Subtest: scenario pipeline: complete workflow
+ok 98 - scenario pipeline: complete workflow
+  ---
+  duration_ms: 0.868008
+  type: 'test'
+  ...
+# Subtest: scenario backupchain: complete workflow
+ok 99 - scenario backupchain: complete workflow
+  ---
+  duration_ms: 1.04235
+  type: 'test'
+  ...
+# Subtest: scenario baremetal: complete workflow
+ok 100 - scenario baremetal: complete workflow
+  ---
+  duration_ms: 2.055355
+  type: 'test'
+  ...
+# Subtest: scenario ha-cluster: complete workflow
+ok 101 - scenario ha-cluster: complete workflow
+  ---
+  duration_ms: 0.877152
+  type: 'test'
+  ...
+# Subtest: scenario drill: complete workflow
+ok 102 - scenario drill: complete workflow
+  ---
+  duration_ms: 0.924242
+  type: 'test'
+  ...
+# Subtest: scenario trustedrestore: complete workflow
+ok 103 - scenario trustedrestore: complete workflow
+  ---
+  duration_ms: 0.769008
+  type: 'test'
+  ...
+# Subtest: scenario incident: complete workflow
+ok 104 - scenario incident: complete workflow
+  ---
+  duration_ms: 0.599543
+  type: 'test'
+  ...
+# Subtest: scenario cmdb: complete workflow
+ok 105 - scenario cmdb: complete workflow
+  ---
+  duration_ms: 0.590971
+  type: 'test'
+  ...
+# Subtest: scenario rackpower: complete workflow
+ok 106 - scenario rackpower: complete workflow
+  ---
+  duration_ms: 0.822058
+  type: 'test'
+  ...
+# Subtest: scenario hpc: complete workflow
+ok 107 - scenario hpc: complete workflow
+  ---
+  duration_ms: 0.899254
+  type: 'test'
+  ...
+# Subtest: scenario migration: complete workflow
+ok 108 - scenario migration: complete workflow
+  ---
+  duration_ms: 0.846345
+  type: 'test'
+  ...
+# Subtest: scenario regionrecovery: complete workflow
+ok 109 - scenario regionrecovery: complete workflow
+  ---
+  duration_ms: 0.895128
+  type: 'test'
+  ...
+# Subtest: scenario rootcause: complete workflow
+ok 110 - scenario rootcause: complete workflow
+  ---
+  duration_ms: 1.409373
+  type: 'test'
+  ...
+# Subtest: scenario runbook: complete workflow
+ok 111 - scenario runbook: complete workflow
+  ---
+  duration_ms: 1.161619
+  type: 'test'
+  ...
+# Subtest: scenario handoff: complete workflow
+ok 112 - scenario handoff: complete workflow
+  ---
+  duration_ms: 1.757978
+  type: 'test'
+  ...
+# Subtest: scenario capstone: complete workflow
+ok 113 - scenario capstone: complete workflow
+  ---
+  duration_ms: 1.715263
+  type: 'test'
+  ...
+# Subtest: scenario compound-region: complete workflow
+ok 114 - scenario compound-region: complete workflow
+  ---
+  duration_ms: 2.844524
+  type: 'test'
+  ...
+# Subtest: scenario compound-data: complete workflow
+ok 115 - scenario compound-data: complete workflow
+  ---
+  duration_ms: 2.519895
+  type: 'test'
+  ...
+# Subtest: scenario compound-rack: complete workflow
+ok 116 - scenario compound-rack: complete workflow
+  ---
+  duration_ms: 1.489132
+  type: 'test'
+  ...
+# Subtest: scenario compound-migration: complete workflow
+ok 117 - scenario compound-migration: complete workflow
+  ---
+  duration_ms: 1.855004
+  type: 'test'
+  ...
+# Subtest: scenario compound-handoff: complete workflow
+ok 118 - scenario compound-handoff: complete workflow
+  ---
+  duration_ms: 1.668333
+  type: 'test'
+  ...
+# Subtest: DNS dependency propagation
+ok 119 - DNS dependency propagation
+  ---
+  duration_ms: 0.808618
+  type: 'test'
+  ...
+# Subtest: reject unsupported and shell input without mutation
+ok 120 - reject unsupported and shell input without mutation
+  ---
+  duration_ms: 0.476668
+  type: 'test'
+  ...
+# Subtest: firmware prerequisite
+ok 121 - firmware prerequisite
+  ---
+  duration_ms: 0.529157
+  type: 'test'
+  ...
+# Subtest: GPO prerequisite
+ok 122 - GPO prerequisite
+  ---
+  duration_ms: 0.536528
+  type: 'test'
+  ...
+# Subtest: idempotent scoped group grant
+ok 123 - idempotent scoped group grant
+  ---
+  duration_ms: 1.534461
+  type: 'test'
+  ...
+# Subtest: curriculum schema
+ok 124 - curriculum schema
+  ---
+  duration_ms: 2.334346
+  type: 'test'
+  ...
+# Subtest: command reference schema
+ok 125 - command reference schema
+  ---
+  duration_ms: 0.243747
+  type: 'test'
+  ...
+# Subtest: ordered diagnosis and verification are required
+ok 126 - ordered diagnosis and verification are required
+  ---
+  duration_ms: 1.405276
+  type: 'test'
+  ...
+# Subtest: memory planner computes headroom and rejects invalid values
+ok 127 - memory planner computes headroom and rejects invalid values
+  ---
+  duration_ms: 0.388915
+  type: 'test'
+  ...
+# Subtest: PCIe throughput includes encoding overhead
+ok 128 - PCIe throughput includes encoding overhead
+  ---
+  duration_ms: 0.181864
+  type: 'test'
+  ...
+# Subtest: IPv4 boundary cases
+ok 129 - IPv4 boundary cases
+  ---
+  duration_ms: 0.470098
+  type: 'test'
+  ...
+# Subtest: RAID sizing
+ok 130 - RAID sizing
+  ---
+  duration_ms: 0.236146
+  type: 'test'
+  ...
+# Subtest: VM admission preserves one-host reserve
+ok 131 - VM admission preserves one-host reserve
+  ---
+  duration_ms: 0.153541
+  type: 'test'
+  ...
+# Subtest: guest recovery fails with missing capacity
+ok 132 - guest recovery fails with missing capacity
+  ---
+  duration_ms: 0.739785
+  type: 'test'
+  ...
+# Subtest: network fault propagates to guest and web health
+ok 133 - network fault propagates to guest and web health
+  ---
+  duration_ms: 0.729919
+  type: 'test'
+  ...
+# Subtest: all prior command references preserved in glossary
+ok 134 - all prior command references preserved in glossary
+  ---
+  duration_ms: 27.162843
+  type: 'test'
+  ...
+# Subtest: all supported exact commands have a unique definition and simulator status
+ok 135 - all supported exact commands have a unique definition and simulator status
+  ---
+  duration_ms: 54.509773
+  type: 'test'
+  ...
+# Subtest: each section includes commands and each entry has valid module links and meaningful explanation
+ok 136 - each section includes commands and each entry has valid module links and meaningful explanation
+  ---
+  duration_ms: 3.215693
+  type: 'test'
+  ...
+# Subtest: every exact lab command is documented in its own module, preserving workflow order
+ok 137 - every exact lab command is documented in its own module, preserving workflow order
+  ---
+  duration_ms: 80.151466
+  type: 'test'
+  ...
+# Subtest: synthetic operations clearly distinguished from real examples
+ok 138 - synthetic operations clearly distinguished from real examples
+  ---
+  duration_ms: 0.843861
+  type: 'test'
+  ...
+# Subtest: combined case-insensitive query, module and type filters work
+ok 139 - combined case-insensitive query, module and type filters work
+  ---
+  duration_ms: 1.646349
+  type: 'test'
+  ...
+# Subtest: command cards render meaning below escaped command, including special characters
+ok 140 - command cards render meaning below escaped command, including special characters
+  ---
+  duration_ms: 2.606296
+  type: 'test'
+  ...
+# Subtest: pagination has bounded results and deterministic last page
+ok 141 - pagination has bounded results and deterministic last page
+  ---
+  duration_ms: 0.604821
+  type: 'test'
+  ...
+# Subtest: module command panel provides contextual exact references and lesson connections
+ok 142 - module command panel provides contextual exact references and lesson connections
+  ---
+  duration_ms: 0.525822
+  type: 'test'
+  ...
+# Subtest: landing link change preserves all previous content and is idempotent
+ok 143 - landing link change preserves all previous content and is idempotent
+  ---
+  duration_ms: 1.587011
+  type: 'test'
+  ...
+# Subtest: Codex integration dry-run leaves files intact and apply installs only the scoped runtime
+ok 144 - Codex integration dry-run leaves files intact and apply installs only the scoped runtime
+  ---
+  duration_ms: 49.938267
+  type: 'test'
+  ...
+# Subtest: all new workflows reject remediation without evidence
+ok 145 - all new workflows reject remediation without evidence
+  ---
+  duration_ms: 16.291404
+  type: 'test'
+  ...
+# Subtest: all new workflows reject unauthorized change atomically
+ok 146 - all new workflows reject unauthorized change atomically
+  ---
+  duration_ms: 12.890175
+  type: 'test'
+  ...
+# Subtest: license prerequisite is enforced
+ok 147 - license prerequisite is enforced
+  ---
+  duration_ms: 1.391686
+  type: 'test'
+  ...
+# Subtest: mailflow prerequisite is enforced
+ok 148 - mailflow prerequisite is enforced
+  ---
+  duration_ms: 0.582868
+  type: 'test'
+  ...
+# Subtest: sharing prerequisite is enforced
+ok 149 - sharing prerequisite is enforced
+  ---
+  duration_ms: 0.595167
+  type: 'test'
+  ...
+# Subtest: compliance prerequisite is enforced
+ok 150 - compliance prerequisite is enforced
+  ---
+  duration_ms: 0.504269
+  type: 'test'
+  ...
+# Subtest: patchring prerequisite is enforced
+ok 151 - patchring prerequisite is enforced
+  ---
+  duration_ms: 0.68424
+  type: 'test'
+  ...
+# Subtest: baseline prerequisite is enforced
+ok 152 - baseline prerequisite is enforced
+  ---
+  duration_ms: 0.505461
+  type: 'test'
+  ...
+# Subtest: vuln prerequisite is enforced
+ok 153 - vuln prerequisite is enforced
+  ---
+  duration_ms: 0.833525
+  type: 'test'
+  ...
+# Subtest: vault prerequisite is enforced
+ok 154 - vault prerequisite is enforced
+  ---
+  duration_ms: 0.834957
+  type: 'test'
+  ...
+# Subtest: edr prerequisite is enforced
+ok 155 - edr prerequisite is enforced
+  ---
+  duration_ms: 0.866996
+  type: 'test'
+  ...
+# Subtest: privilege prerequisite is enforced
+ok 156 - privilege prerequisite is enforced
+  ---
+  duration_ms: 0.604962
+  type: 'test'
+  ...
+# Subtest: alerting prerequisite is enforced
+ok 157 - alerting prerequisite is enforced
+  ---
+  duration_ms: 0.887597
+  type: 'test'
+  ...
+# Subtest: scrape prerequisite is enforced
+ok 158 - scrape prerequisite is enforced
+  ---
+  duration_ms: 0.780916
+  type: 'test'
+  ...
+# Subtest: parser prerequisite is enforced
+ok 159 - parser prerequisite is enforced
+  ---
+  duration_ms: 0.63054
+  type: 'test'
+  ...
+# Subtest: tracing prerequisite is enforced
+ok 160 - tracing prerequisite is enforced
+  ---
+  duration_ms: 0.534925
+  type: 'test'
+  ...
+# Subtest: noc prerequisite is enforced
+ok 161 - noc prerequisite is enforced
+  ---
+  duration_ms: 0.686705
+  type: 'test'
+  ...
+# Subtest: psautomation prerequisite is enforced
+ok 162 - psautomation prerequisite is enforced
+  ---
+  duration_ms: 0.730921
+  type: 'test'
+  ...
+# Subtest: joblock prerequisite is enforced
+ok 163 - joblock prerequisite is enforced
+  ---
+  duration_ms: 0.512803
+  type: 'test'
+  ...
+# Subtest: ansible prerequisite is enforced
+ok 164 - ansible prerequisite is enforced
+  ---
+  duration_ms: 0.694246
+  type: 'test'
+  ...
+# Subtest: iac prerequisite is enforced
+ok 165 - iac prerequisite is enforced
+  ---
+  duration_ms: 0.860035
+  type: 'test'
+  ...
+# Subtest: pipeline prerequisite is enforced
+ok 166 - pipeline prerequisite is enforced
+  ---
+  duration_ms: 0.510599
+  type: 'test'
+  ...
+# Subtest: rotation requires verification before retiring old secret
+ok 167 - rotation requires verification before retiring old secret
+  ---
+  duration_ms: 2.212312
+  type: 'test'
+  ...
+# Subtest: DNS outage propagates into operations telemetry and email
+ok 168 - DNS outage propagates into operations telemetry and email
+  ---
+  duration_ms: 1.236562
+  type: 'test'
+  ...
+# Subtest: verification fails when network dependency unavailable and can retry
+ok 169 - verification fails when network dependency unavailable and can retry
+  ---
+  duration_ms: 1.602364
+  type: 'test'
+  ...
+# Subtest: pilot patch and pipeline do not change broader production
+ok 170 - pilot patch and pipeline do not change broader production
+  ---
+  duration_ms: 1.993513
+  type: 'test'
+  ...
+# Subtest: license repair is idempotent and does not consume another seat
+ok 171 - license repair is idempotent and does not consume another seat
+  ---
+  duration_ms: 1.078785
+  type: 'test'
+  ...
+# Subtest: migration preserves old lab data and stage
+ok 172 - migration preserves old lab data and stage
+  ---
+  duration_ms: 1.829656
+  type: 'test'
+  ...
+# Subtest: all lab IDs distinct and commands exist
+ok 173 - all lab IDs distinct and commands exist
+  ---
+  duration_ms: 0.518931
+  type: 'test'
+  ...
+# Subtest: SLO error budget calculation and zero failure budget
+ok 174 - SLO error budget calculation and zero failure budget
+  ---
+  duration_ms: 0.489017
+  type: 'test'
+  ...
+# Subtest: log storage includes replicas and reserved free capacity
+ok 175 - log storage includes replicas and reserved free capacity
+  ---
+  duration_ms: 0.225459
+  type: 'test'
+  ...
+# Subtest: rollout wave estimates round up
+ok 176 - rollout wave estimates round up
+  ---
+  duration_ms: 0.240312
+  type: 'test'
+  ...
+# Subtest: 20 original runbooks cover each new milestone with rollback and verification
+ok 177 - 20 original runbooks cover each new milestone with rollback and verification
+  ---
+  duration_ms: 0.193621
+  type: 'test'
+  ...
+# Subtest: automation examples have language, purpose, code and safety context
+ok 178 - automation examples have language, purpose, code and safety context
+  ---
+  duration_ms: 0.075173
+  type: 'test'
+  ...
+# Subtest: backupchain: diagnosis, authorization, and final verification required
+ok 179 - backupchain: diagnosis, authorization, and final verification required
+  ---
+  duration_ms: 3.76427
+  type: 'test'
+  ...
+# Subtest: baremetal: diagnosis, authorization, and final verification required
+ok 180 - baremetal: diagnosis, authorization, and final verification required
+  ---
+  duration_ms: 0.930382
+  type: 'test'
+  ...
+# Subtest: ha-cluster: diagnosis, authorization, and final verification required
+ok 181 - ha-cluster: diagnosis, authorization, and final verification required
+  ---
+  duration_ms: 0.850421
+  type: 'test'
+  ...
+# Subtest: drill: diagnosis, authorization, and final verification required
+ok 182 - drill: diagnosis, authorization, and final verification required
+  ---
+  duration_ms: 1.561502
+  type: 'test'
+  ...
+# Subtest: trustedrestore: diagnosis, authorization, and final verification required
+ok 183 - trustedrestore: diagnosis, authorization, and final verification required
+  ---
+  duration_ms: 0.800816
+  type: 'test'
+  ...
+# Subtest: incident: diagnosis, authorization, and final verification required
+ok 184 - incident: diagnosis, authorization, and final verification required
+  ---
+  duration_ms: 0.645312
+  type: 'test'
+  ...
+# Subtest: cmdb: diagnosis, authorization, and final verification required
+ok 185 - cmdb: diagnosis, authorization, and final verification required
+  ---
+  duration_ms: 1.043481
+  type: 'test'
+  ...
+# Subtest: rackpower: diagnosis, authorization, and final verification required
+ok 186 - rackpower: diagnosis, authorization, and final verification required
+  ---
+  duration_ms: 0.857331
+  type: 'test'
+  ...
+# Subtest: hpc: diagnosis, authorization, and final verification required
+ok 187 - hpc: diagnosis, authorization, and final verification required
+  ---
+  duration_ms: 1.145586
+  type: 'test'
+  ...
+# Subtest: migration: diagnosis, authorization, and final verification required
+ok 188 - migration: diagnosis, authorization, and final verification required
+  ---
+  duration_ms: 0.947096
+  type: 'test'
+  ...
+# Subtest: regionrecovery: diagnosis, authorization, and final verification required
+ok 189 - regionrecovery: diagnosis, authorization, and final verification required
+  ---
+  duration_ms: 1.33502
+  type: 'test'
+  ...
+# Subtest: rootcause: diagnosis, authorization, and final verification required
+ok 190 - rootcause: diagnosis, authorization, and final verification required
+  ---
+  duration_ms: 0.594926
+  type: 'test'
+  ...
+# Subtest: runbook: diagnosis, authorization, and final verification required
+ok 191 - runbook: diagnosis, authorization, and final verification required
+  ---
+  duration_ms: 0.634065
+  type: 'test'
+  ...
+# Subtest: handoff: diagnosis, authorization, and final verification required
+ok 192 - handoff: diagnosis, authorization, and final verification required
+  ---
+  duration_ms: 0.608537
+  type: 'test'
+  ...
+# Subtest: capstone: diagnosis, authorization, and final verification required
+ok 193 - capstone: diagnosis, authorization, and final verification required
+  ---
+  duration_ms: 0.745723
+  type: 'test'
+  ...
+# Subtest: backupchain: safety prerequisite is enforced
+ok 194 - backupchain: safety prerequisite is enforced
+  ---
+  duration_ms: 0.61097
+  type: 'test'
+  ...
+# Subtest: baremetal: safety prerequisite is enforced
+ok 195 - baremetal: safety prerequisite is enforced
+  ---
+  duration_ms: 0.617229
+  type: 'test'
+  ...
+# Subtest: ha-cluster: safety prerequisite is enforced
+ok 196 - ha-cluster: safety prerequisite is enforced
+  ---
+  duration_ms: 0.471821
+  type: 'test'
+  ...
+# Subtest: drill: safety prerequisite is enforced
+ok 197 - drill: safety prerequisite is enforced
+  ---
+  duration_ms: 0.486282
+  type: 'test'
+  ...
+# Subtest: trustedrestore: safety prerequisite is enforced
+ok 198 - trustedrestore: safety prerequisite is enforced
+  ---
+  duration_ms: 0.639283
+  type: 'test'
+  ...
+# Subtest: incident: safety prerequisite is enforced
+ok 199 - incident: safety prerequisite is enforced
+  ---
+  duration_ms: 0.558922
+  type: 'test'
+  ...
+# Subtest: cmdb: safety prerequisite is enforced
+ok 200 - cmdb: safety prerequisite is enforced
+  ---
+  duration_ms: 0.552613
+  type: 'test'
+  ...
+# Subtest: rackpower: safety prerequisite is enforced
+ok 201 - rackpower: safety prerequisite is enforced
+  ---
+  duration_ms: 1.102932
+  type: 'test'
+  ...
+# Subtest: hpc: safety prerequisite is enforced
+ok 202 - hpc: safety prerequisite is enforced
+  ---
+  duration_ms: 0.799424
+  type: 'test'
+  ...
+# Subtest: migration: safety prerequisite is enforced
+ok 203 - migration: safety prerequisite is enforced
+  ---
+  duration_ms: 0.506142
+  type: 'test'
+  ...
+# Subtest: regionrecovery: safety prerequisite is enforced
+ok 204 - regionrecovery: safety prerequisite is enforced
+  ---
+  duration_ms: 0.761266
+  type: 'test'
+  ...
+# Subtest: rootcause: safety prerequisite is enforced
+ok 205 - rootcause: safety prerequisite is enforced
+  ---
+  duration_ms: 0.683229
+  type: 'test'
+  ...
+# Subtest: runbook: safety prerequisite is enforced
+ok 206 - runbook: safety prerequisite is enforced
+  ---
+  duration_ms: 0.470568
+  type: 'test'
+  ...
+# Subtest: handoff: safety prerequisite is enforced
+ok 207 - handoff: safety prerequisite is enforced
+  ---
+  duration_ms: 0.513834
+  type: 'test'
+  ...
+# Subtest: capstone: safety prerequisite is enforced
+ok 208 - capstone: safety prerequisite is enforced
+  ---
+  duration_ms: 0.513733
+  type: 'test'
+  ...
+# Subtest: compound-region: cannot skip upstream dependency
+ok 209 - compound-region: cannot skip upstream dependency
+  ---
+  duration_ms: 0.95592
+  type: 'test'
+  ...
+# Subtest: compound-data: cannot skip upstream dependency
+ok 210 - compound-data: cannot skip upstream dependency
+  ---
+  duration_ms: 0.51109
+  type: 'test'
+  ...
+# Subtest: compound-rack: cannot skip upstream dependency
+ok 211 - compound-rack: cannot skip upstream dependency
+  ---
+  duration_ms: 0.919104
+  type: 'test'
+  ...
+# Subtest: compound-migration: cannot skip upstream dependency
+ok 212 - compound-migration: cannot skip upstream dependency
+  ---
+  duration_ms: 0.460774
+  type: 'test'
+  ...
+# Subtest: compound-handoff: cannot skip upstream dependency
+ok 213 - compound-handoff: cannot skip upstream dependency
+  ---
+  duration_ms: 0.56438
+  type: 'test'
+  ...
+# Subtest: recovery validation retries after network failure
+ok 214 - recovery validation retries after network failure
+  ---
+  duration_ms: 1.384686
+  type: 'test'
+  ...
+# Subtest: older saved workspaces acquire recovery state without losing progress
+ok 215 - older saved workspaces acquire recovery state without losing progress
+  ---
+  duration_ms: 1.902836
+  type: 'test'
+  ...
+# Subtest: backup restore verification, not repair alone, marks chain healthy
+ok 216 - backup restore verification, not repair alone, marks chain healthy
+  ---
+  duration_ms: 1.239307
+  type: 'test'
+  ...
+# Subtest: recovery capacity calculations
+ok 217 - recovery capacity calculations
+  ---
+  duration_ms: 0.450279
+  type: 'test'
+  ...
+# Subtest: recovery window validates both objectives independently
+ok 218 - recovery window validates both objectives independently
+  ---
+  duration_ms: 0.155004
+  type: 'test'
+  ...
+# Subtest: redundant feed estimates use weaker feed
+ok 219 - redundant feed estimates use weaker feed
+  ---
+  duration_ms: 0.138309
+  type: 'test'
+  ...
+# Subtest: growth compounding and reserve
+ok 220 - growth compounding and reserve
+  ---
+  duration_ms: 0.141974
+  type: 'test'
+  ...
+# Subtest: junior: complete shift with priority and closure tracking
+ok 221 - junior: complete shift with priority and closure tracking
+  ---
+  duration_ms: 4.311624
+  type: 'test'
+  ...
+# Subtest: intermediate: complete shift with priority and closure tracking
+ok 222 - intermediate: complete shift with priority and closure tracking
+  ---
+  duration_ms: 3.788992
+  type: 'test'
+  ...
+# Subtest: senior: complete shift with priority and closure tracking
+ok 223 - senior: complete shift with priority and closure tracking
+  ---
+  duration_ms: 5.177589
+  type: 'test'
+  ...
+# Subtest: lead: complete shift with priority and closure tracking
+ok 224 - lead: complete shift with priority and closure tracking
+  ---
+  duration_ms: 8.381915
+  type: 'test'
+  ...
+# Subtest: shift rejects concurrent ownership; counts invalid commands and priority deviations
+ok 225 - shift rejects concurrent ownership; counts invalid commands and priority deviations
+  ---
+  duration_ms: 0.620305
+  type: 'test'
+  ...
+# Subtest: general: practice forms unique, bounded and correctly graded
+ok 226 - general: practice forms unique, bounded and correctly graded
+  ---
+  duration_ms: 0.927557
+  type: 'test'
+  ...
+# Subtest: windows: practice forms unique, bounded and correctly graded
+ok 227 - windows: practice forms unique, bounded and correctly graded
+  ---
+  duration_ms: 0.595547
+  type: 'test'
+  ...
+# Subtest: linux: practice forms unique, bounded and correctly graded
+ok 228 - linux: practice forms unique, bounded and correctly graded
+  ---
+  duration_ms: 0.403828
+  type: 'test'
+  ...
+# Subtest: cloud: practice forms unique, bounded and correctly graded
+ok 229 - cloud: practice forms unique, bounded and correctly graded
+  ---
+  duration_ms: 0.31211
+  type: 'test'
+  ...
+# Subtest: security: practice forms unique, bounded and correctly graded
+ok 230 - security: practice forms unique, bounded and correctly graded
+  ---
+  duration_ms: 0.30532
+  type: 'test'
+  ...
+# Subtest: recovery: practice forms unique, bounded and correctly graded
+ok 231 - recovery: practice forms unique, bounded and correctly graded
+  ---
+  duration_ms: 0.406442
+  type: 'test'
+  ...
+# Subtest: capstones and playbooks reference actual content
+ok 232 - capstones and playbooks reference actual content
+  ---
+  duration_ms: 0.26554
+  type: 'test'
+  ...
+# Subtest: all recovery commands are registered and milestone scope exists
+ok 233 - all recovery commands are registered and milestone scope exists
+  ---
+  duration_ms: 0.428005
+  type: 'test'
+  ...
+# Subtest: all application routes render through the actual app module with a minimal DOM adapter
+ok 234 - all application routes render through the actual app module with a minimal DOM adapter
+  ---
+  duration_ms: 116.824623
+  type: 'test'
+  ...
+# Subtest: curriculum audit: distinct titles within modules, valid choices, HTTPS references, valid routes
+ok 235 - curriculum audit: distinct titles within modules, valid choices, HTTPS references, valid routes
+  ---
+  duration_ms: 1.996507
+  type: 'test'
+  ...
+# Subtest: static runtime has restrictive CSP, no arbitrary shell execution or external network clients
+ok 236 - static runtime has restrictive CSP, no arbitrary shell execution or external network clients
+  ---
+  duration_ms: 16.557138
+  type: 'test'
+  ...
+1..236
+# tests 236
+# suites 0
+# pass 236
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 859.406114

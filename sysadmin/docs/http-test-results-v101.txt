@@ -1,0 +1,6 @@
+/ 200 text/html
+/data/command-glossary.js 200 text/javascript
+/data/command-additions.js 200 text/javascript
+/src/glossary-view.js 200 text/javascript
+/src/app.js 200 text/javascript
+/styles/main.css 200 text/css

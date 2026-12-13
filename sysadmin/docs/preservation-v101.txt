@@ -1,0 +1,23 @@
+Verified byte-identical baseline curriculum, simulator and storage files:
+data/lessons.js
+data/expansion.js
+data/resilience.js
+data/cloud-commands.js
+data/operations.js
+data/ops-commands.js
+data/professional.js
+data/commands.js
+data/cloud-app-db.js
+data/ops-playbooks.js
+src/ops-engine.js
+src/network-storage.js
+src/recovery-tools.js
+src/tools.js
+src/ops-tools.js
+src/engine.js
+src/cloud-tools.js
+src/expansion-engine.js
+src/academy.js
+src/cloud-engine.js
+src/storage.js
+src/resilience-engine.js

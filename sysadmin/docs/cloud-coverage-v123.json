@@ -1,0 +1,80 @@
+{
+  "glossaryEntries": 8721,
+  "netNewGlossaryEntries": 1030,
+  "providerCounts": {
+    "azure": 623,
+    "google": 509
+  },
+  "providerAreas": {
+    "Azure KQL / operational analytics": 8,
+    "Azure Sentinel KQL / Security analytics": 20,
+    "Azure CLI / Governance": 35,
+    "Azure CLI": 60,
+    "Azure CLI / operations": 107,
+    "Module reference": 5,
+    "Azure CLI / Containers and application services": 34,
+    "Azure CLI / Identity and security": 25,
+    "Azure CLI / Storage and recovery": 20,
+    "Azure CLI / Data and observability": 26,
+    "Azure CLI / Compute": 31,
+    "Azure": 5,
+    "Azure CLI / Networking": 43,
+    "Google Cloud BigQuery / Data warehouse administration": 13,
+    "Google BigQuery / administrative references": 6,
+    "Azure PowerShell / Az Accounts and Resources": 21,
+    "Google Cloud CLI / enterprise services": 53,
+    "Google Cloud CLI / GKE and workloads": 33,
+    "Google Cloud CLI / operations": 114,
+    "Google Cloud CLI": 49,
+    "Google Cloud CLI / Organization and IAM": 35,
+    "Google Cloud CLI / Storage and recovery": 19,
+    "Google Cloud CLI / Data and messaging": 31,
+    "Google Cloud CLI / Networking": 46,
+    "Google Cloud CLI / Compute and disks": 33,
+    "GCP": 5,
+    "Google Cloud CLI / Security and operations": 36,
+    "Azure PowerShell / Az Observability and Workloads": 19,
+    "Azure PowerShell / resource administration": 47,
+    "Azure PowerShell / Az Security and Identity": 16,
+    "Azure PowerShell / Az Network": 24,
+    "Azure PowerShell / Az Compute": 19,
+    "Azure PowerShell / Az Storage and Backup": 12,
+    "Microsoft Graph PowerShell / Entra identity and governance": 23,
+    "Microsoft 365 / Graph": 17,
+    "Entra": 2,
+    "Intune": 2,
+    "Microsoft 365": 3,
+    "Google Cloud Logging / Log Explorer filters": 20,
+    "Google Cloud Security Operations / UDM searches": 15
+  },
+  "providerNew": {
+    "azure": 534,
+    "google": 459
+  },
+  "glossaryKinds": {
+    "expression": 263,
+    "reference only": 2210,
+    "simulator-only": 187,
+    "real + simulated": 70,
+    "operation template": 5991
+  },
+  "glossaryOrigins": {
+    "Curated example": 1656,
+    "Legacy / simulator reference": 420,
+    "Curated cloud reference": 649,
+    "AWS API model template": 5996
+  },
+  "lessons": 325,
+  "sections": 90,
+  "technologyAreas": 467,
+  "newCloudLessons": {
+    "az": 18,
+    "gcp": 19
+  },
+  "cloudDecisionLabs": {
+    "az": 4,
+    "gcp": 4
+  },
+  "legacyPreserved": 7691,
+  "renderRoutes": 9163
+}

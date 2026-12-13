@@ -1,0 +1,2197 @@
+{
+  "total": 7691,
+  "byKind": {
+    "expression": 195,
+    "reference only": 1248,
+    "simulator-only": 187,
+    "real + simulated": 70,
+    "operation template": 5991
+  },
+  "byOrigin": {
+    "Curated example": 1273,
+    "Legacy / simulator reference": 422,
+    "AWS API model template": 5996
+  },
+  "sections": [
+    {
+      "milestone": 6,
+      "title": "CPU architecture",
+      "entries": 24
+    },
+    {
+      "milestone": 7,
+      "title": "Memory engineering",
+      "entries": 24
+    },
+    {
+      "milestone": 8,
+      "title": "Server hardware",
+      "entries": 28
+    },
+    {
+      "milestone": 9,
+      "title": "Firmware & boot",
+      "entries": 6
+    },
+    {
+      "milestone": 10,
+      "title": "Operating system internals",
+      "entries": 22
+    },
+    {
+      "milestone": 11,
+      "title": "Windows desktop",
+      "entries": 89
+    },
+    {
+      "milestone": 12,
+      "title": "Windows Server",
+      "entries": 18
+    },
+    {
+      "milestone": 13,
+      "title": "Windows administration",
+      "entries": 102
+    },
+    {
+      "milestone": 14,
+      "title": "Performance & diagnostics",
+      "entries": 101
+    },
+    {
+      "milestone": 15,
+      "title": "PowerShell & recovery",
+      "entries": 199
+    },
+    {
+      "milestone": 16,
+      "title": "AD architecture",
+      "entries": 41
+    },
+    {
+      "milestone": 17,
+      "title": "Identity provisioning",
+      "entries": 31
+    },
+    {
+      "milestone": 18,
+      "title": "Group Policy",
+      "entries": 11
+    },
+    {
+      "milestone": 19,
+      "title": "Directory protocols & recovery",
+      "entries": 49
+    },
+    {
+      "milestone": 20,
+      "title": "Entra & hybrid identity",
+      "entries": 53
+    },
+    {
+      "milestone": 21,
+      "title": "Linux distributions",
+      "entries": 148
+    },
+    {
+      "milestone": 22,
+      "title": "Linux files and access",
+      "entries": 149
+    },
+    {
+      "milestone": 23,
+      "title": "Linux services and resources",
+      "entries": 149
+    },
+    {
+      "milestone": 24,
+      "title": "Linux security and recovery",
+      "entries": 145
+    },
+    {
+      "milestone": 25,
+      "title": "UNIX and macOS",
+      "entries": 54
+    },
+    {
+      "milestone": 26,
+      "title": "TCP/IP and subnetting",
+      "entries": 459
+    },
+    {
+      "milestone": 27,
+      "title": "DNS DHCP IPAM and time",
+      "entries": 142
+    },
+    {
+      "milestone": 28,
+      "title": "Switching and routing",
+      "entries": 470
+    },
+    {
+      "milestone": 29,
+      "title": "Network access and security",
+      "entries": 493
+    },
+    {
+      "milestone": 30,
+      "title": "Network operations and delivery",
+      "entries": 473
+    },
+    {
+      "milestone": 31,
+      "title": "Partitions and filesystems",
+      "entries": 122
+    },
+    {
+      "milestone": 32,
+      "title": "RAID and redundancy",
+      "entries": 47
+    },
+    {
+      "milestone": 33,
+      "title": "Enterprise storage fabrics",
+      "entries": 116
+    },
+    {
+      "milestone": 34,
+      "title": "Volume and object management",
+      "entries": 120
+    },
+    {
+      "milestone": 35,
+      "title": "Storage diagnostics",
+      "entries": 118
+    },
+    {
+      "milestone": 36,
+      "title": "VMware administration",
+      "entries": 26
+    },
+    {
+      "milestone": 37,
+      "title": "Hyper-V administration",
+      "entries": 24
+    },
+    {
+      "milestone": 38,
+      "title": "KVM Proxmox and QEMU",
+      "entries": 35
+    },
+    {
+      "milestone": 39,
+      "title": "VM lifecycle and clusters",
+      "entries": 79
+    },
+    {
+      "milestone": 40,
+      "title": "Virtual infrastructure operations",
+      "entries": 78
+    },
+    {
+      "milestone": 41,
+      "title": "AWS infrastructure",
+      "entries": 6001
+    },
+    {
+      "milestone": 42,
+      "title": "Microsoft Azure administration",
+      "entries": 64
+    },
+    {
+      "milestone": 43,
+      "title": "Google Cloud administration",
+      "entries": 52
+    },
+    {
+      "milestone": 44,
+      "title": "Hybrid and multicloud infrastructure",
+      "entries": 361
+    },
+    {
+      "milestone": 45,
+      "title": "Cloud operations and FinOps",
+      "entries": 561
+    },
+    {
+      "milestone": 46,
+      "title": "Docker and Podman",
+      "entries": 88
+    },
+    {
+      "milestone": 47,
+      "title": "Kubernetes architecture",
+      "entries": 80
+    },
+    {
+      "milestone": 48,
+      "title": "Kubernetes workloads and services",
+      "entries": 86
+    },
+    {
+      "milestone": 49,
+      "title": "GitOps and cluster lifecycle",
+      "entries": 56
+    },
+    {
+      "milestone": 50,
+      "title": "Kubernetes operations studio",
+      "entries": 122
+    },
+    {
+      "milestone": 51,
+      "title": "IIS administration",
+      "entries": 128
+    },
+    {
+      "milestone": 52,
+      "title": "Apache and NGINX",
+      "entries": 126
+    },
+    {
+      "milestone": 53,
+      "title": "Load balancing and application delivery",
+      "entries": 161
+    },
+    {
+      "milestone": 54,
+      "title": "Application runtimes and middleware",
+      "entries": 126
+    },
+    {
+      "milestone": 55,
+      "title": "Messaging and API operations",
+      "entries": 150
+    },
+    {
+      "milestone": 56,
+      "title": "Microsoft SQL Server administration",
+      "entries": 286
+    },
+    {
+      "milestone": 57,
+      "title": "PostgreSQL MySQL and MariaDB",
+      "entries": 288
+    },
+    {
+      "milestone": 58,
+      "title": "Oracle MongoDB and Redis",
+      "entries": 283
+    },
+    {
+      "milestone": 59,
+      "title": "Database performance engineering",
+      "entries": 285
+    },
+    {
+      "milestone": 60,
+      "title": "Database reliability and recovery",
+      "entries": 289
+    },
+    {
+      "milestone": 61,
+      "title": "Microsoft 365 tenant administration",
+      "entries": 148
+    },
+    {
+      "milestone": 62,
+      "title": "Exchange and mail flow",
+      "entries": 50
+    },
+    {
+      "milestone": 63,
+      "title": "Collaboration and data governance",
+      "entries": 148
+    },
+    {
+      "milestone": 64,
+      "title": "Endpoint enrollment and device compliance",
+      "entries": 50
+    },
+    {
+      "milestone": 65,
+      "title": "Software deployment and patching",
+      "entries": 302
+    },
+    {
+      "milestone": 66,
+      "title": "OS hardening and security baselines",
+      "entries": 62
+    },
+    {
+      "milestone": 67,
+      "title": "Vulnerability and remediation management",
+      "entries": 343
+    },
+    {
+      "milestone": 68,
+      "title": "Encryption PKI and secrets",
+      "entries": 69
+    },
+    {
+      "milestone": 69,
+      "title": "Endpoint security and telemetry",
+      "entries": 394
+    },
+    {
+      "milestone": 70,
+      "title": "Zero Trust and privileged operations",
+      "entries": 387
+    },
+    {
+      "milestone": 71,
+      "title": "Infrastructure monitoring and alerting",
+      "entries": 212
+    },
+    {
+      "milestone": 72,
+      "title": "Prometheus and Grafana",
+      "entries": 213
+    },
+    {
+      "milestone": 73,
+      "title": "Centralized logging and retention",
+      "entries": 223
+    },
+    {
+      "milestone": 74,
+      "title": "OpenTelemetry and reliability engineering",
+      "entries": 210
+    },
+    {
+      "milestone": 75,
+      "title": "Network operations center workflows",
+      "entries": 48
+    },
+    {
+      "milestone": 76,
+      "title": "PowerShell administration automation",
+      "entries": 192
+    },
+    {
+      "milestone": 77,
+      "title": "Bash and Python administration",
+      "entries": 81
+    },
+    {
+      "milestone": 78,
+      "title": "Ansible configuration engineering",
+      "entries": 72
+    },
+    {
+      "milestone": 79,
+      "title": "Infrastructure as code and configuration drift",
+      "entries": 231
+    },
+    {
+      "milestone": 80,
+      "title": "CI/CD and change-safe automation",
+      "entries": 348
+    },
+    {
+      "milestone": 81,
+      "title": "Backup design and retention",
+      "entries": 180
+    },
+    {
+      "milestone": 82,
+      "title": "Backup platforms and restoration",
+      "entries": 183
+    },
+    {
+      "milestone": 83,
+      "title": "Clustering and high availability",
+      "entries": 9
+    },
+    {
+      "milestone": 84,
+      "title": "Business continuity and recovery objectives",
+      "entries": 188
+    },
+    {
+      "milestone": 85,
+      "title": "Disaster recovery and trusted reconstruction",
+      "entries": 146
+    },
+    {
+      "milestone": 86,
+      "title": "IT service management and incident handling",
+      "entries": 4
+    },
+    {
+      "milestone": 87,
+      "title": "Change control, CMDB and asset lifecycle",
+      "entries": 243
+    },
+    {
+      "milestone": 88,
+      "title": "Physical data center operations",
+      "entries": 12
+    },
+    {
+      "milestone": 89,
+      "title": "Specialized infrastructure and legacy systems",
+      "entries": 517
+    },
+    {
+      "milestone": 90,
+      "title": "Migration, capacity and infrastructure retirement",
+      "entries": 257
+    },
+    {
+      "milestone": 91,
+      "title": "Integrated enterprise dependency engineering",
+      "entries": 13
+    },
+    {
+      "milestone": 92,
+      "title": "Advanced troubleshooting methodology",
+      "entries": 10
+    },
+    {
+      "milestone": 93,
+      "title": "Practical labs and operational playbooks",
+      "entries": 204
+    },
+    {
+      "milestone": 94,
+      "title": "Shift operations and incident prioritization",
+      "entries": 10
+    },
+    {
+      "milestone": 95,
+      "title": "Professional architecture and certification practice",
+      "entries": 182
+    }
+  ],
+  "technologies": [
+    {
+      "area": ".NET",
+      "entries": 1
+    },
+    {
+      "area": "AIX",
+      "entries": 1
+    },
+    {
+      "area": "Alertmanager",
+      "entries": 1
+    },
+    {
+      "area": "Ansible",
+      "entries": 3
+    },
+    {
+      "area": "Apache",
+      "entries": 2
+    },
+    {
+      "area": "Application operations",
+      "entries": 31
+    },
+    {
+      "area": "ATLAS simulation",
+      "entries": 142
+    },
+    {
+      "area": "Automation and CI/CD",
+      "entries": 56
+    },
+    {
+      "area": "Automation example",
+      "entries": 25
+    },
+    {
+      "area": "AWS",
+      "entries": 7
+    },
+    {
+      "area": "AWS / acm",
+      "entries": 5
+    },
+    {
+      "area": "AWS / acm-pca",
+      "entries": 7
+    },
+    {
+      "area": "AWS / aiops",
+      "entries": 4
+    },
+    {
+      "area": "AWS / amp",
+      "entries": 16
+    },
+    {
+      "area": "AWS / amplify",
+      "entries": 13
+    },
+    {
+      "area": "AWS / amplifybackend",
+      "entries": 8
+    },
+    {
+      "area": "AWS / amplifyuibuilder",
+      "entries": 10
+    },
+    {
+      "area": "AWS / apigateway",
+      "entries": 38
+    },
+    {
+      "area": "AWS / apigatewayv2",
+      "entries": 37
+    },
+    {
+      "area": "AWS / appconfig",
+      "entries": 14
+    },
+    {
+      "area": "AWS / appfabric",
+      "entries": 7
+    },
+    {
+      "area": "AWS / appflow",
+      "entries": 8
+    },
+    {
+      "area": "AWS / appintegrations",
+      "entries": 10
+    },
+    {
+      "area": "AWS / application-autoscaling",
+      "entries": 6
+    },
+    {
+      "area": "AWS / application-insights",
+      "entries": 17
+    },
+    {
+      "area": "AWS / application-signals",
+      "entries": 10
+    },
+    {
+      "area": "AWS / applicationcostprofiler",
+      "entries": 2
+    },
+    {
+      "area": "AWS / appmesh",
+      "entries": 15
+    },
+    {
+      "area": "AWS / apprunner",
+      "entries": 15
+    },
+    {
+      "area": "AWS / appstream",
+      "entries": 22
+    },
+    {
+      "area": "AWS / appsync",
+      "entries": 25
+    },
+    {
+      "area": "AWS / arc-region-switch",
+      "entries": 11
+    },
+    {
+      "area": "AWS / arc-zonal-shift",
+      "entries": 5
+    },
+    {
+      "area": "AWS / artifact",
+      "entries": 6
+    },
+    {
+      "area": "AWS / athena",
+      "entries": 27
+    },
+    {
+      "area": "AWS / auditmanager",
+      "entries": 30
+    },
+    {
+      "area": "AWS / autoscaling",
+      "entries": 22
+    },
+    {
+      "area": "AWS / autoscaling-plans",
+      "entries": 3
+    },
+    {
+      "area": "AWS / b2bi",
+      "entries": 8
+    },
+    {
+      "area": "AWS / backup",
+      "entries": 55
+    },
+    {
+      "area": "AWS / backup-gateway",
+      "entries": 9
+    },
+    {
+      "area": "AWS / backupsearch",
+      "entries": 5
+    },
+    {
+      "area": "AWS / batch",
+      "entries": 17
+    },
+    {
+      "area": "AWS / bcm-dashboards",
+      "entries": 5
+    },
+    {
+      "area": "AWS / bcm-data-exports",
+      "entries": 5
+    },
+    {
+      "area": "AWS / bcm-pricing-calculator",
+      "entries": 15
+    },
+    {
+      "area": "AWS / bcm-recommended-actions",
+      "entries": 1
+    },
+    {
+      "area": "AWS / bedrock",
+      "entries": 42
+    },
+    {
+      "area": "AWS / bedrock-agent",
+      "entries": 27
+    },
+    {
+      "area": "AWS / bedrock-agentcore-control",
+      "entries": 53
+    },
+    {
+      "area": "AWS / bedrock-data-automation",
+      "entries": 12
+    },
+    {
+      "area": "AWS / billing",
+      "entries": 4
+    },
+    {
+      "area": "AWS / braket",
+      "entries": 4
+    },
+    {
+      "area": "AWS / budgets",
+      "entries": 11
+    },
+    {
+      "area": "AWS / ce",
+      "entries": 26
+    },
+    {
+      "area": "AWS / chatbot",
+      "entries": 13
+    },
+    {
+      "area": "AWS / chime",
+      "entries": 14
+    },
+    {
+      "area": "AWS / chime-sdk-identity",
+      "entries": 12
+    },
+    {
+      "area": "AWS / cleanrooms",
+      "entries": 41
+    },
+    {
+      "area": "AWS / cleanroomsml",
+      "entries": 29
+    },
+    {
+      "area": "AWS / cloud9",
+      "entries": 5
+    },
+    {
+      "area": "AWS / cloudcontrol",
+      "entries": 4
+    },
+    {
+      "area": "AWS / clouddirectory",
+      "entries": 20
+    },
+    {
+      "area": "AWS / cloudformation",
+      "entries": 45
+    },
+    {
+      "area": "AWS / cloudfront",
+      "entries": 72
+    },
+    {
+      "area": "AWS / cloudfront-keyvaluestore",
+      "entries": 3
+    },
+    {
+      "area": "AWS / cloudsearch",
+      "entries": 9
+    },
+    {
+      "area": "AWS / cloudtrail",
+      "entries": 21
+    },
+    {
+      "area": "AWS / cloudwatch",
+      "entries": 17
+    },
+    {
+      "area": "AWS / codeartifact",
+      "entries": 22
+    },
+    {
+      "area": "AWS / codebuild",
+      "entries": 18
+    },
+    {
+      "area": "AWS / codecatalyst",
+      "entries": 17
+    },
+    {
+      "area": "AWS / codecommit",
+      "entries": 29
+    },
+    {
+      "area": "AWS / codeconnections",
+      "entries": 12
+    },
+    {
+      "area": "AWS / codedeploy",
+      "entries": 17
+    },
+    {
+      "area": "AWS / codeguru-reviewer",
+      "entries": 8
+    },
+    {
+      "area": "AWS / codeguru-security",
+      "entries": 6
+    },
+    {
+      "area": "AWS / codeguruprofiler",
+      "entries": 7
+    },
+    {
+      "area": "AWS / codepipeline",
+      "entries": 15
+    },
+    {
+      "area": "AWS / codestar-connections",
+      "entries": 12
+    },
+    {
+      "area": "AWS / codestar-notifications",
+      "entries": 5
+    },
+    {
+      "area": "AWS / comprehend",
+      "entries": 29
+    },
+    {
+      "area": "AWS / compute-optimizer",
+      "entries": 16
+    },
+    {
+      "area": "AWS / compute-optimizer-automation",
+      "entries": 13
+    },
+    {
+      "area": "AWS / config",
+      "entries": 50
+    },
+    {
+      "area": "AWS / connectcases",
+      "entries": 13
+    },
+    {
+      "area": "AWS / connecthealth",
+      "entries": 6
+    },
+    {
+      "area": "AWS / connectparticipant",
+      "entries": 2
+    },
+    {
+      "area": "AWS / controlcatalog",
+      "entries": 5
+    },
+    {
+      "area": "AWS / controltower",
+      "entries": 14
+    },
+    {
+      "area": "AWS / cost-optimization-hub",
+      "entries": 6
+    },
+    {
+      "area": "AWS / cur",
+      "entries": 2
+    },
+    {
+      "area": "AWS / databrew",
+      "entries": 16
+    },
+    {
+      "area": "AWS / dataexchange",
+      "entries": 15
+    },
+    {
+      "area": "AWS / datapipeline",
+      "entries": 3
+    },
+    {
+      "area": "AWS / datasync",
+      "entries": 18
+    },
+    {
+      "area": "AWS / datazone",
+      "entries": 61
+    },
+    {
+      "area": "AWS / dax",
+      "entries": 4
+    },
+    {
+      "area": "AWS / deadline",
+      "entries": 40
+    },
+    {
+      "area": "AWS / detective",
+      "entries": 11
+    },
+    {
+      "area": "AWS / devicefarm",
+      "entries": 31
+    },
+    {
+      "area": "AWS / devops-agent",
+      "entries": 19
+    },
+    {
+      "area": "AWS / devops-guru",
+      "entries": 21
+    },
+    {
+      "area": "AWS / directconnect",
+      "entries": 17
+    },
+    {
+      "area": "AWS / discovery",
+      "entries": 8
+    },
+    {
+      "area": "AWS / dlm",
+      "entries": 3
+    },
+    {
+      "area": "AWS / dms",
+      "entries": 45
+    },
+    {
+      "area": "AWS / docdb",
+      "entries": 14
+    },
+    {
+      "area": "AWS / docdb-elastic",
+      "entries": 7
+    },
+    {
+      "area": "AWS / drs",
+      "entries": 15
+    },
+    {
+      "area": "AWS / ds",
+      "entries": 25
+    },
+    {
+      "area": "AWS / ds-data",
+      "entries": 6
+    },
+    {
+      "area": "AWS / dsql",
+      "entries": 7
+    },
+    {
+      "area": "AWS / dynamodb",
+      "entries": 19
+    },
+    {
+      "area": "AWS / dynamodbstreams",
+      "entries": 3
+    },
+    {
+      "area": "AWS / ebs",
+      "entries": 2
+    },
+    {
+      "area": "AWS / ec2",
+      "entries": 239
+    },
+    {
+      "area": "AWS / ecr",
+      "entries": 19
+    },
+    {
+      "area": "AWS / ecs",
+      "entries": 29
+    },
+    {
+      "area": "AWS / efs",
+      "entries": 11
+    },
+    {
+      "area": "AWS / eks",
+      "entries": 25
+    },
+    {
+      "area": "AWS / elasticache",
+      "entries": 18
+    },
+    {
+      "area": "AWS / elasticbeanstalk",
+      "entries": 17
+    },
+    {
+      "area": "AWS / elb",
+      "entries": 7
+    },
+    {
+      "area": "AWS / elbv2",
+      "entries": 17
+    },
+    {
+      "area": "AWS / elementalinference",
+      "entries": 5
+    },
+    {
+      "area": "AWS / emr",
+      "entries": 22
+    },
+    {
+      "area": "AWS / emr-containers",
+      "entries": 11
+    },
+    {
+      "area": "AWS / emr-serverless",
+      "entries": 8
+    },
+    {
+      "area": "AWS / entityresolution",
+      "entries": 16
+    },
+    {
+      "area": "AWS / es",
+      "entries": 25
+    },
+    {
+      "area": "AWS / events",
+      "entries": 22
+    },
+    {
+      "area": "AWS / evs",
+      "entries": 8
+    },
+    {
+      "area": "AWS / finspace",
+      "entries": 20
+    },
+    {
+      "area": "AWS / finspace-data",
+      "entries": 14
+    },
+    {
+      "area": "AWS / firehose",
+      "entries": 3
+    },
+    {
+      "area": "AWS / fis",
+      "entries": 15
+    },
+    {
+      "area": "AWS / fms",
+      "entries": 22
+    },
+    {
+      "area": "AWS / forecast",
+      "entries": 22
+    },
+    {
+      "area": "AWS / frauddetector",
+      "entries": 23
+    },
+    {
+      "area": "AWS / freetier",
+      "entries": 4
+    },
+    {
+      "area": "AWS / fsx",
+      "entries": 11
+    },
+    {
+      "area": "AWS / gamelift",
+      "entries": 43
+    },
+    {
+      "area": "AWS / gameliftstreams",
+      "entries": 5
+    },
+    {
+      "area": "AWS / geo-places",
+      "entries": 1
+    },
+    {
+      "area": "AWS / glacier",
+      "entries": 11
+    },
+    {
+      "area": "AWS / globalaccelerator",
+      "entries": 20
+    },
+    {
+      "area": "AWS / glue",
+      "entries": 103
+    },
+    {
+      "area": "AWS / grafana",
+      "entries": 8
+    },
+    {
+      "area": "AWS / greengrass",
+      "entries": 45
+    },
+    {
+      "area": "AWS / greengrassv2",
+      "entries": 14
+    },
+    {
+      "area": "AWS / groundstation",
+      "entries": 15
+    },
+    {
+      "area": "AWS / guardduty",
+      "entries": 37
+    },
+    {
+      "area": "AWS / health",
+      "entries": 12
+    },
+    {
+      "area": "AWS / iam",
+      "entries": 45
+    },
+    {
+      "area": "AWS / imagebuilder",
+      "entries": 39
+    },
+    {
+      "area": "AWS / importexport",
+      "entries": 3
+    },
+    {
+      "area": "AWS / inspector",
+      "entries": 20
+    },
+    {
+      "area": "AWS / inspector2",
+      "entries": 29
+    },
+    {
+      "area": "AWS / interconnect",
+      "entries": 5
+    },
+    {
+      "area": "AWS / internetmonitor",
+      "entries": 8
+    },
+    {
+      "area": "AWS / invoicing",
+      "entries": 7
+    },
+    {
+      "area": "AWS / iot",
+      "entries": 114
+    },
+    {
+      "area": "AWS / iot-managed-integrations",
+      "entries": 36
+    },
+    {
+      "area": "AWS / iotevents",
+      "entries": 13
+    },
+    {
+      "area": "AWS / iotevents-data",
+      "entries": 4
+    },
+    {
+      "area": "AWS / iotfleetwise",
+      "entries": 25
+    },
+    {
+      "area": "AWS / iotsitewise",
+      "entries": 50
+    },
+    {
+      "area": "AWS / iotthingsgraph",
+      "entries": 10
+    },
+    {
+      "area": "AWS / iottwinmaker",
+      "entries": 19
+    },
+    {
+      "area": "AWS / iotwireless",
+      "entries": 37
+    },
+    {
+      "area": "AWS / ivs",
+      "entries": 11
+    },
+    {
+      "area": "AWS / ivs-realtime",
+      "entries": 15
+    },
+    {
+      "area": "AWS / ivschat",
+      "entries": 5
+    },
+    {
+      "area": "AWS / kafka",
+      "entries": 26
+    },
+    {
+      "area": "AWS / kafkaconnect",
+      "entries": 9
+    },
+    {
+      "area": "AWS / kendra",
+      "entries": 25
+    },
+    {
+      "area": "AWS / kendra-ranking",
+      "entries": 3
+    },
+    {
+      "area": "AWS / keyspaces",
+      "entries": 8
+    },
+    {
+      "area": "AWS / keyspacesstreams",
+      "entries": 3
+    },
+    {
+      "area": "AWS / kinesis",
+      "entries": 11
+    },
+    {
+      "area": "AWS / kinesisanalytics",
+      "entries": 3
+    },
+    {
+      "area": "AWS / kinesisanalyticsv2",
+      "entries": 9
+    },
+    {
+      "area": "AWS / kinesisvideo",
+      "entries": 15
+    },
+    {
+      "area": "AWS / lakeformation",
+      "entries": 21
+    },
+    {
+      "area": "AWS / lambda",
+      "entries": 34
+    },
+    {
+      "area": "AWS / launch-wizard",
+      "entries": 10
+    },
+    {
+      "area": "AWS / lex-models",
+      "entries": 21
+    },
+    {
+      "area": "AWS / lexv2-models",
+      "entries": 46
+    },
+    {
+      "area": "AWS / license-manager",
+      "entries": 29
+    },
+    {
+      "area": "AWS / license-manager-linux-subscriptions",
+      "entries": 6
+    },
+    {
+      "area": "AWS / license-manager-user-subscriptions",
+      "entries": 5
+    },
+    {
+      "area": "AWS / lightsail",
+      "entries": 57
+    },
+    {
+      "area": "AWS / location",
+      "entries": 22
+    },
+    {
+      "area": "AWS / logs",
+      "entries": 41
+    },
+    {
+      "area": "AWS / lookoutequipment",
+      "entries": 21
+    },
+    {
+      "area": "AWS / m2",
+      "entries": 18
+    },
+    {
+      "area": "AWS / machinelearning",
+      "entries": 9
+    },
+    {
+      "area": "AWS / macie2",
+      "entries": 34
+    },
+    {
+      "area": "AWS / managedblockchain",
+      "entries": 13
+    },
+    {
+      "area": "AWS / managedblockchain-query",
+      "entries": 6
+    },
+    {
+      "area": "AWS / marketplace-discovery",
+      "entries": 7
+    },
+    {
+      "area": "AWS / mediaconnect",
+      "entries": 25
+    },
+    {
+      "area": "AWS / mediaconvert",
+      "entries": 11
+    },
+    {
+      "area": "AWS / medialive",
+      "entries": 45
+    },
+    {
+      "area": "AWS / mediapackage",
+      "entries": 7
+    },
+    {
+      "area": "AWS / mediapackage-vod",
+      "entries": 7
+    },
+    {
+      "area": "AWS / mediapackagev2",
+      "entries": 11
+    },
+    {
+      "area": "AWS / mediastore",
+      "entries": 7
+    },
+    {
+      "area": "AWS / mediastore-data",
+      "entries": 1
+    },
+    {
+      "area": "AWS / mediatailor",
+      "entries": 18
+    },
+    {
+      "area": "AWS / memorydb",
+      "entries": 14
+    },
+    {
+      "area": "AWS / mgh",
+      "entries": 8
+    },
+    {
+      "area": "AWS / mgn",
+      "entries": 32
+    },
+    {
+      "area": "AWS / migration-hub-refactor-spaces",
+      "entries": 9
+    },
+    {
+      "area": "AWS / migrationhub-config",
+      "entries": 2
+    },
+    {
+      "area": "AWS / migrationhuborchestrator",
+      "entries": 14
+    },
+    {
+      "area": "AWS / migrationhubstrategy",
+      "entries": 15
+    },
+    {
+      "area": "AWS / mpa",
+      "entries": 7
+    },
+    {
+      "area": "AWS / mq",
+      "entries": 11
+    },
+    {
+      "area": "AWS / mturk",
+      "entries": 16
+    },
+    {
+      "area": "AWS / mwaa",
+      "entries": 2
+    },
+    {
+      "area": "AWS / mwaa-serverless",
+      "entries": 8
+    },
+    {
+      "area": "AWS / neptune",
+      "entries": 15
+    },
+    {
+      "area": "AWS / neptune-graph",
+      "entries": 12
+    },
+    {
+      "area": "AWS / neptunedata",
+      "entries": 21
+    },
+    {
+      "area": "AWS / network-firewall",
+      "entries": 28
+    },
+    {
+      "area": "AWS / networkflowmonitor",
+      "entries": 8
+    },
+    {
+      "area": "AWS / networkmanager",
+      "entries": 28
+    },
+    {
+      "area": "AWS / networkmonitor",
+      "entries": 4
+    },
+    {
+      "area": "AWS / notifications",
+      "entries": 19
+    },
+    {
+      "area": "AWS / notificationscontacts",
+      "entries": 1
+    },
+    {
+      "area": "AWS / nova-act",
+      "entries": 6
+    },
+    {
+      "area": "AWS / oam",
+      "entries": 7
+    },
+    {
+      "area": "AWS / observabilityadmin",
+      "entries": 16
+    },
+    {
+      "area": "AWS / odb",
+      "entries": 21
+    },
+    {
+      "area": "AWS / omics",
+      "entries": 47
+    },
+    {
+      "area": "AWS / opensearch",
+      "entries": 42
+    },
+    {
+      "area": "AWS / opensearchserverless",
+      "entries": 14
+    },
+    {
+      "area": "AWS / organizations",
+      "entries": 29
+    },
+    {
+      "area": "AWS / osis",
+      "entries": 8
+    },
+    {
+      "area": "AWS / outposts",
+      "entries": 19
+    },
+    {
+      "area": "AWS / panorama",
+      "entries": 19
+    },
+    {
+      "area": "AWS / partnercentral-account",
+      "entries": 8
+    },
+    {
+      "area": "AWS / partnercentral-benefits",
+      "entries": 7
+    },
+    {
+      "area": "AWS / partnercentral-channel",
+      "entries": 5
+    },
+    {
+      "area": "AWS / partnercentral-selling",
+      "entries": 19
+    },
+    {
+      "area": "AWS / pca-connector-ad",
+      "entries": 11
+    },
+    {
+      "area": "AWS / pca-connector-scep",
+      "entries": 5
+    },
+    {
+      "area": "AWS / pcs",
+      "entries": 7
+    },
+    {
+      "area": "AWS / personalize",
+      "entries": 35
+    },
+    {
+      "area": "AWS / pi",
+      "entries": 10
+    },
+    {
+      "area": "AWS / pipes",
+      "entries": 3
+    },
+    {
+      "area": "AWS / pricing",
+      "entries": 5
+    },
+    {
+      "area": "AWS / proton",
+      "entries": 39
+    },
+    {
+      "area": "AWS / quicksight",
+      "entries": 96
+    },
+    {
+      "area": "AWS / ram",
+      "entries": 15
+    },
+    {
+      "area": "AWS / rbin",
+      "entries": 3
+    },
+    {
+      "area": "AWS / rds",
+      "entries": 40
+    },
+    {
+      "area": "AWS / redshift",
+      "entries": 39
+    },
+    {
+      "area": "AWS / redshift-data",
+      "entries": 8
+    },
+    {
+      "area": "AWS / redshift-serverless",
+      "entries": 27
+    },
+    {
+      "area": "AWS / rekognition",
+      "entries": 23
+    },
+    {
+      "area": "AWS / repostspace",
+      "entries": 5
+    },
+    {
+      "area": "AWS / resiliencehub",
+      "entries": 31
+    },
+    {
+      "area": "AWS / resiliencehubv2",
+      "entries": 20
+    },
+    {
+      "area": "AWS / resource-explorer-2",
+      "entries": 18
+    },
+    {
+      "area": "AWS / resource-groups",
+      "entries": 10
+    },
+    {
+      "area": "AWS / resourcegroupstaggingapi",
+      "entries": 6
+    },
+    {
+      "area": "AWS / route53",
+      "entries": 34
+    },
+    {
+      "area": "AWS / route53-recovery-cluster",
+      "entries": 2
+    },
+    {
+      "area": "AWS / route53-recovery-control-config",
+      "entries": 10
+    },
+    {
+      "area": "AWS / route53-recovery-readiness",
+      "entries": 15
+    },
+    {
+      "area": "AWS / route53domains",
+      "entries": 7
+    },
+    {
+      "area": "AWS / route53globalresolver",
+      "entries": 16
+    },
+    {
+      "area": "AWS / route53profiles",
+      "entries": 1
+    },
+    {
+      "area": "AWS / route53resolver",
+      "entries": 32
+    },
+    {
+      "area": "AWS / rtbfabric",
+      "entries": 13
+    },
+    {
+      "area": "AWS / rum",
+      "entries": 5
+    },
+    {
+      "area": "AWS / sagemaker",
+      "entries": 153
+    },
+    {
+      "area": "AWS / sagemaker-geospatial",
+      "entries": 7
+    },
+    {
+      "area": "AWS / savingsplans",
+      "entries": 5
+    },
+    {
+      "area": "AWS / scheduler",
+      "entries": 5
+    },
+    {
+      "area": "AWS / schemas",
+      "entries": 10
+    },
+    {
+      "area": "AWS / sdb",
+      "entries": 2
+    },
+    {
+      "area": "AWS / security-ir",
+      "entries": 8
+    },
+    {
+      "area": "AWS / securityagent",
+      "entries": 17
+    },
+    {
+      "area": "AWS / securityhub",
+      "entries": 43
+    },
+    {
+      "area": "AWS / securitylake",
+      "entries": 9
+    },
+    {
+      "area": "AWS / serverlessrepo",
+      "entries": 6
+    },
+    {
+      "area": "AWS / service-quotas",
+      "entries": 14
+    },
+    {
+      "area": "AWS / servicecatalog",
+      "entries": 30
+    },
+    {
+      "area": "AWS / servicecatalog-appregistry",
+      "entries": 10
+    },
+    {
+      "area": "AWS / servicediscovery",
+      "entries": 11
+    },
+    {
+      "area": "AWS / shield",
+      "entries": 12
+    },
+    {
+      "area": "AWS / signer",
+      "entries": 6
+    },
+    {
+      "area": "AWS / signer-data",
+      "entries": 1
+    },
+    {
+      "area": "AWS / simspaceweaver",
+      "entries": 5
+    },
+    {
+      "area": "AWS / snow-device-management",
+      "entries": 9
+    },
+    {
+      "area": "AWS / snowball",
+      "entries": 16
+    },
+    {
+      "area": "AWS / sns",
+      "entries": 14
+    },
+    {
+      "area": "AWS / socialmessaging",
+      "entries": 4
+    },
+    {
+      "area": "AWS / sqs",
+      "entries": 5
+    },
+    {
+      "area": "AWS / ssm",
+      "entries": 60
+    },
+    {
+      "area": "AWS / ssm-contacts",
+      "entries": 13
+    },
+    {
+      "area": "AWS / ssm-incidents",
+      "entries": 11
+    },
+    {
+      "area": "AWS / ssm-quicksetup",
+      "entries": 7
+    },
+    {
+      "area": "AWS / ssm-sap",
+      "entries": 16
+    },
+    {
+      "area": "AWS / sso-admin",
+      "entries": 35
+    },
+    {
+      "area": "AWS / stepfunctions",
+      "entries": 14
+    },
+    {
+      "area": "AWS / storagegateway",
+      "entries": 32
+    },
+    {
+      "area": "AWS / supplychain",
+      "entries": 14
+    },
+    {
+      "area": "AWS / support-app",
+      "entries": 3
+    },
+    {
+      "area": "AWS / sustainability",
+      "entries": 2
+    },
+    {
+      "area": "AWS / swf",
+      "entries": 11
+    },
+    {
+      "area": "AWS / synthetics",
+      "entries": 10
+    },
+    {
+      "area": "AWS / taxsettings",
+      "entries": 6
+    },
+    {
+      "area": "AWS / textract",
+      "entries": 8
+    },
+    {
+      "area": "AWS / timestream-influxdb",
+      "entries": 6
+    },
+    {
+      "area": "AWS / timestream-query",
+      "entries": 5
+    },
+    {
+      "area": "AWS / timestream-write",
+      "entries": 8
+    },
+    {
+      "area": "AWS / tnb",
+      "entries": 11
+    },
+    {
+      "area": "AWS / transcribe",
+      "entries": 15
+    },
+    {
+      "area": "AWS / transfer",
+      "entries": 25
+    },
+    {
+      "area": "AWS / trustedadvisor",
+      "entries": 8
+    },
+    {
+      "area": "AWS / uxc",
+      "entries": 2
+    },
+    {
+      "area": "AWS / verifiedpermissions",
+      "entries": 11
+    },
+    {
+      "area": "AWS / voice-id",
+      "entries": 13
+    },
+    {
+      "area": "AWS / vpc-lattice",
+      "entries": 29
+    },
+    {
+      "area": "AWS / waf",
+      "entries": 31
+    },
+    {
+      "area": "AWS / waf-regional",
+      "entries": 33
+    },
+    {
+      "area": "AWS / wafv2",
+      "entries": 25
+    },
+    {
+      "area": "AWS / wellarchitected",
+      "entries": 28
+    },
+    {
+      "area": "AWS / wickr",
+      "entries": 18
+    },
+    {
+      "area": "AWS / wisdom",
+      "entries": 12
+    },
+    {
+      "area": "AWS / workdocs",
+      "entries": 11
+    },
+    {
+      "area": "AWS / workmail",
+      "entries": 30
+    },
+    {
+      "area": "AWS / workspaces",
+      "entries": 26
+    },
+    {
+      "area": "AWS / workspaces-instances",
+      "entries": 5
+    },
+    {
+      "area": "AWS / workspaces-thin-client",
+      "entries": 6
+    },
+    {
+      "area": "AWS / workspaces-web",
+      "entries": 20
+    },
+    {
+      "area": "AWS / xray",
+      "entries": 20
+    },
+    {
+      "area": "Azure",
+      "entries": 5
+    },
+    {
+      "area": "Azure CLI",
+      "entries": 56
+    },
+    {
+      "area": "Backup recovery and operations",
+      "entries": 33
+    },
+    {
+      "area": "Bash",
+      "entries": 1
+    },
+    {
+      "area": "BitLocker",
+      "entries": 1
+    },
+    {
+      "area": "Containers",
+      "entries": 5
+    },
+    {
+      "area": "Database SQL and clients",
+      "entries": 73
+    },
+    {
+      "area": "Defender",
+      "entries": 2
+    },
+    {
+      "area": "DNS",
+      "entries": 1
+    },
+    {
+      "area": "Docker / Podman",
+      "entries": 32
+    },
+    {
+      "area": "Entra",
+      "entries": 2
+    },
+    {
+      "area": "Exchange Online",
+      "entries": 2
+    },
+    {
+      "area": "Exchange Server",
+      "entries": 2
+    },
+    {
+      "area": "Firmware",
+      "entries": 2
+    },
+    {
+      "area": "FreeBSD",
+      "entries": 1
+    },
+    {
+      "area": "GCP",
+      "entries": 5
+    },
+    {
+      "area": "Git",
+      "entries": 3
+    },
+    {
+      "area": "GitOps",
+      "entries": 1
+    },
+    {
+      "area": "Google Cloud CLI",
+      "entries": 44
+    },
+    {
+      "area": "Group Policy",
+      "entries": 3
+    },
+    {
+      "area": "HAProxy",
+      "entries": 1
+    },
+    {
+      "area": "Hardware",
+      "entries": 4
+    },
+    {
+      "area": "Helm",
+      "entries": 2
+    },
+    {
+      "area": "Hyper-V",
+      "entries": 20
+    },
+    {
+      "area": "Identity",
+      "entries": 16
+    },
+    {
+      "area": "IIS",
+      "entries": 3
+    },
+    {
+      "area": "Intune",
+      "entries": 2
+    },
+    {
+      "area": "Java",
+      "entries": 1
+    },
+    {
+      "area": "Kafka",
+      "entries": 1
+    },
+    {
+      "area": "Kubernetes",
+      "entries": 57
+    },
+    {
+      "area": "KVM",
+      "entries": 3
+    },
+    {
+      "area": "KVM and Proxmox",
+      "entries": 27
+    },
+    {
+      "area": "Linux",
+      "entries": 21
+    },
+    {
+      "area": "Linux / UNIX",
+      "entries": 2
+    },
+    {
+      "area": "Linux foundations",
+      "entries": 127
+    },
+    {
+      "area": "LUKS",
+      "entries": 1
+    },
+    {
+      "area": "macOS",
+      "entries": 2
+    },
+    {
+      "area": "Microsoft 365",
+      "entries": 3
+    },
+    {
+      "area": "Microsoft 365 / Graph",
+      "entries": 34
+    },
+    {
+      "area": "Module reference",
+      "entries": 110
+    },
+    {
+      "area": "MongoDB",
+      "entries": 1
+    },
+    {
+      "area": "MySQL",
+      "entries": 2
+    },
+    {
+      "area": "Network",
+      "entries": 3
+    },
+    {
+      "area": "Network diagnostics",
+      "entries": 53
+    },
+    {
+      "area": "Network equipment",
+      "entries": 36
+    },
+    {
+      "area": "Networking",
+      "entries": 4
+    },
+    {
+      "area": "NGINX",
+      "entries": 1
+    },
+    {
+      "area": "Node.js",
+      "entries": 1
+    },
+    {
+      "area": "NTP",
+      "entries": 1
+    },
+    {
+      "area": "OCI",
+      "entries": 2
+    },
+    {
+      "area": "OCI CLI",
+      "entries": 11
+    },
+    {
+      "area": "OpenBSD",
+      "entries": 1
+    },
+    {
+      "area": "OpenShift",
+      "entries": 1
+    },
+    {
+      "area": "OpenTofu",
+      "entries": 1
+    },
+    {
+      "area": "Oracle",
+      "entries": 1
+    },
+    {
+      "area": "PHP",
+      "entries": 1
+    },
+    {
+      "area": "PKI",
+      "entries": 2
+    },
+    {
+      "area": "PostgreSQL",
+      "entries": 2
+    },
+    {
+      "area": "PowerShell",
+      "entries": 98
+    },
+    {
+      "area": "Prometheus",
+      "entries": 2
+    },
+    {
+      "area": "PromQL",
+      "entries": 3
+    },
+    {
+      "area": "Proxmox",
+      "entries": 2
+    },
+    {
+      "area": "Puppet",
+      "entries": 1
+    },
+    {
+      "area": "Python",
+      "entries": 1
+    },
+    {
+      "area": "RabbitMQ",
+      "entries": 1
+    },
+    {
+      "area": "Recovery",
+      "entries": 2
+    },
+    {
+      "area": "Redis",
+      "entries": 2
+    },
+    {
+      "area": "Resilience & IT operations",
+      "entries": 45
+    },
+    {
+      "area": "Routing",
+      "entries": 1
+    },
+    {
+      "area": "Security and monitoring",
+      "entries": 39
+    },
+    {
+      "area": "SharePoint Online",
+      "entries": 2
+    },
+    {
+      "area": "SNMP",
+      "entries": 1
+    },
+    {
+      "area": "Solaris",
+      "entries": 1
+    },
+    {
+      "area": "SQL",
+      "entries": 1
+    },
+    {
+      "area": "SQL Server",
+      "entries": 2
+    },
+    {
+      "area": "Storage",
+      "entries": 12
+    },
+    {
+      "area": "Storage administration",
+      "entries": 39
+    },
+    {
+      "area": "Suricata",
+      "entries": 1
+    },
+    {
+      "area": "Switching",
+      "entries": 2
+    },
+    {
+      "area": "Teams",
+      "entries": 1
+    },
+    {
+      "area": "Terraform",
+      "entries": 2
+    },
+    {
+      "area": "UNIX / macOS",
+      "entries": 46
+    },
+    {
+      "area": "VMware PowerCLI",
+      "entries": 22
+    },
+    {
+      "area": "Web engineering / CSS",
+      "entries": 32
+    },
+    {
+      "area": "Web engineering / HTML",
+      "entries": 32
+    },
+    {
+      "area": "Web engineering / JavaScript",
+      "entries": 52
+    },
+    {
+      "area": "Windows",
+      "entries": 34
+    },
+    {
+      "area": "Windows CMD",
+      "entries": 74
+    },
+    {
+      "area": "Windows Event Collector",
+      "entries": 1
+    },
+    {
+      "area": "Windows Server",
+      "entries": 42
+    }
+  ]
+}

@@ -1,0 +1,1302 @@
+# area | module IDs | upstream docs | context / requirements
+@Windows CMD|11,13,14,15|https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/windows-commands|Windows command prompt; some utilities require elevation.
+ver|Show Windows version as reported by CMD.
+systeminfo|Report operating system, hardware, updates and system configuration.
+hostname|Print the computer hostname.
+whoami /user|Display current account name and security identifier.
+whoami /groups|Display group SIDs and token group attributes.
+whoami /priv|List privileges in the current access token.
+set|Display environment variables for the current CMD process; output may contain secrets.
+set PATH|Display variables beginning with PATH, including the executable search path.
+where powershell|Locate matching PowerShell executables on the search path.
+dir /a|List directory contents including hidden and system entries.
+dir /s /b C:\Logs|Recursively list full paths under the example log directory.
+tree C:\Logs /f|Show the directory tree including files.
+fc /b baseline.bin current.bin|Compare two files byte by byte.
+findstr /i /n /c:"error" C:\Logs\app.log|Find case-insensitive literal error matches with line numbers.
+certutil -hashfile C:\Logs\app.log SHA256|Compute a SHA-256 digest of the specified file for comparison.
+tasklist /svc|List running processes and associated services.
+tasklist /v|List processes with verbose information, including session and CPU time.
+tasklist /fi "IMAGENAME eq svchost.exe"|Limit process listing to service-host processes.
+sc query type= service state= all|Enumerate service states, including stopped services.
+sc qc DNS|Inspect the DNS service binary path, dependencies and startup configuration.
+sc qfailure DNS|Inspect configured service failure recovery actions.
+schtasks /query /fo LIST /v|List scheduled tasks and detailed configuration.
+schtasks /query /tn "\Atlas\Maintenance" /xml|Print the XML definition of the named task.
+driverquery /v /fo csv|Report installed drivers with verbose CSV output.
+pnputil /enum-drivers|Enumerate third-party driver packages in the driver store.
+pnputil /enum-devices /problem|Enumerate devices with reported problem codes on supported Windows versions.
+pnputil /enum-devices /connected|List connected Plug and Play devices on supported versions.
+reg query HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion|Query values from the Windows current-version registry key.
+reg query HKLM\SYSTEM\CurrentControlSet\Services\DNS /v Start|Read the configured DNS service startup type.
+wevtutil el|Enumerate Windows event log channel names.
+wevtutil gl System|Display configuration and retention settings for the System channel.
+wevtutil gli System|Display runtime information about the System event log.
+wevtutil qe System /c:10 /rd:true /f:text|Read the ten newest System log events in text format.
+auditpol /get /category:*|Display effective system audit policy for all categories.
+fsutil volume diskfree C:|Report free and total bytes on the C volume.
+fsutil fsinfo drives|List logical drive letters.
+fsutil fsinfo ntfsinfo C:|Report NTFS volume geometry and metadata on C.
+mountvol|List volume mount points and volume GUID paths.
+chkdsk C:|Check filesystem status without requesting repair switches.
+sfc /verifyonly|Verify protected system files without initiating repair.
+DISM /Online /Cleanup-Image /CheckHealth|Check whether component-store corruption has already been flagged.
+DISM /Online /Cleanup-Image /ScanHealth|Scan the Windows component store for corruption; can take time.
+DISM /Online /Get-Features /Format:Table|List optional features and their state in the online image.
+DISM /Online /Get-Packages /Format:Table|List packages installed or staged in the online image.
+DISM /Online /Get-Drivers /Format:Table|List third-party driver packages in the online image.
+bcdedit /enum all|Display all boot configuration data entries; do not modify them during diagnosis.
+powercfg /list|List available power schemes.
+powercfg /getactivescheme|Display active power scheme GUID and name.
+powercfg /requests|List applications and drivers preventing automatic sleep.
+powercfg /lastwake|Report information about the last wake event.
+powercfg /a|List available sleep states and reasons other states are unavailable.
+manage-bde -status|Show BitLocker conversion, protection and lock status without revealing recovery passwords.
+ipconfig /all|Show adapter addressing, DNS, DHCP and lease details.
+ipconfig /displaydns|Inspect cached DNS resolver records; output can disclose browsing information.
+route print -4|Display IPv4 interfaces, routes and persistent routes.
+route print -6|Display IPv6 route information.
+netstat -ano|List connections and listeners with numeric endpoints and process IDs.
+netstat -e|Display Ethernet interface traffic and error statistics.
+netstat -s|Display per-protocol networking statistics.
+arp -a|Display IPv4 ARP cache entries by interface.
+netsh interface ipv4 show interfaces|List IPv4 interfaces, state and metrics.
+netsh interface ipv4 show config|Display IPv4 addressing and DNS configuration.
+netsh interface ipv6 show route|Display IPv6 routing entries.
+netsh advfirewall show allprofiles|Display firewall profile settings without changing policy.
+netsh winhttp show proxy|Display system WinHTTP proxy settings.
+netsh wlan show interfaces|Inspect wireless interface association and signal details.
+netsh wlan show drivers|Inspect wireless driver capabilities.
+netsh http show urlacl|List HTTP.sys URL namespace reservations; reservations are not proof of active listeners.
+netsh http show sslcert|Display HTTP.sys certificate bindings.
+netsh http show servicestate|Display active HTTP.sys service registration and request-queue information.
+w32tm /query /status|Display Windows Time synchronization status.
+w32tm /query /source|Display the currently selected time source.
+w32tm /query /configuration|Inspect effective Windows Time configuration.
+gpresult /r|Summarize applied user and computer Group Policy.
+gpresult /scope computer /v|Display verbose computer-side Group Policy results.
+net localgroup|List local security groups.
+net share|List SMB shares on the local server.
+net use|List current network connections and drive mappings.
+qwinsta|List Remote Desktop Services sessions and states on an authorized host.
+quser|List logged-on sessions with idle times and logon times.
+@PowerShell|15,76|https://learn.microsoft.com/en-us/powershell/module/|PowerShell; availability depends on edition and installed module. Inspect permissions and output before production use.
+Get-Help Get-Service -Full|Read full locally installed help for Get-Service.
+Get-Help Get-WinEvent -Examples|Read examples for Windows event queries.
+Get-Command -Verb Get|Discover commands with the approved Get verb.
+Get-Command -Module ActiveDirectory|List commands exported by the installed ActiveDirectory module.
+Get-Module -ListAvailable|List modules available for import on the module path.
+Get-Module|List currently loaded modules.
+Get-PSDrive|List PowerShell drives across providers.
+Get-PSProvider|List installed PowerShell providers.
+Get-ChildItem Env:|List environment variables; may reveal secrets.
+Get-Location|Display the current provider location.
+Resolve-Path .|Resolve the current path into a provider-qualified path.
+Test-Path -LiteralPath 'C:\Logs'|Test whether the literal directory path exists.
+Get-Item -LiteralPath 'C:\Logs\app.log'|Read metadata for the exact log path.
+Get-ChildItem C:\Logs -File -Recurse|Enumerate files recursively under the example directory.
+Get-Content C:\Logs\app.log -Tail 50|Read the last fifty lines of the specified log.
+Select-String -Path C:\Logs\app.log -Pattern 'error'|Search a log for the case-insensitive regular expression error.
+Get-FileHash C:\Logs\app.log -Algorithm SHA256|Compute the file SHA-256 digest.
+Get-Acl C:\Logs|Read the directory owner and access control descriptor.
+Get-AuthenticodeSignature C:\Tools\agent.exe|Inspect an executable's Authenticode signature status.
+Get-ExecutionPolicy -List|List execution policies by scope; execution policy is not a security boundary.
+Get-Process -Id 1234|Inspect the process with the example ID; replace with a verified PID.
+Get-Process -Name explorer|Inspect explorer processes.
+Get-Service -Name Spooler -DependentServices|List services that depend on Print Spooler.
+Get-Service -Name Spooler -RequiredServices|List services required by Print Spooler.
+Get-CimInstance Win32_LogicalDisk|Query logical disk capacity and drive types.
+Get-CimInstance Win32_BIOS|Query firmware version and manufacturer.
+Get-CimInstance Win32_BaseBoard|Query motherboard model and manufacturer.
+Get-CimInstance Win32_PhysicalMemory|Query installed physical memory modules.
+Get-CimInstance Win32_NetworkAdapterConfiguration -Filter 'IPEnabled=True'|Query enabled network adapter IP settings.
+Get-CimInstance Win32_QuickFixEngineering|Query installed CBS-reported updates.
+Get-CimInstance Win32_ComputerSystemProduct|Query system product identification.
+Get-CimInstance Win32_StartupCommand|Enumerate selected registered startup commands.
+Get-CimInstance Win32_PageFileUsage|Inspect allocated and used pagefile space.
+Get-CimInstance Win32_VideoController|Inspect video controller and driver information.
+Get-CimInstance Win32_PnPSignedDriver|Query Plug and Play driver details and signature metadata.
+Get-WinEvent -ListLog *|Enumerate event log channels and configuration.
+Get-WinEvent -LogName System -MaxEvents 20|Read the latest twenty System events.
+Get-WinEvent -FilterHashtable @{LogName='System';Level=2}|Query System events classified as errors.
+Get-WinEvent -FilterHashtable @{LogName='Security';Id=4625} -MaxEvents 50|Inspect recent failed Windows logon events; requires authorized Security log access.
+Get-WinEvent -FilterHashtable @{LogName='Security';Id=4624} -MaxEvents 50|Inspect recent successful logon audit events.
+Get-WinEvent -FilterHashtable @{LogName='System';Id=7036} -MaxEvents 50|Inspect service state-change events where present.
+Get-WinEvent -ListProvider Microsoft-Windows-Kernel-Power|Inspect provider metadata for kernel power events.
+Get-Counter -ListSet Memory|Discover available memory performance counters; names are localized.
+Get-Counter -ListSet PhysicalDisk|Discover available physical disk performance counters.
+Get-Counter -ListSet Network*|Discover matching network performance counter sets.
+Get-HotFix|List updates reported by the quick-fix engineering provider.
+Get-ComputerInfo|Collect detailed Windows OS and computer properties.
+Get-TimeZone|Read the current time zone configuration.
+Get-Date -Format o|Print the current time in round-trip ISO 8601 format.
+Get-Culture|Read the current user culture.
+Get-UICulture|Read the current UI culture.
+Get-History|Inspect command history for the current PowerShell session; may contain secrets.
+Get-Error|Display detailed information about recent errors in PowerShell 7.
+Get-Job|List PowerShell background jobs in the current session.
+Get-Variable|List session variables; may expose sensitive values.
+Get-Alias|List current command aliases.
+Get-Command -CommandType Cmdlet|List discoverable cmdlets.
+Get-ChildItem Cert:\LocalMachine\My|Inspect machine personal certificate store entries without exporting private keys.
+Get-ChildItem Cert:\LocalMachine\Root|Inspect machine trusted root certificates.
+Get-ItemProperty HKLM:\SYSTEM\CurrentControlSet\Services\DNS|Read the example DNS service registry configuration.
+Get-WindowsOptionalFeature -Online|List optional Windows features in the current OS image.
+Get-WindowsCapability -Online|List Windows capability packages and state.
+Get-AppxPackage|List AppX/MSIX packages for the current user.
+Get-AppxProvisionedPackage -Online|List packages provisioned for new Windows profiles.
+Get-LocalGroup|Enumerate local groups on supported Windows systems.
+Get-LocalGroupMember -Group Administrators|Inspect members of the local Administrators group; localized group name may differ.
+Get-NetAdapter|List network adapters, link state and negotiated speed.
+Get-NetAdapterStatistics|Read per-adapter packet, byte and error counters.
+Get-NetIPConfiguration -Detailed|Show detailed interface IP, gateway and DNS information.
+Get-NetIPAddress -AddressFamily IPv4|List IPv4 addresses and prefix lengths.
+Get-NetIPAddress -AddressFamily IPv6|List IPv6 addresses and prefix lengths.
+Get-NetIPInterface|Inspect interface metrics and DHCP configuration.
+Get-NetRoute -AddressFamily IPv4|List IPv4 routes and next-hop metrics.
+Get-NetNeighbor|Inspect IP-to-link-layer neighbor cache entries.
+Get-NetTCPConnection -State Listen|List TCP listening sockets and owning process IDs.
+Get-NetTCPConnection -State Established|List established TCP connections.
+Get-NetUDPEndpoint|List UDP endpoints and owning process IDs.
+Get-DnsClient|Read DNS client interface settings.
+Get-DnsClientServerAddress|List configured DNS resolver addresses.
+Get-DnsClientCache|Inspect cached resolver records.
+Resolve-DnsName example.com -Type A|Query IPv4 address records for the example domain.
+Resolve-DnsName example.com -Type AAAA|Query IPv6 address records.
+Resolve-DnsName example.com -Type MX|Query mail exchange records.
+Resolve-DnsName example.com -Type TXT|Query text records.
+Test-NetConnection example.com -Port 443|Test TCP connectivity to the example HTTPS endpoint; use authorized targets.
+Get-NetFirewallProfile|Inspect firewall profile configuration.
+Get-NetFirewallRule -Enabled True|List enabled firewall rules.
+Get-NetFirewallPortFilter|Inspect firewall rule port filter objects.
+Get-NetFirewallAddressFilter|Inspect firewall rule address filter objects.
+Get-SmbShare|List SMB shares and properties.
+Get-SmbShareAccess -Name LabShare|Inspect share-level access entries for the example share.
+Get-SmbConnection|List SMB client connections and negotiated dialects.
+Get-SmbSession|Inspect server-side SMB sessions; requires server administration access.
+Get-SmbServerConfiguration|Inspect SMB server settings and security options.
+Get-SmbClientConfiguration|Inspect SMB client configuration.
+Get-Disk|List operating-system-visible disks and partition styles.
+Get-Partition|List disk partitions and assigned access paths.
+Get-Volume|List volumes, filesystem types and space.
+Get-StoragePool|Inspect storage pools and health.
+Get-VirtualDisk|Inspect virtual disks and resiliency configuration.
+Get-StorageJob|Inspect storage operation progress.
+Get-PhysicalDisk|Inspect physical disk health and media attributes.
+Get-StorageReliabilityCounter -PhysicalDisk (Get-PhysicalDisk)|Read available physical disk reliability counters; hardware support varies.
+Get-BitLockerVolume|Inspect BitLocker protection and conversion state.
+Get-Tpm|Inspect TPM presence, readiness and lockout state.
+Confirm-SecureBootUEFI|Check whether Secure Boot is enabled on supported UEFI Windows systems.
+Get-MpComputerStatus|Inspect Microsoft Defender Antivirus status.
+Get-MpPreference|Read Defender Antivirus configuration; output can expose security policy.
+Get-MpThreatDetection|Inspect recorded Defender threat detections.
+@Windows Server|12,16,17,18,19,27|https://learn.microsoft.com/en-us/powershell/windows/get-started|Requires Windows Server roles, RSAT or corresponding modules and delegated access.
+Get-WindowsFeature|List available and installed Server Manager roles and features.
+Get-WindowsFeature -Name AD-Domain-Services|Check AD DS role state.
+Get-ADForest|Inspect forest topology and naming contexts.
+Get-ADDomain|Inspect domain functional level, FSMO owners and configuration.
+Get-ADRootDSE|Query directory service naming contexts and server capabilities.
+Get-ADDomainController -Filter *|Enumerate domain controllers in the selected domain.
+Get-ADDomainController -Discover|Discover an available domain controller.
+Get-ADTrust -Filter *|Enumerate configured directory trusts.
+Get-ADReplicationPartnerMetadata -Target * -Scope Forest|Inspect replication partner metadata across the forest.
+Get-ADReplicationFailure -Target * -Scope Forest|Inspect recorded replication failures across the forest.
+Get-ADReplicationSubnet -Filter *|List directory site subnet mappings.
+Get-ADReplicationSiteLink -Filter *|List replication site links and transport configuration.
+Get-ADDefaultDomainPasswordPolicy|Read the default domain password and lockout policy.
+Get-ADFineGrainedPasswordPolicy -Filter *|List fine-grained password policy objects.
+Get-ADUser -Identity alice -Properties LockedOut,PasswordLastSet|Inspect the example user's lockout and password change information.
+Get-ADUser -Filter {Enabled -eq $false}|List disabled domain users.
+Get-ADComputer -Filter * -Properties OperatingSystem|List domain computers and their reported operating systems.
+Get-ADGroup -Filter *|Enumerate directory groups.
+Get-ADGroupMember -Identity 'Domain Admins'|Inspect direct privileged group membership; use authorized directory access.
+Get-ADPrincipalGroupMembership -Identity alice|List groups associated with the example user.
+Get-ADOrganizationalUnit -Filter *|Enumerate organizational units.
+Search-ADAccount -LockedOut|Identify locked-out domain accounts.
+Search-ADAccount -AccountDisabled -UsersOnly|Identify disabled domain user accounts.
+Search-ADAccount -PasswordExpired -UsersOnly|Identify user accounts with expired passwords.
+Get-ADServiceAccount -Filter * -Properties PrincipalsAllowedToRetrieveManagedPassword|Review managed service account retrieval authorization without requesting passwords.
+Get-GPO -All|List all Group Policy objects.
+Get-GPOReport -All -ReportType Xml -Path .\gpo-report.xml|Write a local XML report of all GPO settings; safeguard the file.
+Get-GPInheritance -Target 'OU=Workstations,DC=example,DC=com'|Inspect policy inheritance and links for the example OU.
+Get-GPPermission -Name 'Workstation Baseline' -All|Inspect access delegation for the example GPO.
+Get-GPRegistryValue -Name 'Workstation Baseline' -Key 'HKLM\Software\Policies\Example'|Inspect registry-based policy settings in the example GPO.
+repadmin /replsummary|Summarize inbound and outbound directory replication health.
+repadmin /showrepl|Show inbound replication status by naming context and partner.
+repadmin /queue|Inspect pending replication tasks.
+dcdiag /test:DNS|Test selected DNS health conditions for a domain controller.
+dcdiag /test:Advertising|Check domain controller advertisement behavior.
+dcdiag /test:Services|Check required domain controller services.
+netdom query fsmo|List the five FSMO role holders.
+nltest /dsgetdc:example.com|Locate a domain controller for the example domain.
+nltest /dclist:example.com|List known controllers for the example domain.
+klist tickets|Inspect cached Kerberos ticket metadata; not a credential export.
+klist tgt|Inspect the current TGT metadata.
+Get-DnsServerZone|List configured DNS zones on the selected Windows DNS server.
+Get-DnsServerResourceRecord -ZoneName example.com|List DNS records for the example zone.
+Get-DnsServerForwarder|Inspect configured DNS forwarders.
+Get-DnsServerScavenging|Inspect DNS scavenging configuration.
+Get-DhcpServerv4Scope|List IPv4 DHCP scopes.
+Get-DhcpServerv4ScopeStatistics|Inspect address utilization by IPv4 scope.
+Get-DhcpServerv4Lease -ScopeId 192.0.2.0|List leases for an example documentation subnet.
+Get-DhcpServerv4OptionValue -ScopeId 192.0.2.0|Inspect scope-level DHCP option values.
+Get-DhcpServerv4Failover|Inspect DHCP failover relationships.
+Get-DhcpServerv6Scope|List configured IPv6 DHCP scopes.
+@Linux foundations|21,22,23,24|https://man7.org/linux/man-pages/|Linux shell; install the relevant distro packages. Example paths and accounts are fictional.
+cat /etc/os-release|Identify distribution and version metadata.
+uname -r|Display running kernel release.
+uname -m|Display machine hardware architecture.
+hostnamectl status|Inspect hostname, OS and virtualization metadata on systemd hosts.
+uptime|Display uptime and load averages.
+who -b|Display the recorded last system boot time.
+last -x|Review login accounting and recorded shutdown or reboot events.
+lastlog|Display most recent login records for local accounts where available.
+id|Display current UID, primary GID and supplementary groups.
+getent passwd alice|Resolve the example account using configured name services.
+getent group sudo|Inspect the configured sudo group through NSS.
+getent hosts example.com|Resolve the example hostname through configured NSS sources.
+ls -lah /var/log|List log directory entries with sizes, permissions and hidden files.
+stat -c '%a %U %G %n' /srv/data|Print mode, owner, group and pathname for the example object.
+namei -om /srv/data|Show owner and mode for each path component.
+find /var/log -type f -mtime -1|Find regular log files modified within the last 24 hours.
+find /srv/data -xdev -type f -size +1G|Find files larger than one GiB without crossing filesystem boundaries.
+find /srv/data -xdev -type f -perm /4000|Audit set-user-ID files under an authorized tree.
+find /srv/data -xdev -type d -perm -0002|Audit world-writable directories under the example tree.
+du -xhd1 /var|Estimate top-level directory allocation without crossing filesystems.
+df -hT|Report mounted filesystem space and types.
+df -i|Report inode utilization.
+lsattr /srv/data|Inspect supported extended filesystem inode flags.
+getfacl -p /srv/data|Inspect access and default ACL entries.
+getfattr -d /srv/data|Display user extended attributes where supported.
+readlink -f /etc/localtime|Resolve the time zone symlink to its canonical path.
+realpath -e /srv/data|Resolve an existing pathname including symbolic links.
+file /usr/bin/bash|Inspect file type using magic and filesystem metadata.
+sha256sum /srv/data/archive.tar|Compute SHA-256 for an example archive.
+sha512sum /srv/data/archive.tar|Compute SHA-512 for an example archive.
+head -n 20 /var/log/syslog|Read the first twenty lines of the log if present.
+tail -n 50 /var/log/syslog|Read the last fifty lines of a log if present.
+grep -in error /var/log/syslog|Find case-insensitive error matches with line numbers.
+grep -Ec 'error|failed' /var/log/syslog|Count lines matching the extended error/failed expression.
+wc -l /var/log/syslog|Count newline characters in the log.
+cut -d: -f1 /etc/passwd|Print local account names from the passwd file.
+sort /etc/shells|Sort the configured shell list.
+uniq -c sorted-events.txt|Count consecutive duplicate lines in a pre-sorted example file.
+awk '{print $1}' /proc/loadavg|Print the one-minute load average field.
+sed -n '1,10p' /etc/fstab|Print the first ten lines without editing the file.
+findmnt --verify|Check fstab parsability and usability; does not mount filesystems.
+ps -ef|List processes with full-format fields.
+ps -e -o pid,ppid,user,stat,comm|Inspect process tree relationships and states.
+ps -eo pid,comm,%cpu --sort=-%cpu|Order processes by reported CPU usage.
+ps -eo pid,comm,rss --sort=-rss|Order processes by resident memory usage.
+pstree -p|Show process hierarchy with process IDs.
+pgrep -a nginx|Find processes by name and display the matching command line.
+pidstat 1 5|Sample per-process CPU and other selected activity five times.
+pidstat -r 1 5|Sample process memory and page fault statistics.
+pidstat -d 1 5|Sample process block I/O statistics.
+mpstat -P ALL 1 5|Sample per-CPU utilization five times.
+iostat -xz 1 5|Sample extended disk utilization, latency and throughput statistics.
+sar -u 1 5|Sample CPU utilization with sysstat.
+sar -r 1 5|Sample memory utilization with sysstat.
+sar -n DEV 1 5|Sample network device throughput with sysstat.
+cat /proc/meminfo|Inspect kernel memory accounting fields.
+cat /proc/pressure/cpu|Inspect CPU pressure stall information on supported Linux kernels.
+cat /proc/pressure/memory|Inspect memory pressure stall information.
+cat /proc/pressure/io|Inspect I/O pressure stall information.
+cat /proc/interrupts|Inspect hardware interrupt accounting.
+cat /proc/swaps|Inspect active swap areas.
+cat /proc/cmdline|Inspect kernel boot parameters; may contain sensitive details.
+lsns|List accessible Linux namespaces.
+lsipc|Inspect System V IPC resource information.
+lslocks|List visible file locks.
+lsmem|Inspect physical memory ranges and online status.
+numactl --hardware|Display NUMA nodes, CPU membership and distance matrix.
+ulimit -a|Display the current shell's resource limits.
+prlimit --pid 1234|Display resource limits of a verified example PID.
+systemctl list-units --type=service --all|List loaded services including inactive units.
+systemctl list-unit-files --type=service|List installed service unit files and enablement states.
+systemctl --failed|List failed systemd units.
+systemctl is-active nginx|Check whether the NGINX unit is active.
+systemctl is-enabled nginx|Check whether the NGINX unit is enabled for activation.
+systemctl cat nginx|Display unit file and drop-in contents.
+systemctl show nginx -p MainPID -p ActiveState -p SubState|Inspect machine-readable service status properties.
+systemctl list-dependencies nginx|List dependency relationships for the example service.
+systemctl list-sockets --all|List systemd socket units and activation targets.
+systemctl list-timers --all|List configured timers with next and previous activation times.
+systemd-analyze time|Report firmware, loader and userspace boot time where available.
+systemd-analyze blame|List unit initialization duration; parallel dependencies affect interpretation.
+systemd-analyze critical-chain|Inspect time-critical startup dependency chains.
+systemd-analyze verify /etc/systemd/system/atlas.service|Check an example unit file for configuration errors.
+systemd-analyze security nginx.service|Assess selected service sandboxing settings; score is not a complete security audit.
+journalctl -b -p err|Read error-priority journal entries for the current boot.
+journalctl -b -1|Read journal entries from the previous boot, if retained.
+journalctl --list-boots|List boot IDs available in the journal.
+journalctl --disk-usage|Report journal disk usage.
+journalctl -u nginx --since today|Read today's journal entries for NGINX.
+journalctl -k -b|Read kernel journal messages from the current boot.
+journalctl --verify|Check internal journal file consistency.
+loginctl list-sessions|List systemd-logind sessions.
+loginctl list-users|List users with active logind sessions.
+loginctl session-status|Show the current login session status where available.
+crontab -l|List the current user's cron schedule.
+ss -lntp|List TCP listeners with numeric endpoints and process details where permitted.
+ss -lunp|List UDP listeners with process details where permitted.
+ss -s|Summarize socket statistics.
+ss -tin|Show TCP connections and internal TCP statistics.
+lsmod|List loaded kernel modules.
+modinfo e1000e|Inspect metadata for the example driver module if installed.
+modprobe -n -v e1000e|Show what module loading would do without loading the example module.
+sysctl kernel.randomize_va_space|Read the kernel address randomization policy.
+sysctl net.ipv4.ip_forward|Read IPv4 forwarding state.
+sysctl vm.swappiness|Read the virtual memory swappiness setting.
+ls -l /dev/disk/by-id|Inspect persistent disk identifiers.
+udevadm info --query=property --name=/dev/sda|Inspect udev properties for the example block device; verify its identity first.
+udevadm settle --timeout=10|Wait up to ten seconds for queued udev events to finish.
+lsusb -t|Show USB device topology and link speeds.
+lspci -k|List PCI devices and associated kernel drivers.
+lscpu -e|List logical CPU topology in extended format.
+dmidecode -t memory|Read SMBIOS memory device metadata; usually requires privilege.
+sensors|Report available hardware monitoring sensor readings.
+apt-cache policy openssh-server|Inspect installed and candidate package versions on Debian-family systems.
+apt-cache depends openssh-server|List declared package dependencies.
+dpkg -l|List package selection, installation state and versions.
+dpkg -S /usr/bin/ssh|Identify which installed Debian package owns the path.
+dpkg -V openssh-server|Verify package file metadata where checksums are available.
+apt-get -s upgrade|Simulate package upgrades without applying changes.
+rpm -qa|List installed RPM packages.
+rpm -qi openssh-server|Inspect installed RPM package information.
+rpm -ql openssh-server|List files installed by the RPM package.
+rpm -V openssh-server|Compare installed package files against RPM metadata.
+dnf repolist|List enabled DNF repositories.
+dnf history list|List recorded DNF transactions.
+dnf updateinfo list --security|List security advisory information from configured repositories.
+zypper lr -u|List configured SUSE repositories and URLs.
+zypper list-patches|List applicable patches from configured repositories.
+pacman -Q|List installed packages on Arch-family systems.
+pacman -Qi openssh|Inspect installed Arch package information.
+getenforce|Read SELinux enforcement mode.
+sestatus|Inspect SELinux policy and mode.
+getsebool -a|List SELinux boolean values.
+ls -Zd /srv/data|Inspect SELinux label for the example directory.
+restorecon -n -v /srv/data|Preview SELinux context restoration without applying changes.
+ausearch -m AVC -ts today|Inspect today's SELinux AVC audit records where auditd is available.
+aa-status|Inspect AppArmor loaded and enforced profiles.
+sshd -t|Validate OpenSSH server configuration syntax without restarting.
+sshd -T|Print effective OpenSSH server configuration; requires appropriate access.
+sudo -l|List current user's sudo privileges.
+visudo -c|Check sudoers syntax and included files without editing.
+@UNIX / macOS|25,89|https://docs.freebsd.org/en/books/handbook/|Choose the correct operating system; BSD, macOS, Solaris and AIX options are not interchangeable.
+freebsd-version -ku|FreeBSD: report installed kernel and userland versions.
+pkg info|FreeBSD: list installed binary packages.
+pkg audit|FreeBSD: compare installed packages against the local vulnerability database.
+service -e|FreeBSD: list enabled service scripts.
+sysrc -a|FreeBSD: display rc.conf configuration variables.
+sockstat -4 -6 -l|FreeBSD: list IPv4 and IPv6 listening sockets.
+gpart show|FreeBSD: show disk partition layouts.
+zpool status -v|ZFS: inspect pool health and detailed error information.
+zfs list -o name,used,avail,mountpoint|ZFS: display dataset storage and mount points.
+jls|FreeBSD: list running jails.
+vmstat -i|FreeBSD: display interrupt statistics.
+procstat -f 1234|FreeBSD: show open files for a verified process ID.
+pfctl -si|OpenBSD/PF: display packet filter statistics.
+pfctl -sr|OpenBSD/PF: display loaded filter rules with authorized privilege.
+pfctl -nf /etc/pf.conf|OpenBSD/PF: parse a firewall rules file without loading it.
+rcctl ls on|OpenBSD: list enabled service daemons.
+rcctl ls failed|OpenBSD: list enabled but failed daemons.
+syspatch -l|OpenBSD: list installed binary patches.
+svcs -xv|Solaris: explain services in maintenance or degraded states.
+svcs -a|Solaris: list all SMF service instances.
+svccfg -s network/ssh listprop|Solaris: display SMF properties of the SSH service.
+prstat 1 5|Solaris: sample process activity five times.
+zoneadm list -cv|Solaris: list configured zones and their state.
+beadm list|Solaris: list boot environments and active status.
+oslevel -s|AIX: report OS technology level and service pack.
+lslpp -L|AIX: list installed software product levels.
+lsdev -Cc disk|AIX: list configured disk devices.
+lsvg -o|AIX: list active volume groups.
+lsvg -l rootvg|AIX: list logical volumes belonging to rootvg.
+errpt|AIX: display summary of system error log entries.
+lparstat -i|AIX: show logical partition configuration.
+sw_vers|macOS: report OS product version and build.
+system_profiler SPHardwareDataType|macOS: inspect hardware details; output includes machine identifiers.
+system_profiler SPNetworkDataType|macOS: inspect interface configuration and network service details.
+diskutil list|macOS: enumerate disks and partitions.
+diskutil apfs list|macOS: inspect APFS containers and volumes.
+diskutil info /|macOS: inspect root volume metadata.
+fdesetup status|macOS: show FileVault encryption status.
+csrutil status|macOS: check System Integrity Protection status.
+spctl --status|macOS: show Gatekeeper assessment subsystem status.
+softwareupdate --list|macOS: query available software updates; uses configured update service.
+profiles status -type enrollment|macOS: inspect MDM enrollment status.
+launchctl print system|macOS: inspect launchd system domain; output may be extensive.
+launchctl print gui/501|macOS: inspect launchd GUI domain for example UID 501 if authorized.
+log show --last 15m --predicate 'process == "kernel"'|macOS: inspect recent unified logs from kernel process.
+scutil --dns|macOS: show active DNS resolver configuration.
+networksetup -listallhardwareports|macOS: list hardware ports and device names.
+networksetup -getinfo Wi-Fi|macOS: inspect the named network service configuration.
+tmutil listbackups|macOS: list available Time Machine backups; permissions may apply.
+@Network diagnostics|26,27,28,29,30|https://man7.org/linux/man-pages/man8/ip.8.html|Use only authorized networks, approved test hosts and documentation addresses.
+ip -br addr|Show condensed interface addresses and state.
+ip -br link|Show condensed link layer interface state.
+ip -s link show dev eth0|Inspect link counters on an example interface.
+ip -d link show dev eth0|Inspect detailed link configuration.
+ip -4 route show table all|Inspect IPv4 routing tables.
+ip -6 route show table all|Inspect IPv6 routing tables.
+ip route get 192.0.2.10|Resolve the kernel's route selection for the example destination without sending traffic.
+ip rule show|Inspect policy routing rules.
+ip neigh show|Inspect neighbor discovery and ARP cache entries.
+ip maddr show|Show multicast link-layer and protocol memberships.
+ip netns list|List named network namespaces.
+bridge link show|Inspect bridge port state and configuration.
+bridge vlan show|Inspect bridge VLAN membership.
+bridge fdb show|Inspect bridge forwarding database.
+ethtool eth0|Inspect link settings for the example interface.
+ethtool -i eth0|Inspect NIC driver and firmware versions.
+ethtool -S eth0|Inspect driver-provided NIC statistics.
+ethtool -k eth0|Inspect hardware and software offload features.
+ethtool -g eth0|Inspect NIC ring buffer sizes.
+ethtool -l eth0|Inspect NIC channel configuration.
+resolvectl status|Inspect systemd-resolved global and per-link DNS settings.
+resolvectl statistics|Inspect resolver cache and transaction statistics.
+dig example.com A +noall +answer|Request only answer records for the example IPv4 DNS query.
+dig example.com AAAA +noall +answer|Inspect IPv6 DNS answers.
+dig example.com MX +noall +answer|Inspect mail routing records.
+dig example.com NS +noall +answer|Inspect authoritative name server records.
+dig example.com SOA +noall +answer|Inspect zone serial and authority data.
+dig example.com TXT +noall +answer|Inspect text records for the example domain.
+dig -x 192.0.2.10|Request a PTR record for a documentation address.
+dig @192.0.2.53 example.com A +time=2 +tries=1|Query a specific example resolver using bounded timeout and attempts.
+dig example.com DNSKEY +dnssec|Request DNSSEC key records and signatures; response alone does not prove validation.
+host -t MX example.com|Look up mail exchanger records.
+chronyc tracking|Inspect clock offset, reference and synchronization quality.
+chronyc sources -v|Inspect chrony time sources and selection state.
+chronyc sourcestats -v|Inspect time source measurement statistics.
+timedatectl status|Inspect time zone and clock synchronization state.
+ping -c 4 192.0.2.10|Send four ICMP echo requests to an authorized example endpoint.
+tracepath 192.0.2.10|Inspect route and path MTU estimates toward an approved target.
+mtr -r -c 5 192.0.2.10|Produce a bounded five-cycle path and latency report for an approved target.
+tcpdump -D|List interfaces available for packet capture.
+tcpdump -nn -r sample.pcap|Read an existing authorized capture file without name resolution.
+tshark -r sample.pcap -q -z io,stat,1|Compute one-second traffic statistics from a local capture.
+tshark -r sample.pcap -Y dns|Display DNS packets from an existing capture.
+capinfos sample.pcap|Inspect local capture metadata and duration.
+nft list ruleset|Read active nftables configuration with authorized privilege.
+iptables -S|Display IPv4 iptables filter rules; backend may be nft-compatible.
+iptables -L -n -v|Read IPv4 filter chain counters and rules.
+firewall-cmd --get-active-zones|List active firewalld zones and bindings.
+firewall-cmd --list-all-zones|Inspect runtime firewalld zone rules.
+ufw status verbose|Inspect UFW policy and rules on an authorized host.
+wg show interfaces|List WireGuard interface names without showing private keys.
+wg show all latest-handshakes|Inspect last WireGuard handshake timestamps.
+curl -I --max-time 10 https://example.com|Request HTTPS response headers with a ten-second time bound.
+curl -sS -o /dev/null -w '%{http_code} %{time_total}\n' https://example.com|Print status and elapsed time for a bounded approved web check.
+openssl s_client -connect example.com:443 -servername example.com -verify_hostname example.com -verify_return_error </dev/null|Inspect the HTTPS TLS handshake and require hostname and chain verification.
+@Network equipment|28,29,30|https://www.cisco.com/c/en/us/support/ios-nx-os-software/ios-xe/series.html|Cisco IOS/IOS XE operational mode; command availability varies by platform and release. Do not collect secrets or modify live equipment.
+show version|Inspect software release, uptime and hardware platform.
+show inventory|Inspect chassis and installed component inventory.
+show interfaces|Inspect interface states, counters and errors.
+show interfaces status|Inspect switch port operational status and VLAN assignment on supported platforms.
+show interfaces counters errors|Inspect hardware interface error counters on supported switches.
+show ip interface brief|Summarize interface IPv4 addresses and operational state.
+show ipv6 interface brief|Summarize interface IPv6 addresses and state.
+show vlan brief|List VLANs and assigned access ports.
+show interfaces trunk|Inspect active trunk ports and allowed VLANs.
+show spanning-tree|Inspect spanning-tree root, roles and port state.
+show spanning-tree inconsistentports|Identify ports held in inconsistent spanning-tree state.
+show etherchannel summary|Inspect link aggregation groups and member status.
+show mac address-table dynamic|Inspect dynamically learned MAC entries.
+show ip arp|Inspect IPv4 address-to-MAC cache.
+show ipv6 neighbors|Inspect IPv6 neighbor cache.
+show ip route|Inspect active IPv4 routing table.
+show ipv6 route|Inspect IPv6 routing table.
+show ip protocols|Inspect configured IPv4 routing protocol parameters.
+show ip ospf neighbor|Inspect OSPF neighbor states.
+show ip ospf interface brief|Inspect OSPF interface area and state summary.
+show ip bgp summary|Inspect IPv4 BGP peers and prefix counts.
+show bgp ipv6 unicast summary|Inspect IPv6 unicast BGP peer state on supported software.
+show ip access-lists|Inspect configured IPv4 ACL entries and counters.
+show access-lists|Inspect access lists and match counters.
+show ip nat statistics|Inspect NAT translation statistics and interface roles.
+show ntp associations|Inspect time synchronization peers.
+show clock detail|Inspect device clock and time source.
+show logging|Inspect device logging status and buffered messages.
+show environment all|Inspect available temperature, fan and power readings on supported platforms.
+show processes cpu sorted|Inspect CPU utilization ranked by process.
+show processes memory sorted|Inspect memory utilization ranked by process.
+show cdp neighbors detail|Inspect Cisco Discovery Protocol neighbor information.
+show lldp neighbors detail|Inspect LLDP neighbor information.
+show standby brief|Inspect HSRP group state and virtual IP addresses.
+show vrrp brief|Inspect VRRP group roles on supported platforms.
+show ip dhcp binding|Inspect current DHCP server address bindings.
+show ip dhcp pool|Inspect DHCP pool allocation and utilization.
+show port-security interface GigabitEthernet1/0/1|Inspect port security status for an example switch port.
+show authentication sessions|Inspect access authentication session state on supported IOS XE platforms.
+show platform resources|Inspect platform resource usage on supported IOS XE devices.
+@Storage administration|31,32,33,34,35,81,82|https://man7.org/linux/man-pages/man8/lsblk.8.html|Linux storage tooling; device names are examples. Validate device identity, privileges and backup before any real change.
+lsblk -o NAME,TYPE,SIZE,FSTYPE,MOUNTPOINTS,MODEL|Inspect storage hierarchy, filesystem and mount points.
+lsblk -D|Inspect discard and TRIM capabilities of block devices.
+lsblk -S|Inspect SCSI device transport and identity metadata.
+blkid /dev/sda1|Inspect filesystem UUID and type on the example partition.
+findmnt -t nfs,nfs4|List mounted NFS filesystems.
+findmnt -o TARGET,SOURCE,FSTYPE,OPTIONS|Inspect mount source and active mount options.
+fdisk -l /dev/sda|List partition layout without entering the interactive editor.
+parted -s /dev/sda print|Print the partition table without requesting a modification.
+sgdisk -p /dev/sda|Print GPT partition metadata.
+sfdisk -d /dev/sda|Print a restorable partition table description; does not restore it.
+tune2fs -l /dev/sda1|Inspect ext-family filesystem superblock properties.
+dumpe2fs -h /dev/sda1|Read ext filesystem superblock summary.
+xfs_info /srv/data|Inspect mounted XFS allocation and geometry.
+btrfs filesystem show|Enumerate Btrfs filesystems and member devices.
+btrfs filesystem usage /srv/data|Inspect Btrfs allocation and estimated free space.
+btrfs device stats /srv/data|Inspect Btrfs device error counters.
+btrfs subvolume list /srv/data|List Btrfs subvolumes and IDs.
+zpool list|Inspect ZFS pool capacity and health.
+zpool iostat -v 1 5|Sample per-device ZFS pool throughput five times.
+zfs get compression,recordsize,quota tank/data|Inspect selected ZFS dataset properties.
+zfs list -t snapshot|List ZFS snapshots.
+mdadm --detail /dev/md0|Inspect status and member disks of an example RAID array.
+mdadm --examine /dev/sda1|Read MD RAID superblock metadata from a verified member.
+cat /proc/mdstat|Inspect active Linux software RAID array states and rebuild progress.
+pvs -o pv_name,vg_name,pv_size,pv_free|Inspect LVM physical volume allocation.
+vgs -o vg_name,vg_size,vg_free|Inspect volume group capacity and free extents.
+lvs -a -o lv_name,vg_name,lv_size,segtype,data_percent,metadata_percent|Inspect LVM logical volumes and thin pool utilization.
+lsblk -f|Inspect filesystem labels, UUIDs and mount points.
+multipath -ll|Inspect multipath topology and path health; approved host only.
+iscsiadm -m session -P 3|Inspect established iSCSI session and attached SCSI device details.
+iscsiadm -m node|List persisted iSCSI node configuration; review output sensitivity.
+showmount -e 192.0.2.20|Request export list from an approved example NFS server; NFSv4-only servers may not respond.
+nfsstat -m|Inspect NFS mount parameters.
+nfsstat -c|Inspect NFS client RPC statistics.
+smbstatus|Inspect Samba connections and locks with appropriate privileges.
+testparm -s|Validate and print effective Samba configuration without restarting.
+smartctl -H /dev/sda|Inspect overall SMART health status of the verified drive.
+smartctl -A /dev/sda|Inspect vendor-specific drive attributes.
+smartctl -l error /dev/sda|Inspect drive error log entries.
+nvme list|Enumerate NVMe devices.
+nvme smart-log /dev/nvme0|Inspect NVMe health and wear indicators.
+nvme id-ctrl /dev/nvme0|Inspect controller identity and capability fields.
+nvme error-log /dev/nvme0|Read NVMe controller error log entries.
+quota -s|Display current user quota usage in human-readable form.
+repquota -as|Report configured filesystem quotas; administrative privileges may be required.
+fstrim --dry-run --verbose /srv/data|Preview filesystem discard range without issuing trim.
+@VMware PowerCLI|36,39,40|https://developer.broadcom.com/powercli|Requires compatible VMware PowerCLI, authorized read access and a connected vCenter. These are real references, not live connections.
+VMware.VimAutomation.Core\Get-VM|List virtual machines and power state.
+VMware.VimAutomation.Core\Get-VMHost|List ESXi hosts managed by the connected vCenter.
+Get-Cluster|List inventory clusters.
+Get-Datacenter|List data center inventory objects.
+Get-Datastore|List datastores and capacity information.
+Get-ResourcePool|List virtual resource pools.
+Get-VirtualSwitch|List virtual switches visible through PowerCLI.
+Get-VirtualPortGroup|List virtual port groups.
+Get-VDPortgroup|List distributed virtual port groups.
+Get-VDSwitch|List vSphere distributed switches.
+Get-VMHostNetworkAdapter|List host physical and VMkernel network adapters.
+Get-HardDisk -VM (Get-VM -Name LABVM01)|Inspect virtual disks attached to the example virtual machine.
+Get-NetworkAdapter -VM (Get-VM -Name LABVM01)|Inspect guest virtual NIC attachment and network configuration.
+Get-Snapshot -VM (Get-VM -Name LABVM01)|List snapshots associated with the example VM.
+Get-VMHostHba|Inspect host storage adapters.
+Get-ScsiLun -VMHost (Get-VMHost -Name esxi01.example.com)|Inspect SCSI LUN inventory for the example host.
+Get-Task -Status Running|List currently running vSphere tasks.
+Get-VIEvent -MaxSamples 50|Read a bounded set of recent vSphere events.
+Get-Stat -Entity (Get-VM -Name LABVM01) -Stat cpu.usage.average -MaxSamples 10|Retrieve a bounded set of VM CPU utilization samples.
+Get-DrsRule -Cluster (Get-Cluster -Name LABCLUSTER)|Inspect configured DRS placement rules.
+Get-AlarmDefinition|List vCenter alarm definitions.
+Get-VMHostService -VMHost (Get-VMHost -Name esxi01.example.com)|Inspect service state for the example ESXi host.
+@Hyper-V|37,39,40|https://learn.microsoft.com/en-us/powershell/module/hyper-v/|Requires Hyper-V PowerShell module and authorized host permissions.
+Hyper-V\Get-VM|Enumerate virtual machine state on Hyper-V; command name also exists in PowerCLI.
+Hyper-V\Get-VMHost|Inspect Hyper-V host settings; command name also exists in PowerCLI.
+Get-VMHostSupportedVersion|List VM configuration versions supported by the host.
+Get-VMProcessor -VMName LABVM01|Inspect virtual CPU configuration for the example guest.
+Get-VMMemory -VMName LABVM01|Inspect assigned and dynamic memory settings.
+Get-VMNetworkAdapter -VMName LABVM01|Inspect virtual NICs and switch association.
+Get-VMNetworkAdapterVlan -VMName LABVM01|Inspect guest VLAN configuration.
+Get-VMSwitch|List virtual switches and switch types.
+Get-VMHardDiskDrive -VMName LABVM01|List attached guest hard disks and controller locations.
+Get-VHD -Path C:\VMs\LABVM01.vhdx|Inspect VHDX metadata and capacity without attaching it.
+Get-VMSnapshot -VMName LABVM01|List Hyper-V checkpoints for the example VM.
+Get-VMReplication|Inspect VM replication state and health.
+Get-VMIntegrationService -VMName LABVM01|Inspect guest integration services and enabled state.
+Get-VMFirmware -VMName LABVM01|Inspect Generation 2 guest firmware and Secure Boot settings.
+Get-VMBios -VMName LABVM01|Inspect Generation 1 guest BIOS configuration.
+Measure-VM -VMName LABVM01|Read VM resource metering data when metering is enabled.
+Get-ClusterNode|List nodes and state for a Windows failover cluster.
+Get-ClusterGroup|Inspect clustered roles and current owner nodes.
+Get-ClusterResource|Inspect cluster resource type, owner and state.
+Get-ClusterQuorum|Inspect failover cluster quorum configuration.
+Get-ClusterSharedVolume|Inspect cluster shared volume state and ownership.
+@KVM and Proxmox|38,39,40|https://libvirt.org/manpages/virsh.html|Requires libvirt or Proxmox tools; example guest and pool names are fictional.
+virsh list --all|List all defined libvirt domains and state.
+virsh dominfo labvm01|Inspect example domain state, CPU and memory configuration.
+virsh domstate labvm01|Read current domain power state.
+virsh domstats labvm01|Read available domain statistics.
+virsh domblklist labvm01 --details|List attached domain block devices and sources.
+virsh domblkstat labvm01 vda|Inspect block I/O counters for the example virtual disk.
+virsh domiflist labvm01|List guest NIC targets, bridges and MAC addresses.
+virsh domifstat labvm01 vnet0|Inspect traffic counters for the example interface.
+virsh vcpuinfo labvm01|Inspect virtual CPU state and physical affinity.
+virsh dommemstat labvm01|Inspect guest memory statistics if available.
+virsh dumpxml labvm01|Display domain XML definition; protect configuration data.
+virsh snapshot-list labvm01|List domain snapshots.
+virsh pool-list --all|List storage pools including inactive pools.
+virsh pool-info default|Inspect storage pool state and capacity.
+virsh vol-list default|List storage volumes in the example pool.
+virsh net-list --all|List defined virtual networks.
+virsh net-info default|Inspect the example virtual network state.
+virsh net-dhcp-leases default|Inspect DHCP leases for the example virtual network.
+virsh capabilities|Print libvirt host capabilities.
+virsh nodeinfo|Inspect physical host CPU and memory inventory.
+qemu-img info --output=json labvm01.qcow2|Inspect image format and capacity; use a quiesced or safely accessible image.
+qm list|Proxmox: list QEMU guests on the node.
+qm status 100|Proxmox: inspect power state of example VM ID 100.
+qm config 100|Proxmox: inspect example guest configuration.
+qm listsnapshot 100|Proxmox: list snapshots for example VM 100.
+pct list|Proxmox: list LXC containers on the node.
+pct config 101|Proxmox: display configuration of example container 101.
+pvesm status|Proxmox: inspect configured storage availability and space.
+pvecm status|Proxmox: inspect cluster membership and quorum state.
+pvecm nodes|Proxmox: inspect cluster node membership.
+ha-manager status|Proxmox: inspect high-availability manager state.
+pvesh get /cluster/resources|Proxmox: query cluster resource inventory through its local API shell.
+@Azure CLI|42,44,45|https://learn.microsoft.com/en-us/cli/azure/reference-index|Azure CLI with authorized read access; use a known subscription and resource group. Names are illustrative; no live access from ATLAS.
+az account show|Inspect current Azure subscription and tenant context.
+az account list --output table|List subscriptions available to the signed-in identity.
+az account list-locations --output table|List available Azure region names for the subscription.
+az group list --output table|List resource groups and locations.
+az group show --name rg-lab|Inspect the example resource group properties.
+az resource list --resource-group rg-lab --output table|List resources in the example resource group.
+az vm list --show-details --output table|List VMs with supplemental runtime information.
+az vm show -g rg-lab -n vm-lab --show-details|Inspect one example VM and its runtime properties.
+az vm get-instance-view -g rg-lab -n vm-lab|Read instance-view power and provisioning status.
+az vm list-sizes --location eastus|List VM sizes offered in the example region.
+az vm extension list -g rg-lab --vm-name vm-lab|Inspect installed guest extensions.
+az disk list -g rg-lab|List managed disks in the example resource group.
+az snapshot list -g rg-lab|List managed disk snapshots.
+az vmss list -g rg-lab|List virtual machine scale sets.
+az vmss list-instances -g rg-lab -n vmss-lab|List instances in the example scale set.
+az network vnet list -g rg-lab|List virtual networks.
+az network vnet subnet list -g rg-lab --vnet-name vnet-lab|Inspect subnets and prefixes in an example VNet.
+az network nic list -g rg-lab|List network interfaces.
+az network nic show-effective-route-table -g rg-lab -n nic-lab|Inspect effective routes on an eligible VM NIC.
+az network nic list-effective-nsg -g rg-lab -n nic-lab|Inspect effective network security groups on an eligible NIC.
+az network nsg list -g rg-lab|List network security groups.
+az network nsg rule list -g rg-lab --nsg-name nsg-lab|Inspect rules in the example NSG.
+az network route-table list -g rg-lab|List user-defined route tables.
+az network public-ip list -g rg-lab|List public IP resource configuration.
+az network lb list -g rg-lab|List Azure Load Balancer resources.
+az network application-gateway list -g rg-lab|List Application Gateway resources.
+az network application-gateway show-backend-health -g rg-lab -n agw-lab|Inspect backend health for an authorized gateway.
+az network dns zone list -g rg-lab|List public DNS zones.
+az network private-dns zone list -g rg-lab|List private DNS zones.
+az storage account list -g rg-lab|List storage account resource metadata without retrieving keys.
+az storage account show -g rg-lab -n stlabexample|Inspect storage account settings without requesting access keys.
+az aks list -g rg-lab|List AKS managed clusters.
+az aks show -g rg-lab -n aks-lab|Inspect cluster configuration without retrieving kubeconfig.
+az aks nodepool list -g rg-lab --cluster-name aks-lab|List node pools in the example AKS cluster.
+az acr list -g rg-lab|List Azure Container Registries.
+az webapp list -g rg-lab|List App Service web apps.
+az functionapp list -g rg-lab|List Azure Function apps.
+az sql server list -g rg-lab|List logical SQL servers.
+az sql db list -g rg-lab -s sql-lab|List databases on the example logical server.
+az postgres flexible-server list -g rg-lab|List Azure PostgreSQL flexible servers.
+az mysql flexible-server list -g rg-lab|List Azure MySQL flexible servers.
+az keyvault list -g rg-lab|List Key Vault resource metadata; do not request secret values.
+az role assignment list --resource-group rg-lab|Inspect authorized resource-group role assignments.
+az role definition list --name Reader|Inspect built-in Reader role definition.
+az policy assignment list|Inspect policy assignments in the applicable subscription scope.
+az policy state summarize|Summarize Azure Policy compliance state.
+az monitor activity-log list --offset 1h --max-events 20|Read a bounded sample of recent Azure activity logs.
+az monitor metrics list-definitions --resource RESOURCE_ID|Discover metric names and units for an authorized resource; replace RESOURCE_ID.
+az monitor diagnostic-settings list --resource RESOURCE_ID|Inspect diagnostic export configuration for an authorized resource.
+az monitor alert-rules list -g rg-lab|Inspect classic metric alert rules where supported.
+az monitor metrics alert list -g rg-lab|Inspect current metric alert resources.
+az monitor action-group list -g rg-lab|List action group notification configuration.
+az deployment group list -g rg-lab|List resource group deployment history.
+az deployment group show -g rg-lab -n deployment-lab|Inspect example deployment metadata.
+az deployment operation group list -g rg-lab -n deployment-lab|Inspect resource operation outcomes for an example deployment.
+az tag list|List subscription tag names and usage information.
+az provider list --query "[?registrationState=='Registered'].namespace"|List registered resource provider namespaces.
+@Google Cloud CLI|43,44,45|https://cloud.google.com/sdk/gcloud/reference|Google Cloud CLI with least-privilege read authorization; example resources are fictional.
+gcloud config list|Inspect active CLI configuration; do not share account details unnecessarily.
+gcloud projects list|List projects visible to the current identity.
+gcloud compute regions list|List Compute Engine regions.
+gcloud compute zones list|List Compute Engine zones.
+gcloud compute instances list|Enumerate Compute Engine VM inventory.
+gcloud compute instances describe vm-lab --zone=us-central1-a|Inspect metadata for the example VM; output may contain sensitive metadata.
+gcloud compute disks list|List persistent disk inventory.
+gcloud compute snapshots list|List disk snapshot metadata.
+gcloud compute images list --no-standard-images|List project images without standard public images.
+gcloud compute machine-types list --zones=us-central1-a|List machine types in the example zone.
+gcloud compute networks list|List VPC networks.
+gcloud compute networks subnets list|List VPC subnet ranges and regions.
+gcloud compute routes list|Inspect VPC routing entries.
+gcloud compute firewall-rules list|List authorized VPC firewall rules.
+gcloud compute addresses list|List reserved IP addresses.
+gcloud compute forwarding-rules list|List forwarding rules and load balancer targets.
+gcloud compute backend-services list|List backend services.
+gcloud compute health-checks list|Inspect configured health checks.
+gcloud compute instance-groups managed list|List managed instance groups.
+gcloud compute routers list|List Cloud Router resources.
+gcloud compute vpn-tunnels list|List Cloud VPN tunnels and status metadata.
+gcloud compute interconnects list|List Cloud Interconnect resources.
+gcloud dns managed-zones list|List Cloud DNS managed zones.
+gcloud dns record-sets list --zone=lab-zone|Inspect DNS records in the example zone.
+gcloud storage buckets list|List Cloud Storage bucket metadata in scope.
+gcloud storage buckets describe gs://example-lab-bucket|Inspect example bucket configuration with authorized permissions.
+gcloud container clusters list|List GKE clusters.
+gcloud container node-pools list --cluster=lab-cluster --location=us-central1|List example GKE node pools.
+gcloud artifacts repositories list --location=us-central1|List Artifact Registry repositories in the region.
+gcloud run services list --region=us-central1|List Cloud Run services in the region.
+gcloud functions list|List deployed Cloud Functions and associated metadata.
+gcloud sql instances list|List Cloud SQL instances.
+gcloud sql databases list --instance=lab-sql|List databases in the example Cloud SQL instance.
+gcloud sql backups list --instance=lab-sql|List backups associated with the example instance.
+gcloud spanner instances list|List Cloud Spanner instances.
+gcloud bigtable instances list|List Cloud Bigtable instances.
+gcloud pubsub topics list|List Pub/Sub topics.
+gcloud pubsub subscriptions list|List Pub/Sub subscriptions.
+gcloud iam service-accounts list|List service account identities, not private keys.
+gcloud projects get-iam-policy example-project|Inspect project-level IAM bindings with authorized access.
+gcloud iam roles describe roles/viewer|Inspect predefined Viewer role permissions.
+gcloud services list --enabled|List enabled service APIs in the current project.
+gcloud logging logs list|List log names accessible in the project.
+gcloud logging read 'severity>=ERROR' --limit=20 --freshness=1h|Read up to twenty recent error-level log records.
+gcloud logging sinks list|Inspect configured log routing sinks.
+gcloud logging exclusions list|Inspect log exclusions.
+gcloud builds list --limit=20|List recent Cloud Build jobs.
+gcloud deployment-manager deployments list|Legacy Deployment Manager inventory; verify product availability before use.
+@OCI CLI|44,45|https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/|Oracle Cloud CLI and authorized read access; replace COMPARTMENT_OCID and resource identifiers.
+oci iam compartment list --compartment-id COMPARTMENT_OCID|List child compartments under the supplied compartment.
+oci compute instance list --compartment-id COMPARTMENT_OCID|List Compute instances in the compartment.
+oci compute shape list --compartment-id COMPARTMENT_OCID|List available instance shapes.
+oci network vcn list --compartment-id COMPARTMENT_OCID|List virtual cloud networks in the compartment.
+oci network subnet list --compartment-id COMPARTMENT_OCID|List subnet inventory.
+oci network security-list list --compartment-id COMPARTMENT_OCID|List VCN security list configuration.
+oci network route-table list --compartment-id COMPARTMENT_OCID|List configured route tables.
+oci network internet-gateway list --compartment-id COMPARTMENT_OCID|List internet gateway resources.
+oci bv volume list --compartment-id COMPARTMENT_OCID|List block storage volumes.
+oci bv backup list --compartment-id COMPARTMENT_OCID|List block volume backups.
+oci lb load-balancer list --compartment-id COMPARTMENT_OCID|List load balancer resources.
+oci ce cluster list --compartment-id COMPARTMENT_OCID|List Oracle Kubernetes Engine clusters.
+oci database db-system list --compartment-id COMPARTMENT_OCID|List database systems in the compartment.
+@Docker / Podman|46,50,69|https://docs.docker.com/reference/cli/docker/|Requires a compatible container client and authorized daemon access; daemon control can confer host privileges.
+docker version|Inspect client and daemon versions.
+docker info|Inspect daemon storage driver, runtime and configuration summary.
+docker context ls|List configured Docker contexts.
+docker ps -a|List running and stopped containers.
+docker ps --filter status=exited|List exited containers.
+docker inspect --type container lab-web|Inspect example container metadata; environment values may be sensitive.
+docker inspect --format '{{.State.Health.Status}}' lab-web|Read health-check status when a health check exists.
+docker logs --tail 100 lab-web|Read up to 100 recent log lines from the example container.
+docker logs --since 10m lab-web|Read container logs generated in the last ten minutes.
+docker top lab-web|Inspect processes running in the example container.
+docker stats --no-stream|Read one sample of container resource usage.
+docker port lab-web|Show published container port mappings.
+docker diff lab-web|List changes to the container writable filesystem layer.
+docker image ls|List local images.
+docker image history lab-web:1.0|Inspect image layer history; build metadata may contain sensitive information.
+docker image inspect lab-web:1.0|Inspect local image metadata.
+docker image ls --filter dangling=true|Find dangling image references without deleting them.
+docker volume ls|List Docker volumes.
+docker volume inspect lab-data|Inspect example volume metadata.
+docker network ls|List Docker networks.
+docker network inspect lab-net|Inspect example network configuration and connected endpoints.
+docker system df -v|Inspect detailed container, volume and image disk use.
+docker compose config --quiet|Validate the Compose model without printing resolved secrets.
+docker compose ps -a|List Compose project containers including stopped ones.
+docker compose logs --tail 100 web|Inspect recent logs for the example Compose service.
+docker compose images|List images associated with project containers.
+docker buildx ls|List configured BuildKit builders.
+docker buildx du|Inspect build cache disk utilization.
+podman info|Inspect Podman host and storage information.
+podman ps -a|List Podman containers including stopped containers.
+podman pod ps|List defined and running pods.
+podman image ls|List local Podman images.
+podman volume ls|List Podman volumes.
+podman network ls|List configured Podman networks.
+podman logs --tail 100 lab-web|Read recent logs from the example Podman container.
+podman stats --no-stream|Read a snapshot of container resource consumption.
+@Kubernetes|47,48,49,50|https://kubernetes.io/docs/reference/kubectl/|Requires authorized kubeconfig and suitable RBAC. Inspect current context before use. No credentials are collected by ATLAS.
+kubectl version --client|Report installed kubectl client version.
+kubectl cluster-info|Display cluster control-plane service information.
+kubectl config current-context|Display selected kubeconfig context name.
+kubectl config get-contexts|List configured Kubernetes contexts.
+kubectl api-resources|Discover resource types supported by the API server.
+kubectl api-versions|List served API group versions.
+kubectl get --raw /readyz?verbose|Read API server readiness details if authorized.
+kubectl get --raw /livez|Read API server liveness result if authorized.
+kubectl get nodes -o wide|List nodes with extended address and runtime information.
+kubectl describe node lab-node|Inspect node conditions, capacity and recent events.
+kubectl top nodes|Read node CPU and memory metrics when Metrics Server is installed.
+kubectl top pods -A|Read pod CPU and memory metrics across accessible namespaces.
+kubectl get pods -A -o wide|List pods across namespaces with node placement and IP data.
+kubectl get pods -n lab --field-selector=status.phase=Failed|List failed pods in the example namespace.
+kubectl get pods -n lab -l app=web|List pods matching the example application label.
+kubectl describe pod lab-web -n lab|Inspect pod conditions, container states and recent events.
+kubectl logs lab-web -n lab --tail=100|Read up to one hundred recent lines from the example pod.
+kubectl logs lab-web -n lab --previous|Read logs of the prior terminated container instance if retained.
+kubectl logs lab-web -n lab -c web --since=10m|Read recent logs for the specified container.
+kubectl get events -n lab --sort-by=.metadata.creationTimestamp|List namespace events sorted by creation timestamp.
+kubectl rollout status deployment/web -n lab --timeout=60s|Observe deployment rollout progress with a time bound.
+kubectl rollout history deployment/web -n lab|List retained deployment revisions.
+kubectl auth can-i get pods -n lab|Test whether the current identity may read pods in the example namespace.
+kubectl auth can-i --list -n lab|Inspect effective allowed verbs and resources where supported.
+kubectl explain deployment.spec.strategy|Read schema documentation for deployment rollout strategy.
+kubectl explain pod.spec.containers.resources|Read schema documentation for container resource settings.
+kubectl explain service.spec.type|Read documentation for supported Service exposure modes.
+kubectl diff -f deployment.yaml -n lab|Preview desired versus live object differences; requires appropriate dry-run permissions and admission behavior.
+kubectl apply --dry-run=client -f deployment.yaml -o yaml|Render client-side dry-run processing without applying resources; not a full admission validation.
+kubectl apply --dry-run=server -f deployment.yaml -n lab|Request server-side validation without persisting the change; requires authorized permissions.
+helm list -A|List Helm releases across accessible namespaces.
+helm status web -n lab|Inspect example Helm release deployment status.
+helm history web -n lab|Inspect retained Helm release revision history.
+helm lint ./chart|Check local chart structure and common issues.
+helm template web ./chart --namespace lab|Render local chart manifests; output may contain secret manifests.
+helm show values ./chart|Inspect default values in the example chart.
+helm get notes web -n lab|Inspect release notes for the example deployed chart.
+helm repo list|List configured Helm chart repositories.
+argocd app list|List visible Argo CD applications.
+argocd app get lab-web|Inspect example application synchronization and health.
+argocd app diff lab-web|Inspect desired-versus-live differences for the example application.
+argocd app history lab-web|Read application deployment history.
+flux get kustomizations -A|List Flux Kustomization reconciliation state.
+flux get helmreleases -A|List Flux HelmRelease reconciliation state.
+flux get sources git -A|Inspect Flux GitRepository source status.
+oc get clusteroperators|OpenShift: inspect operator health and upgrade readiness conditions.
+oc get clusterversion|OpenShift: inspect cluster version and available update state.
+oc get machineconfigpools|OpenShift: inspect machine configuration rollout health.
+oc get routes -A|OpenShift: list route objects and external host mappings.
+oc adm top nodes|OpenShift: inspect node resource metrics when available.
+@Application operations|51,52,53,54,55|https://nginx.org/en/docs/|Use the matching server package/version. Configuration output and logs may contain sensitive values.
+nginx -v|Report installed NGINX version.
+nginx -V|Report NGINX build options and enabled modules.
+nginx -t|Validate NGINX configuration syntax and referenced files without reloading.
+nginx -T|Validate and dump effective NGINX configuration; protect the output.
+apachectl -t|Validate Apache HTTP Server configuration syntax.
+apachectl -S|Inspect Apache virtual host mappings.
+apachectl -M|List loaded Apache modules.
+apachectl -V|Inspect Apache build and configuration settings.
+httpd -t|Validate configuration on distributions providing the httpd binary.
+haproxy -c -f /etc/haproxy/haproxy.cfg|Validate example HAProxy configuration without starting a new listener.
+haproxy -vv|Inspect HAProxy version, features and build options.
+Get-Website|IIS WebAdministration module: inspect websites and bindings.
+Get-WebAppPoolState -Name DefaultAppPool|IIS: inspect state of the named application pool.
+Get-WebBinding|IIS: inspect configured site protocol bindings.
+Get-WebGlobalModule|IIS: list registered global modules.
+Get-WebApplication|IIS: inspect configured applications.
+dotnet --info|Inspect .NET SDK, runtime and environment information.
+dotnet --list-runtimes|List installed .NET runtimes.
+dotnet --list-sdks|List installed .NET SDK versions.
+java -version|Display installed Java runtime version.
+jcmd -l|List local discoverable JVM processes; same-user restrictions may apply.
+jcmd 1234 VM.version|Inspect version of a verified example JVM PID.
+jcmd 1234 GC.heap_info|Inspect JVM heap information for a verified process.
+jcmd 1234 Thread.print|Collect thread diagnostics for a verified JVM; may affect workload and expose data.
+jstat -gcutil 1234 1000 5|Sample JVM garbage collection utilization five times.
+php -v|Report installed PHP CLI version.
+php -m|List enabled PHP CLI modules.
+php --ini|Inspect loaded PHP configuration files.
+php -l index.php|Check PHP source syntax without executing the application.
+node --version|Report Node.js runtime version.
+node --check server.js|Parse JavaScript syntax without executing the example file.
+npm ls --depth=0|List top-level installed project dependency versions.
+npm outdated|Query configured registry for newer package versions; network access and registry privacy apply.
+rabbitmq-diagnostics ping|Check RabbitMQ node runtime responsiveness.
+rabbitmq-diagnostics status|Inspect RabbitMQ node status and resource alarms.
+rabbitmq-diagnostics listeners|List RabbitMQ protocol listeners.
+rabbitmqctl cluster_status|Inspect RabbitMQ cluster membership and partitions.
+rabbitmqctl list_queues name messages consumers|Inspect queue depths and consumer counts in the selected virtual host.
+rabbitmqctl list_connections name state channels|Inspect connection state and channel count.
+kafka-topics.sh --bootstrap-server broker.example.com:9092 --list|List topics on an authorized Kafka cluster with required client security settings.
+kafka-topics.sh --bootstrap-server broker.example.com:9092 --describe --topic lab-events|Inspect partition, replica and ISR details for the example topic.
+kafka-consumer-groups.sh --bootstrap-server broker.example.com:9092 --list|List consumer group identifiers.
+kafka-consumer-groups.sh --bootstrap-server broker.example.com:9092 --describe --group lab-consumers|Inspect offsets, consumer lag and group members.
+@Database SQL and clients|56,57,58,59,60|https://www.postgresql.org/docs/current/app-psql.html|Use the correct database engine and authenticated read-only role. SQL examples are queries, not simulator commands. Names are fictional.
+psql --version|Report PostgreSQL client version.
+pg_isready -h localhost -p 5432|Check whether the example local PostgreSQL endpoint accepts connections.
+psql -d labdb -c 'SELECT version();'|Query PostgreSQL server version in the example database.
+psql -d labdb -c '\l'|List visible PostgreSQL databases.
+psql -d labdb -c '\dt'|List visible tables in the selected search path.
+psql -d labdb -c '\d public.orders'|Inspect example table columns, constraints and indexes.
+psql -d labdb -c '\du'|Inspect roles and role memberships visible to the current user.
+SELECT current_database();|PostgreSQL: report the active database name.
+SELECT current_user;|PostgreSQL: report current effective database role.
+SELECT pg_is_in_recovery();|PostgreSQL: determine whether the server is in recovery mode.
+SELECT pg_database_size(current_database());|PostgreSQL: report the current database size in bytes.
+SELECT pg_size_pretty(pg_total_relation_size('public.orders'));|PostgreSQL: report total size including indexes and TOAST for the example table.
+SELECT datname, numbackends FROM pg_stat_database;|PostgreSQL: inspect active backend counts per database.
+SELECT pid, state, wait_event_type, wait_event FROM pg_stat_activity;|PostgreSQL: inspect sessions and wait state; visibility depends on privileges.
+SELECT relname, n_live_tup, n_dead_tup FROM pg_stat_user_tables;|PostgreSQL: compare estimated live and dead row counts.
+SELECT relname, seq_scan, idx_scan FROM pg_stat_user_tables;|PostgreSQL: inspect sequential and index scan statistics.
+SELECT indexrelname, idx_scan FROM pg_stat_user_indexes;|PostgreSQL: inspect index scan counts, not sufficient by itself for index removal.
+SELECT application_name, state, sync_state FROM pg_stat_replication;|PostgreSQL: inspect connected standby replication states.
+SELECT slot_name, slot_type, active FROM pg_replication_slots;|PostgreSQL: inspect replication slot usage and activity.
+SELECT name, setting, unit, source FROM pg_settings WHERE name='shared_buffers';|PostgreSQL: inspect effective shared_buffers configuration and source.
+EXPLAIN SELECT * FROM public.orders WHERE order_id=100;|PostgreSQL: plan an example SELECT without executing it.
+pg_restore --list labdb.dump|Inspect archive table of contents without restoring data.
+pg_dump --schema-only --no-owner -d labdb -f schema.sql|Export example schema definitions to a local file; protect metadata.
+mysql --version|Report installed MySQL client version.
+mysqladmin ping|Test MySQL server responsiveness using approved authentication.
+SHOW DATABASES;|MySQL: list schemas visible to the current account.
+SHOW TABLES;|MySQL: list tables in the selected database.
+SHOW CREATE TABLE orders;|MySQL: inspect the example table definition.
+SHOW INDEX FROM orders;|MySQL: inspect indexes on the example table.
+SHOW GLOBAL STATUS LIKE 'Threads_connected';|MySQL: inspect current connected thread count.
+SHOW VARIABLES LIKE 'max_connections';|MySQL: inspect configured connection limit.
+SHOW VARIABLES LIKE 'innodb_buffer_pool_size';|MySQL: inspect InnoDB buffer pool configuration.
+SHOW ENGINE INNODB STATUS;|MySQL: inspect InnoDB transaction, lock and I/O diagnostics; output may contain sensitive queries.
+SHOW REPLICA STATUS;|MySQL: inspect replication status on supported newer versions; older MySQL/MariaDB syntax differs.
+SHOW BINARY LOGS;|MySQL: list binary log files and sizes when enabled.
+SHOW GRANTS FOR CURRENT_USER();|MySQL: inspect privileges of the current authenticated account.
+EXPLAIN SELECT * FROM orders WHERE order_id=100;|MySQL: inspect optimizer plan for the example read query.
+SELECT @@version, @@version_comment;|MySQL: inspect server version and distribution comment.
+SELECT DB_NAME();|SQL Server: report current database name.
+SELECT @@VERSION;|SQL Server: inspect server version and platform information.
+SELECT name, state_desc, recovery_model_desc FROM sys.databases;|SQL Server: inspect database state and recovery models.
+SELECT name, type_desc, size FROM sys.database_files;|SQL Server: inspect file types and sizes in 8 KiB pages for current database.
+SELECT session_id, status, wait_type FROM sys.dm_exec_requests;|SQL Server: inspect current request and wait states; permissions vary by version.
+SELECT session_id, login_name, status FROM sys.dm_exec_sessions;|SQL Server: inspect session metadata, subject to access permissions.
+SELECT name, is_disabled FROM sys.server_principals;|SQL Server: inspect server principals and disabled state where visible.
+SELECT name, value_in_use FROM sys.configurations;|SQL Server: inspect effective server configuration values.
+SELECT TOP (20) wait_type, wait_time_ms FROM sys.dm_os_wait_stats ORDER BY wait_time_ms DESC;|SQL Server: inspect cumulative wait statistics; compare deltas and filter idle waits.
+SELECT database_name, backup_start_date, backup_finish_date, type FROM msdb.dbo.backupset;|SQL Server: inspect recorded backup history and backup types.
+RESTORE HEADERONLY FROM DISK = 'C:\Backups\labdb.bak';|SQL Server: inspect backup header metadata without restoring a database.
+RESTORE VERIFYONLY FROM DISK = 'C:\Backups\labdb.bak';|SQL Server: verify backup readability and selected checks, not a substitute for test restore.
+SELECT instance_name, status FROM v$instance;|Oracle: inspect instance name and status with authorized catalog access.
+SELECT name, open_mode, database_role FROM v$database;|Oracle: inspect database open state and Data Guard role.
+SELECT tablespace_name, status FROM dba_tablespaces;|Oracle: inspect tablespace status.
+SELECT name, value FROM v$parameter WHERE name='processes';|Oracle: inspect configured processes parameter.
+SELECT status, COUNT(*) FROM v$session GROUP BY status;|Oracle: summarize session status counts.
+redis-cli PING|Check whether the authenticated Redis server responds.
+redis-cli INFO server|Inspect Redis server version and process metadata.
+redis-cli INFO memory|Inspect memory allocation, overhead and fragmentation fields.
+redis-cli INFO persistence|Inspect snapshot and append-only persistence state.
+redis-cli INFO replication|Inspect replication role and connected replicas.
+redis-cli INFO stats|Inspect command, connection and hit/miss counters.
+redis-cli INFO clients|Inspect client counts and blocked clients.
+redis-cli INFO keyspace|Inspect per-database key counts and expiry statistics.
+redis-cli DBSIZE|Report key count in the currently selected Redis database.
+redis-cli SLOWLOG LEN|Report number of slow-log entries without exposing command arguments.
+redis-cli LATENCY LATEST|Inspect latest recorded latency events if latency monitoring is enabled.
+redis-cli CLUSTER INFO|Inspect Redis Cluster health summary on cluster-enabled systems.
+redis-cli CLUSTER NODES|Inspect cluster node roles, slots and link status.
+mongosh --version|Report installed MongoDB shell version.
+db.runCommand({ping:1})|MongoDB shell: test server command responsiveness.
+db.version()|MongoDB shell: report connected server version.
+db.stats()|MongoDB shell: inspect current database allocation and object statistics.
+db.getCollectionNames()|MongoDB shell: list visible collection names.
+db.orders.getIndexes()|MongoDB shell: inspect indexes on the example collection.
+db.orders.find({order_id:100}).explain('queryPlanner')|MongoDB shell: inspect query planner output for an example read query.
+rs.status()|MongoDB shell: inspect replica set health and roles if authorized.
+rs.conf()|MongoDB shell: inspect replica set configuration without altering it.
+@Microsoft 365 / Graph|20,61,62,63,64,70|https://learn.microsoft.com/en-us/powershell/microsoftgraph/overview|Requires matching Graph, Exchange, SharePoint or Teams modules, delegated scopes and tenant permission; examples do not obtain credentials.
+Get-MgContext|Inspect Microsoft Graph PowerShell authentication context and scopes.
+Get-MgOrganization|Read tenant organization metadata.
+Get-MgSubscribedSku|Inspect subscribed licensing SKU counts.
+Get-MgUser -Top 25|List up to twenty-five users with default Graph properties.
+Get-MgUser -UserId alice@example.com -Property DisplayName,AccountEnabled|Inspect selected user metadata for the example identity.
+Get-MgUserLicenseDetail -UserId alice@example.com|Inspect license detail for the example user.
+Get-MgGroup -Top 25|List up to twenty-five directory groups.
+Get-MgGroupMember -GroupId GROUP_ID|List direct members of a supplied authorized group ID.
+Get-MgDevice -Top 25|List a bounded set of Entra registered device objects.
+Get-MgDirectoryRole|List activated directory roles.
+Get-MgRoleManagementDirectoryRoleDefinition|Inspect directory RBAC role definitions.
+Get-MgRoleManagementDirectoryRoleAssignment|Inspect directory RBAC role assignments.
+Get-MgIdentityConditionalAccessPolicy|List Conditional Access policies with required policy read scope.
+Get-MgIdentityConditionalAccessNamedLocation|Inspect Conditional Access named locations.
+Get-MgAuditLogSignIn -Top 25|Inspect a bounded sample of tenant sign-in logs; licensing and scope apply.
+Get-MgAuditLogDirectoryAudit -Top 25|Inspect a bounded sample of directory audit logs.
+Get-MgServicePrincipal -Top 25|Inspect a bounded sample of enterprise application service principals.
+Get-MgApplication -Top 25|Inspect a bounded sample of application registrations.
+Get-MgDeviceManagementManagedDevice -Top 25|Inspect a bounded sample of Intune-managed devices.
+Get-MgDeviceManagementDeviceCompliancePolicy|Inspect Intune compliance policy objects.
+Get-MgDeviceManagementDeviceConfiguration|Inspect Intune device configuration objects.
+Get-MgDeviceManagementDetectedApp -Top 25|List a bounded sample of discovered managed-device application records.
+Get-MgDeviceAppManagementMobileApp -Top 25|List a bounded sample of managed mobile application objects.
+Get-EXOMailbox -ResultSize 25|List a bounded sample of Exchange Online mailbox metadata.
+Get-EXOMailboxStatistics -Identity alice@example.com|Inspect size and item count for the example mailbox.
+Get-EXOMailboxPermission -Identity alice@example.com|Inspect mailbox access permission entries.
+Get-MailboxFolderPermission -Identity 'alice@example.com:\Calendar'|Inspect permissions on the example mailbox calendar folder.
+Get-AcceptedDomain|Inspect accepted email domain types.
+Get-RemoteDomain|Inspect remote domain mail-flow settings.
+Get-InboundConnector|Inspect configured Exchange Online inbound connectors.
+Get-OutboundConnector|Inspect configured Exchange Online outbound connectors.
+Get-TransportRule|List mail flow rules; review in authorized tenant only.
+Get-DkimSigningConfig|Inspect DKIM signing configuration metadata.
+Get-Recipient -ResultSize 25|List a bounded sample of Exchange recipient objects.
+Get-DistributionGroup -ResultSize 25|List a bounded sample of distribution groups.
+Get-DistributionGroupMember -Identity lab-team@example.com|Inspect direct membership of the example distribution group.
+Get-Queue|Exchange Server on-premises: inspect transport queues, not Exchange Online.
+Get-MessageTrackingLog -Start (Get-Date).AddHours(-1) -ResultSize 100|Exchange Server on-premises: inspect up to 100 recent transport tracking events.
+Get-SPOSite -Limit 25|SharePoint Online: list a bounded sample of site collections.
+Get-SPOTenant|SharePoint Online: inspect tenant-level settings.
+Get-SPOExternalUser -PageSize 25|SharePoint Online: inspect a bounded sample of external users; tenant access required.
+Get-Team|Teams PowerShell: list teams visible to authorized administrator.
+Get-TeamUser -GroupId GROUP_ID|Teams: inspect example team's direct member and owner roles.
+Get-CsTeamsMeetingPolicy|Teams: inspect meeting policy definitions.
+Get-CsTeamsMessagingPolicy|Teams: inspect messaging policy definitions.
+@Security and monitoring|66,67,68,69,70,71,72,73,74,75|https://www.openssl.org/docs/manmaster/|Use authorized diagnostic access and test files. Do not export secrets or upload production logs.
+openssl version -a|Display OpenSSL version and build configuration.
+openssl x509 -in server.crt -noout -subject -issuer -dates|Inspect certificate subject, issuer and validity period.
+openssl x509 -in server.crt -noout -ext subjectAltName|Inspect certificate DNS and other subject alternative names.
+openssl x509 -in server.crt -noout -fingerprint -sha256|Print certificate SHA-256 fingerprint.
+openssl x509 -in server.crt -noout -checkend 2592000|Test whether certificate remains valid for thirty days based on expiry; check chain separately.
+openssl verify -CAfile trust.pem -untrusted intermediates.pem server.crt|Validate example certificate chain against the designated trust bundle.
+openssl req -in request.csr -noout -verify|Verify the example certificate request signature.
+openssl dgst -sha256 artifact.bin|Compute SHA-256 digest of the example artifact.
+cryptsetup status labcrypt|Inspect active dm-crypt mapping type and device metadata.
+cryptsetup luksDump /dev/sda2|Inspect LUKS header metadata; do not use key-dump options.
+gpg --list-keys|List public keys in the local GnuPG keyring.
+gpg --verify artifact.sig artifact.bin|Verify detached signature against the designated artifact and trusted public key.
+auditctl -s|Read Linux audit subsystem status.
+auditctl -l|List loaded audit rules.
+aureport --summary|Summarize events in accessible audit logs.
+ausearch -m USER_LOGIN -ts today|Inspect today's user login audit records.
+lynis show version|Report installed Lynis version.
+lynis audit system|Run authorized local system hardening assessment; may write audit logs and require elevation.
+trivy image --scanners vuln lab-web:1.0|Scan example container image for known vulnerabilities; DB update and image access may use network.
+trivy fs --scanners vuln .|Scan current authorized project directory for dependency vulnerabilities.
+grype lab-web:1.0|Scan the example image for known vulnerabilities using local/updated DB.
+syft lab-web:1.0 -o spdx-json|Produce software component inventory for the example image in SPDX JSON.
+suricata --build-info|Inspect Suricata build flags and supported features.
+suricata -T -c /etc/suricata/suricata.yaml|Test Suricata configuration and rule parsing without enabling live capture.
+zeek --version|Report Zeek version.
+zeek -r sample.pcap|Analyze an authorized offline capture and write Zeek logs in the current directory.
+zeek-cut id.orig_h id.resp_h < conn.log|Extract selected originator and responder fields from a Zeek TSV connection log.
+jq -r '.event_type' eve.json|Extract event_type values from local Suricata EVE JSON records.
+promtool check config prometheus.yml|Validate Prometheus configuration syntax and referenced rule files.
+promtool check rules alerts.yml|Validate Prometheus rule definitions.
+promtool test rules tests.yml|Run local Prometheus rule unit tests.
+amtool check-config alertmanager.yml|Validate Alertmanager configuration.
+promtool query instant http://localhost:9090 up|Query a local authorized Prometheus server for target health.
+promtool query instant http://localhost:9090 'sum(up)'|Query aggregate count of healthy targets in the current instant vector.
+snmptranslate -On IF-MIB::ifInOctets|Resolve a symbolic SNMP object name to its numeric OID with MIB installed.
+logger -p user.notice 'ATLAS diagnostic test'|Write a test message to the local logging facility; generates a real log entry if run.
+logrotate -d /etc/logrotate.conf|Debug and preview log rotation without modifying logs or state.
+rsyslogd -N1|Validate rsyslog configuration without running the normal daemon.
+fluent-bit --dry-run -c fluent-bit.conf|Validate Fluent Bit configuration on versions supporting dry-run.
+otelcol validate --config=config.yaml|Validate OpenTelemetry Collector configuration on supported distributions.
+filebeat test config|Validate Filebeat configuration syntax.
+filebeat test output|Test connectivity to configured Filebeat output; may connect to authorized remote destination.
+winlogbeat test config|Validate Winlogbeat configuration syntax.
+winlogbeat test output|Test connectivity to configured Winlogbeat output.
+@Automation and CI/CD|76,77,78,79,80,93,95|https://git-scm.com/docs|Use an authorized local repository and controlled environment. Dry runs and previews may still read sensitive state or query services.
+git status --short|Display concise working tree and index status.
+git log --oneline -n 10|Show the latest ten commits in concise format.
+git log --stat -n 5|Inspect file-level change summaries for five commits.
+git show --stat HEAD|Inspect file change summary for current commit.
+git diff|Review unstaged tracked-file changes.
+git diff --cached|Review staged changes before commit.
+git diff --check|Report whitespace errors in changes.
+git diff --name-status HEAD~1 HEAD|List files changed by the last commit with status codes.
+git branch -vv|Inspect local branch tips and upstream tracking state.
+git remote -v|Inspect remote repository addresses; URLs may contain credentials.
+git tag -l|List local tags.
+git ls-files|List tracked paths in the current index.
+git rev-parse --show-toplevel|Locate root of the current working tree.
+git rev-parse HEAD|Print current commit object ID.
+git reflog -n 10|Inspect recent local reference updates for recovery planning.
+git log --follow -- config.yml|Inspect history of a single example file including detected renames.
+git blame -- config.yml|Inspect last-change attribution for lines of an example file.
+git check-ignore -v .env|Identify which ignore rule matches the example path, if any.
+git fsck --full|Check object database connectivity and integrity.
+git verify-commit HEAD|Verify current commit signature against locally configured trust.
+git verify-tag v1.0|Verify signature of the example annotated tag.
+git config --get core.autocrlf|Inspect effective line-ending conversion setting.
+git config --show-origin --get core.hooksPath|Inspect configured hooks path and configuration origin.
+bash -n maintenance.sh|Parse Bash script for syntax errors without executing commands.
+shellcheck maintenance.sh|Statically analyze example shell script for common issues.
+shfmt -d maintenance.sh|Show proposed shell formatting changes without editing the file.
+python -m compileall -q ./scripts|Compile Python source to bytecode for syntax validation; writes cache files.
+python -m pip list|List packages installed in current Python environment.
+python -m pip check|Check installed Python package dependency compatibility.
+python -m venv .venv|Create an isolated local Python environment in the specified directory.
+python -m json.tool config.json|Parse and pretty-print local JSON configuration; output may contain secrets.
+ansible --version|Inspect Ansible runtime version and configuration location.
+ansible-config dump --only-changed|Inspect nondefault Ansible settings.
+ansible-inventory -i inventory.yml --graph|Display inventory host/group relationships.
+ansible-inventory -i inventory.yml --list|Inspect resolved inventory and variables; may contain secrets.
+ansible-playbook -i inventory.yml site.yml --syntax-check|Check playbook syntax without executing tasks.
+ansible-playbook -i inventory.yml site.yml --list-hosts|Preview hosts targeted by the playbook.
+ansible-playbook -i inventory.yml site.yml --list-tasks|Preview tasks selected by the playbook.
+ansible-playbook -i inventory.yml site.yml --check|Request check mode on authorized hosts; unsupported modules or explicit check_mode overrides may still affect systems.
+ansible-lint site.yml|Check Ansible playbook against lint rules.
+ansible-doc ansible.builtin.service|Read locally installed service module documentation.
+terraform version|Display installed Terraform version and architecture.
+terraform fmt -check -recursive|Check formatting of Terraform files without rewriting.
+terraform validate|Validate initialized Terraform configuration structure and references.
+terraform providers|Inspect provider requirements and configuration tree.
+terraform workspace list|List workspaces in configured backend.
+terraform state list|List resource addresses recorded in current state; requires authorized backend access.
+terraform plan -out=lab.tfplan|Generate and save proposed changes; may contact providers and plan file may contain secrets.
+terraform show -no-color lab.tfplan|Inspect saved plan in text form; protect sensitive values.
+terraform graph|Render Terraform dependency graph as DOT text.
+tofu version|Report installed OpenTofu version.
+tofu fmt -check -recursive|Check OpenTofu configuration formatting without rewriting.
+tofu validate|Validate initialized OpenTofu configuration.
+tofu plan|Preview OpenTofu resource changes; may contact configured providers.
+puppet parser validate site.pp|Check Puppet manifest syntax.
+puppet config print certname|Inspect configured Puppet node certificate identity.
+chef-client --why-run|Preview supported Chef resource changes; not a universal no-side-effect guarantee.
+salt-call --local test.version|Inspect locally installed Salt minion version.
+gh run list --limit 10|Inspect recent GitHub Actions runs for an authorized repository.
+gh run view RUN_ID|Inspect metadata for a supplied workflow run ID.
+gh workflow list|List GitHub Actions workflows in the current repository.
+gh pr status|Inspect pull request status for the current branch/account.
+gh pr checks PR_NUMBER|Inspect checks for a supplied pull request number.
+@Backup recovery and operations|81,82,83,84,85,86,87,88,89,90,91,92,93,94,95|https://restic.readthedocs.io/|Operate only on authorized backup repositories and verified devices. Restores must target isolated paths first.
+restic version|Report installed restic version.
+restic snapshots|List snapshots in configured authorized repository.
+restic stats --mode restore-size|Estimate logical restoration size of selected backup data.
+restic check|Check repository metadata and structural consistency; may incur remote I/O costs.
+restic check --read-data-subset=1/10|Check metadata and one deterministic tenth of repository data; not full integrity verification.
+restic ls latest|List paths in the latest snapshot; output may contain sensitive names.
+restic diff SNAPSHOT_A SNAPSHOT_B|Compare file-level differences between two supplied snapshot IDs.
+borg --version|Report installed BorgBackup version.
+borg list /srv/backup/borg|Borg 1.x: list archives in the example repository; version 2 syntax differs.
+borg info /srv/backup/borg|Borg 1.x: inspect repository and archive statistics.
+borg check --repository-only /srv/backup/borg|Borg 1.x: verify repository structure without requesting repair.
+rsync -an --itemize-changes /srv/data/ /srv/restore-test/|Preview synchronization changes without writing files; review source and destination slash semantics.
+tar -tf backup.tar|List archive member names without extracting files.
+gzip -t backup.tar.gz|Test gzip compressed-stream integrity.
+xz -t backup.tar.xz|Test xz compressed-stream integrity.
+sha256sum -c SHA256SUMS|Verify files against the supplied trusted checksum manifest.
+wbadmin get versions|Windows: enumerate available backup versions on configured storage.
+wbadmin get status|Windows: inspect current backup or recovery operation status.
+vssadmin list writers|Windows: inspect Volume Shadow Copy Service writer state.
+vssadmin list shadows|Windows: list shadow copies and their identifiers.
+vssadmin list shadowstorage|Windows: inspect VSS storage allocation.
+pcs status|Inspect Pacemaker cluster node and resource status.
+pcs quorum status|Inspect cluster quorum state.
+pcs resource config|Inspect Pacemaker resource definitions on supported pcs versions.
+crm_mon -1|Display a one-shot Pacemaker cluster status summary.
+corosync-quorumtool -s|Inspect Corosync membership and quorum status.
+ipmitool sensor list|Inspect available IPMI sensor readings with authorized BMC access.
+ipmitool sdr elist|Inspect extended sensor data record information.
+ipmitool sel list|Inspect system event log entries from authorized BMC.
+ipmitool chassis status|Inspect chassis power and selected fault indicators.
+ipmitool fru print|Inspect field-replaceable unit inventory.
+nvidia-smi -L|List NVIDIA GPU identifiers and models.
+nvidia-smi --query-gpu=name,memory.total,memory.used,temperature.gpu,utilization.gpu --format=csv|Inspect GPU memory, temperature and utilization metrics.
+rocm-smi --showtemp|Inspect supported AMD GPU temperature sensors; ROCm version matters.
+sinfo|Slurm: inspect compute partitions and node availability.
+squeue|Slurm: inspect queued and running jobs.
+scontrol show nodes|Slurm: inspect node configuration, capacity and state.
+sacct -S today --format=JobID,State,Elapsed,AllocCPUS|Slurm: inspect today's accounting records for visible jobs.
+@Web engineering / HTML|80,93,95|https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements|HTML markup reference, not shell commands. Use semantic elements, escaped text and accessible labels.
+<main id="main">…</main>|Identify the primary content landmark for assistive technology and skip links.
+<nav aria-label="Primary">…</nav>|Identify a named navigation landmark.
+<header>…</header>|Mark introductory content or a page header depending on its context.
+<footer>…</footer>|Mark footer information for the page or section.
+<section aria-labelledby="heading">…</section>|Group related content under a named section heading.
+<article>…</article>|Represent independently meaningful content such as one glossary entry.
+<aside>…</aside>|Represent complementary content such as contextual navigation.
+<h1>Command Glossary</h1>|Establish the primary heading of a glossary page.
+<h2 id="heading">Parameters</h2>|Mark a subsection and provide a stable anchor.
+<details><summary>Parameters</summary>…</details>|Create native expandable disclosure without a custom script.
+<code>Get-Service</code>|Mark inline command syntax as code.
+<pre><code>example</code></pre>|Preserve whitespace in a code sample.
+<kbd>Ctrl</kbd>|Represent user keyboard input.
+<samp>Healthy</samp>|Represent example output from a program.
+<form role="search">…</form>|Group search input and controls under a search landmark.
+<label for="query">Search commands</label>|Associate visible label text with the matching form input ID.
+<input id="query" type="search" maxlength="160">|Provide bounded text input optimized for search.
+<button type="button">Copy</button>|Create a native button that does not submit its enclosing form.
+<button type="submit">Search</button>|Submit the enclosing form through its normal form submission flow.
+<select id="platform">…</select>|Provide a native choice selector for a labeled filter.
+<fieldset><legend>Filters</legend>…</fieldset>|Group associated form controls and give the group an accessible name.
+<output aria-live="polite">…</output>|Expose computed output and announce appropriate changes politely.
+<p role="status">12 matches</p>|Expose a polite status update without moving keyboard focus.
+<progress value="20" max="100">20%</progress>|Represent determinate progress toward a known total.
+<table><caption>Inventory</caption>…</table>|Represent tabular information with an accessible table caption.
+<th scope="col">Command</th>|Associate a table column header with its data cells.
+<a href="#main">Skip to content</a>|Provide an in-page link that bypasses repeated navigation.
+<a href="https://example.com" target="_blank" rel="noopener noreferrer">Reference</a>|Open an external reference while preventing opener access and suppressing referrer.
+<img src="diagram.svg" alt="Service dependency map" loading="lazy">|Provide meaningful image alternative text and request deferred loading.
+<meta name="viewport" content="width=device-width, initial-scale=1">|Configure responsive page viewport sizing on mobile devices.
+<script type="module" src="src/app.js"></script>|Load a local JavaScript module with module scoping and deferred execution semantics.
+<link rel="stylesheet" href="styles/main.css">|Load an external stylesheet without inline style attributes.
+@Web engineering / CSS|80,93,95|https://developer.mozilla.org/en-US/docs/Web/CSS/Reference|CSS declaration and selector reference, not executable shell commands. Use accessible contrast and responsive layouts.
+display: grid;|Establish grid layout for child elements.
+grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));|Create responsive columns that shrink safely within narrow containers.
+grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);|Define two flexible columns that can shrink below content intrinsic widths.
+gap: 1rem;|Set spacing between grid or flex items without external margins.
+display: flex;|Establish a flexible one-dimensional layout.
+flex-wrap: wrap;|Allow flex items to wrap onto additional lines.
+justify-content: space-between;|Distribute remaining space between items along the main axis.
+align-items: center;|Align flex or grid items on the cross axis.
+min-width: 0;|Allow a flex or grid item to shrink rather than overflow its container.
+max-width: 100%;|Limit used width relative to the containing block.
+width: clamp(12rem, 30vw, 24rem);|Select a responsive width bounded by minimum and maximum values.
+padding: clamp(1rem, 3vw, 2rem);|Scale internal spacing with viewport width while preserving usable bounds.
+box-sizing: border-box;|Include padding and borders inside declared box dimensions.
+position: sticky; top: 0;|Keep an element within its scrolling container and stick at the top threshold.
+overflow-y: auto;|Allow vertical scrolling when content exceeds the available height.
+overflow-wrap: anywhere;|Allow long unbroken tokens such as commands to wrap to prevent overflow.
+white-space: pre-wrap;|Preserve code whitespace while permitting line wrapping.
+font-family: ui-monospace, monospace;|Use a system monospace font stack for readable commands.
+font-variant-numeric: tabular-nums;|Request equal-width numerals for aligned measurements.
+line-height: 1.6;|Set unitless line spacing that scales with font size.
+color-scheme: dark light;|Declare supported native control color schemes.
+:root { --accent: #38bdf8; }|Define a custom property available through the cascade.
+color: var(--accent);|Apply a custom-property color value.
+:focus-visible { outline: 3px solid currentColor; }|Show a clear keyboard focus indicator when focus visibility is appropriate.
+[aria-current="page"] { font-weight: 700; }|Style the currently selected navigation link without relying on color alone.
+@media (max-width: 800px) { … }|Apply responsive rules when viewport width meets the condition.
+@media (prefers-reduced-motion: reduce) { … }|Respect the user's reduced-motion preference.
+@media print { … }|Provide print-specific layout and visibility rules.
+scroll-margin-top: 5rem;|Reserve a top offset when scrolling to an anchored element.
+border-radius: 0.75rem;|Round box corners consistently.
+accent-color: var(--accent);|Set the accent for supported native form controls.
+@supports (display: grid) { … }|Apply a block only when the browser supports the specified feature query.
+@Web engineering / JavaScript|80,93,95|https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference|JavaScript or Web API examples; use modules and text-safe DOM operations. These are not shell commands.
+document.getElementById('query')|Find a DOM element by its unique ID; returns null if missing.
+document.querySelector('.command-card')|Return the first element matching a CSS selector.
+document.querySelectorAll('.command-card')|Return a static NodeList of matching elements.
+document.createElement('article')|Create a detached HTML element in the current document.
+element.textContent = value|Insert text without interpreting it as HTML; use for untrusted strings.
+element.append(child)|Append a node or string to an element.
+element.replaceChildren(...nodes)|Replace existing child nodes with new safe DOM nodes.
+element.setAttribute('aria-expanded', 'true')|Update an accessibility state attribute alongside the actual disclosure state.
+element.classList.toggle('open', isOpen)|Add or remove a CSS class according to a Boolean condition.
+element.addEventListener('click', handler)|Register a click listener without inline HTML event attributes.
+event.preventDefault()|Cancel the default action of a cancelable event.
+event.target.closest('button[data-action]')|Find the nearest matching ancestor for event delegation; validate the target type.
+new FormData(form)|Collect successful form controls into a FormData object.
+new URLSearchParams(location.search)|Parse the URL query string using standard decoding rules.
+new URL(location.href)|Construct a parsed URL object from the current location.
+location.hash = 'command-glossary'|Navigate to a same-document fragment route and trigger hashchange when changed.
+window.addEventListener('hashchange', render)|Register a listener for same-document fragment changes.
+JSON.parse(raw)|Parse JSON text; catch errors and validate the resulting schema.
+JSON.stringify(state)|Serialize JSON-compatible data; circular references and BigInt need handling.
+Object.hasOwn(obj, key)|Check for an own property without relying on object prototype methods.
+Object.entries(obj)|Return own enumerable string-keyed property pairs.
+Array.isArray(value)|Check whether a value is an Array.
+items.filter(predicate)|Create an array containing elements that satisfy a predicate.
+items.map(transform)|Create an array by transforming each input element.
+items.slice(start, end)|Copy a bounded range without modifying the original array.
+items.find(predicate)|Return the first matching array element or undefined.
+items.some(predicate)|Return true if at least one element passes a test.
+items.every(predicate)|Return true if all array elements pass a test.
+new Set(items)|Build a set of unique values for exact membership or deduplication.
+new Map(entries)|Build a key-value lookup that avoids object prototype key collisions.
+map.get(key)|Retrieve the value associated with the given Map key.
+map.has(key)|Test membership of a key in a Map.
+String(value).trim()|Normalize surrounding whitespace in a string representation.
+text.toLocaleLowerCase('en-US')|Perform locale-aware lowercase conversion for search text, not for case-sensitive command syntax.
+text.includes(query)|Test for a substring using exact case-sensitive matching.
+new Intl.Collator('en', {numeric:true})|Create a locale-aware comparison function for human-readable sorting.
+Number.isInteger(page)|Check whether a pagination value is an integer.
+Number.isFinite(value)|Check whether a numeric input is finite without coercion.
+Math.max(0, page)|Clamp a numeric value to a nonnegative lower bound.
+Math.min(page, lastPage)|Clamp a numeric value to a known upper bound.
+localStorage.getItem('atlas-preferences')|Read a persisted local preference; catch storage failures and validate data.
+localStorage.setItem('atlas-preferences', JSON.stringify(prefs))|Persist bounded non-sensitive local preferences; storage may be unavailable.
+indexedDB.open('atlas-sysadmin')|Request an IndexedDB connection for structured local data.
+navigator.clipboard.writeText(command)|Request copying plain text in a secure context from a user gesture; handle denied permission.
+new Blob([text], {type:'text/plain'})|Create a local text blob suitable for export.
+URL.createObjectURL(blob)|Create a temporary object URL for a local Blob.
+URL.revokeObjectURL(url)|Release a previously allocated object URL when no longer needed.
+performance.now()|Read a high-resolution monotonic timestamp for local performance measurement.
+requestAnimationFrame(render)|Schedule a callback for a future browser rendering opportunity.
+new AbortController()|Create a controller for cancelable asynchronous operations.
+crypto.randomUUID()|Generate a random UUID in supported secure browser contexts.
+structuredClone(state)|Deep-copy supported structured data without serializing to JSON.

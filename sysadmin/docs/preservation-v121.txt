@@ -1,0 +1,18 @@
+Original ZIP files: 57
+Unchanged: 45
+Intentionally updated: 12
+Missing: 0
+Changed:
+CHANGELOG.md
+CODEX-INTEGRATION.md
+README.md
+data/command-glossary.js
+index.html
+manifest.json
+package.json
+src/app.js
+src/glossary-view.js
+styles/main.css
+tests/browser-smoke.py
+tests/render.test.js
+All original curriculum and simulator engine files preserved byte-for-byte; legacy glossary IDs tested.

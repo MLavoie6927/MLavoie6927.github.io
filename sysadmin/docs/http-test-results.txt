@@ -1,0 +1,6 @@
+/ 200
+/src/app.js 200
+/src/academy.js 200
+/data/resilience.js 200
+/styles/main.css 200
+/manifest.json 200
